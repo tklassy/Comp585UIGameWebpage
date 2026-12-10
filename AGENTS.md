@@ -1,12 +1,18 @@
 # COMP 585 UI Game Workflow
 
-**As of:** November 9, 2026
+**As of:** December 10, 2026
 
 ## Document maintenance
 
 - Whenever `AGENTS.md` is modified, update the `As of` date at the top to the date of the change.
 - Whenever a website page or file with an `As of` date is modified, update that file's date as part of the same change.
 - Preserve historical changelog dates. Do not change them to the current editing date.
+
+## Website wording
+
+- Write public project documentation in neutral third person. Omit project contributors’ names, initials, usernames, and first-person narration from headings, body text, figure captions, testing notes, roadmap items, and changelog entries.
+- Describe the system, action, or result directly. Use wording such as “Systems were tested in Unity as they were added” and “AI-assisted tools helped create inventory icons and low-poly pickup models.” Use the player as the subject when explaining controls or gameplay.
+- Preserve official asset and publisher names in third-party credits and keep source links accurate.
 
 ## Start every work cycle
 
@@ -47,7 +53,7 @@
 ## Changelog format
 
 - Recheck the current site's structure and wording style each cycle.
-- Use one section per work-cycle date in newest-first order: `Month D, YYYY`, followed by a short theme description.
+- Order work-cycle sections newest first. Each summary gives the date in `Month D, YYYY` format and a theme, such as `Survival Gameplay Systems and UI Integration`. Omit contributor prefixes. When revising an older entry, keep its original date and theme and remove any contributor prefix.
 - Give each change a concise past-tense action title, such as Added, Updated, Fixed, Implemented, Expanded, or Made.
 - Use title-style capitalization and no final period in change titles.
 - Group related details beneath the relevant change. Explain behavior and implementation in short complete-sentence paragraphs.
@@ -88,11 +94,10 @@
 - Keep generated drafts separate from synced references.
 - Preserve unrelated user changes.
 
-## Contributor Attribution and Current UI Status
+## UI and page conventions
 
-- Each changelog date description uses `Contributor - Theme`. All existing entries through November 9, 2026 describe Tim’s work; credit future contributors by name and split or identify contributions clearly when a date includes multiple people.
 - Show a visible `As of: Month D, YYYY` line in the header of all four website pages using the `as-of-date` class. Update the date whenever that page changes while preserving historical changelog dates.
 - November 9 work introduced military tablet styling for the hotbar, inventory, crafting, tooltip, notes, and ammo panels, tablet screen-edge effects, and GameHUD scaling with a 1920 × 1080 reference resolution.
 - The v0.5 main menu is a visual layout only. Functionality is planned for the next work cycle. Do not describe crafting or notes functionality as complete based on panel styling alone.
-- Scene cleanup applies to Tim’s development branch only; do not describe it as removal from teammates’ branches or the entire shared project.
+- Describe the November 9 scene cleanup as limited to the development branch used for that work cycle.
 - Position expansion indicators relative to their own summary, reserve right-side space, and scope open-state rules to direct-child summaries so opening a date does not change closed nested entries to minus signs.
