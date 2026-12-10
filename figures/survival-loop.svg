@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" role="img" aria-labelledby="title desc">
+  <title id="title">Survival Gameplay Loop</title>
+  <desc id="desc">Players can gather materials and craft supplies during a wave. Clearing the wave starts the next-wave countdown. Respawning returns the player to the same wave with their inventory.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#47594b"/>
+    </marker>
+  </defs>
+  <style>
+    .node { fill: #f7f5f0; stroke: #778474; stroke-width: 1.4; }
+    .state { fill: #dce6d6; stroke: #627763; }
+    .edge { fill: none; stroke: #47594b; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+    text { font: 600 16px Arial, sans-serif; text-anchor: middle; fill: #302f2c; }
+    .label { font-size: 13px; font-weight: 400; paint-order: stroke; stroke: #f7f5f0; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="420" rx="10" fill="#f7f5f0"/>
+
+  <path class="edge" d="M 207 82 V 103 H 127 V 125"/>
+  <path class="edge" d="M 315 82 V 105 H 376 V 219"/>
+  <path class="edge" d="M 127 178 V 219"/>
+  <path class="edge" d="M 206 247 H 292"/>
+  <path class="edge" d="M 334 272 V 301 H 145 V 343"/>
+  <path class="edge" d="M 378 272 V 343"/>
+  <path class="edge" d="M 51 375 H 18 V 57 H 167"/>
+  <path class="edge" d="M 466 375 H 501 V 57 H 353"/>
+  <g>
+    <rect class="node state" x="170" y="32" width="180" height="50" rx="8"/>
+    <text x="260" y="62.5"><tspan x="260">Wave in progress</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="48" y="128" width="158" height="50" rx="8"/>
+    <text x="127" y="158.5"><tspan x="127">Collect resources</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="48" y="222" width="158" height="50" rx="8"/>
+    <text x="127" y="252.5"><tspan x="127">Craft supplies</tspan></text>
+  </g>
+  <g>
+    <rect class="node state" x="295" y="222" width="162" height="50" rx="8"/>
+    <text x="376" y="252.5"><tspan x="376">Fight zombies</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="51" y="346" width="188" height="58" rx="8"/>
+    <text x="145" y="371.5"><tspan x="145">Countdown to</tspan><tspan x="145" dy="18">next wave</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="289" y="346" width="177" height="58" rx="8"/>
+    <text x="377.5" y="371.5"><tspan x="377.5">Respawn with</tspan><tspan x="377.5" dy="18">inventory</tspan></text>
+  </g>
+  <text class="label" x="94" y="48">Next wave starts</text>
+  <text class="label" x="431" y="48">Same wave continues</text>
+  <text class="label" x="226" y="294">Last zombie defeated</text>
+  <text class="label" x="440" y="326">Health reaches zero</text>
+</svg>

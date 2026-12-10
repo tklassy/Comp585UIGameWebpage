@@ -79,7 +79,7 @@
             interface changes made during development of the COMP 585 UI Game.
             Each change can be expanded to view additional implementation notes.
           </p>
-          <p class="as-of-date"><strong>As of:</strong> November 9, 2026</p>
+          <p class="as-of-date"><strong>As of:</strong> December 9, 2026</p>
         </div>
       </header>
 
@@ -91,6 +91,72 @@
       </nav>
 
       <main class="page-content">
+        <details class="date-entry" id="december-9-2026">
+          <summary>
+            December 9, 2026
+            <span class="date-description">
+              Tim - Survival Gameplay Systems and UI Integration
+            </span>
+          </summary>
+          <div class="date-content">
+            <details class="change-entry">
+              <summary>Connected the Main Menu and Pause Menu</summary>
+              <div class="change-documentation">
+                <p>Play now loads the wasteland from the main menu. Players can press Escape to pause, resume with the button or Escape, or return to the main menu. Exit closes the game from the main menu.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Expanded Player Movement and Rifle Animations</summary>
+              <div class="change-documentation">
+                <p>Expanded walking, sprinting, strafing, crouching, and jumping. Directional animation blending follows the player’s movement. A separate upper-body layer lets the survivor hold, fire, and reload a rifle while moving.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Music and Gameplay Audio</summary>
+              <div class="change-documentation">
+                <p>Added music to the main menu and gameplay scene, environmental ambience, and sounds for gunfire, reloading, an empty magazine, and UI buttons. Footstep timing follows the distance the player moves, and crouching produces quieter steps.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Zombie Waves and the Wave HUD</summary>
+              <div class="change-documentation">
+                <p>Zombies spawn on reachable ground, pursue the player around obstacles, and attack at close range. The upper-left HUD shows the wave number and zombies remaining. Clearing the last enemy starts a countdown before the next wave.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Connected Player Damage, Healing, and Respawning</summary>
+              <div class="change-documentation">
+                <p>Zombie attacks and healing items update the health bar and HP number. At zero health, the player respawns with full health, keeps their inventory, and receives brief protection. The current wave continues.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Resource Spawning and Fixed Pickup Interaction</summary>
+              <div class="change-documentation">
+                <p>Cloth, Scrap Metal, Gunpowder, Chemicals, and Wood spawn throughout the collection area. Each model adjusts vertically to the ground beneath it. Small pickups are easier to target, show their name and quantity, and can be collected with E.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Fixed Partial Pickups When Inventory Is Full</summary>
+              <div class="change-documentation">
+                <p>Pickups now check the space available in existing stacks and empty slots before adding anything. If the whole pickup fits, it transfers to inventory. Otherwise the full quantity stays in the world for the player to collect later.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Connected Crafting, Healing Items, and Armor</summary>
+              <div class="change-documentation">
+                <p>The crafting panel shows available and required materials, checks output space, and adds the finished item to inventory. Players can craft Bandages, Medkits, Rifle Ammo, and a Light Armor Vest. Selecting a medical item or the vest on the hotbar and left-clicking heals the player or toggles the armor.</p>
+              </div>
+            </details>
+          </div>
+        </details>
+
         <details class="date-entry">
           <summary>
             November 9, 2026

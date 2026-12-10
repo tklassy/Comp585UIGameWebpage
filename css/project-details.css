@@ -1,0 +1,75 @@
+/* Figures and tables in the project overview. */
+.project-figure {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f7f5f0;
+}
+
+.figure-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  cursor: zoom-in;
+}
+
+.figure-link:focus-visible {
+  outline: 3px solid #4f6679;
+  outline-offset: 2px;
+}
+
+.figure-link img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.project-figure figcaption {
+  margin-top: 0.8rem;
+  line-height: 1.55;
+}
+
+.project-figure figcaption strong {
+  display: block;
+  color: #3f3a35;
+}
+
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #3f3a35;
+  background: #f7f5f0;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.project-table th,
+.project-table td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #afa99c;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.project-table thead {
+  background: #dce6d6;
+}
+
+@media (max-width: 540px) {
+  #gameplay-and-interfaces .content-wrap,
+  #technical-overview .content-wrap,
+  #crafting-recipes .content-wrap,
+  #asset-credits .content-wrap {
+    padding: 18px 12px;
+  }
+
+  .project-figure {
+    padding: 0.4rem;
+  }
+
+  .project-table th,
+  .project-table td {
+    padding: 0.4rem;
+  }
+}

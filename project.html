@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/project-details.css" />
   </head>
   <body>
     <div class="site-container">
@@ -21,7 +22,7 @@
             The original proposal, current direction, major UI systems, and
             technology used for the COMP 585 UI Game.
           </p>
-          <p class="as-of-date"><strong>As of:</strong> November 9, 2026</p>
+          <p class="as-of-date"><strong>As of:</strong> December 9, 2026</p>
         </div>
       </header>
 
@@ -33,12 +34,63 @@
       </nav>
 
       <main>
+        <section class="project-section" id="gameplay-and-interfaces">
+          <div class="content-wrap">
+            <h2>Gameplay Loop and Interfaces</h2>
+            <p>In Tim’s December 9 build, players explore a wasteland in first or third person, collect materials, and craft supplies while fighting increasingly large waves of zombies.</p>
+            <figure class="project-figure" id="survival-loop">
+              <a class="figure-link" href="figures/survival-loop.svg" aria-label="Open full-size figure 1, Survival Gameplay Loop">
+                <img src="figures/survival-loop.svg" width="520" height="420" alt="A wave branches into combat or gathering and crafting. Clearing the wave starts the next one. Respawning returns the player to the same wave." />
+              </a>
+              <figcaption><strong>Figure 1. Survival Gameplay Loop</strong> Players can gather and craft during a wave. Clearing the last zombie starts the countdown. If the player dies, they return to the current wave with their inventory.</figcaption>
+            </figure>
+            <figure class="project-figure" id="menu-navigation">
+              <a class="figure-link" href="figures/menu-navigation.svg" aria-label="Open full-size figure 2, Menu and Interface Navigation">
+                <img src="figures/menu-navigation.svg" width="530" height="370" alt="The main menu leads to gameplay or exit. Inventory and crafting open together. The pause menu can resume gameplay or return to the main menu." />
+              </a>
+              <figcaption><strong>Figure 2. Menu and Interface Navigation</strong> Play loads the wasteland. Opening the inventory also opens crafting. Escape pauses gameplay so the player can resume or return to the main menu. The hotbar, health display, and wave counter remain on the gameplay HUD.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project-section alternate" id="technical-overview">
+          <div class="content-wrap">
+            <h2>Technical Overview</h2>
+            <figure class="project-figure" id="gameplay-hud">
+              <a class="figure-link" href="figures/gameplay-hud.svg" aria-label="Open full-size figure 3, How Gameplay Updates the HUD">
+                <img src="figures/gameplay-hud.svg" width="560" height="390" alt="Inventory quantities update the hotbar and crafting panel. Damage and healing update the health display. The wave spawner updates the enemy count and countdown." />
+              </a>
+              <figcaption><strong>Figure 3. How Gameplay Updates the HUD</strong> Picking up a second piece of Cloth changes the recipe panel to show 2 of 2 available. If the output fits, Craft becomes available. Crafting consumes both pieces and adds one Bandage. Using it from the hotbar restores up to 20 HP and updates the health display.</figcaption>
+            </figure>
+            <p>Each item’s ScriptableObject links its inventory data to a world pickup. The resource spawner finds walkable ground, checks the surface height, and places the bottom of each model against it. Pressing E transfers the pickup only when the full quantity fits. Zombie navigation uses the baked NavMesh, and the wave spawner tracks enemies for the HUD.</p>
+          </div>
+        </section>
+
+        <section class="project-section" id="crafting-recipes">
+          <div class="content-wrap">
+            <h2>Crafting Recipes</h2>
+            <p>The crafting panel shows the player’s current and required quantities for each ingredient. Crafting takes place immediately when both the ingredients and space for the output are available.</p>
+            <table class="project-table">
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Materials</th><th scope="col">Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Bandage</th><td>2 Cloth</td><td>1 bandage, restores up to 20 HP</td></tr>
+                <tr><th scope="row">Medkit</th><td>3 Cloth + 2 Chemicals</td><td>1 medkit, restores up to 75 HP</td></tr>
+                <tr><th scope="row">Rifle Ammo</th><td>2 Scrap Metal + 1 Gunpowder</td><td>30 rounds</td></tr>
+                <tr><th scope="row">Light Armor Vest</th><td>4 Cloth + 3 Scrap Metal</td><td>1 vest, reduces incoming damage by 15% while equipped</td></tr>
+              </tbody>
+            </table>
+            <p>Wood is also collectible. The four current recipes use Cloth, Chemicals, Scrap Metal, and Gunpowder. Players can select a medical item or the vest on the hotbar and left-click to use it.</p>
+          </div>
+        </section>
+
         <section class="project-section">
           <div class="content-wrap">
             <h2>Tablet Interface and Screen Overlays</h2>
             <p>The interface uses a ruggedized military tablet visual style across the hotbar, inventory, crafting panel, tooltip panel, notes panel, and ammo counter panel. Shared styling connects these panels as parts of the same interface.</p>
             <p>Screen-edge effects reinforce the tablet appearance. GameHUD uses a 1920 × 1080 reference resolution for screen scaling.</p>
-            <p>The v0.5 main menu establishes an initial visual layout. Menu functionality remains planned for the next work cycle.</p>
+            <p>The November v0.5 layout provided the starting point for the functional main and pause menus in the December build.</p>
           </div>
         </section>
         <section class="project-section">
@@ -80,10 +132,7 @@
           <div class="content-wrap">
             <h2>Current Implementation</h2>
             <p>
-              The current build is an FPS / survival-style Unity prototype. The
-              player can move through a 3D environment, use a rifle, interact
-              with world items, manage an inventory, and receive feedback
-              through screen-space and world-space UI.
+              The wave display tracks enemies remaining and time until the next wave. Players use the crafting interface to turn collected materials into healing items, ammunition, and armor.
             </p>
             <p>
               The original proposal listed Godot and C++ as the planned engine
@@ -151,7 +200,7 @@
               Planned and exploratory interface ideas include a real-time date
               display, date picker, UI and crosshair color selection, difficulty
               controls, camera-sensitivity and FOV sliders, graphics settings,
-              custom cursors, a minimap/full map, crafting, dialogue, character
+              custom cursors, a minimap/full map, dialogue, character
               sheets, and computer/puzzle interfaces.
             </p>
           </div>
@@ -214,6 +263,40 @@
               The proposal originally specified Godot and C++; those technologies
               describe the initial plan rather than the current implementation.
             </p>
+          </div>
+        </section>
+        <section class="project-section" id="playtesting">
+          <div class="content-wrap">
+            <h2>December 9 Playtesting</h2>
+            <p>Tim tested the systems in Unity as he added them. He launched the wasteland from the main menu, paused and resumed gameplay, and checked movement, rifle animations, and audio. In combat he checked pursuit, wave transitions, damage, and respawning.</p>
+            <p>During pickup testing, some resources floated above the ground and failed to show an interaction prompt. After correcting placement and detection, he confirmed he could collect them with E. He also tested crafting, using medical supplies, and equipping armor in the local build.</p>
+          </div>
+        </section>
+
+        <section class="project-section alternate" id="asset-credits">
+          <div class="content-wrap">
+            <h2>Asset Credits</h2>
+            <h3>Models, Animation, and Audio</h3>
+            <table class="project-table">
+              <thead>
+                <tr><th scope="col">Asset</th><th scope="col">Publisher</th><th scope="col">Use in the game</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><a href="https://marketplace.unity.com/packages/3d/characters/low-poly-apocalyptic-survivor-assassin-character-386630">Low Poly - Apocalyptic Survivor/Assassin Character</a></th><td>Shady_3d</td><td>Survivor model</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/animations/rpg-character-mecanim-animation-pack-free-65284">RPG Character Mecanim Animation Pack FREE</a></th><td>Explosive</td><td>Player locomotion</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/animations/human-soldier-animations-free-340690">Human Soldier Animations FREE</a></th><td>Kevin Iglesias</td><td>Rifle poses, firing, and reloading</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/props/guns/low-poly-weapons-vol-1-151980">Low Poly Weapons VOL.1</a></th><td>Simon Mercuzot</td><td>Weapon models</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/characters/humanoids/zombie-30232">Zombie</a></th><td>Pxltiger</td><td>Enemy models and animations</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/environments/industrial/rpg-fps-game-assets-for-pc-mobile-industrial-set-v2-0-86679">RPG/FPS Game Assets for PC/Mobile (Industrial Set v2.0)</a></th><td>Dmitrii Kutsenko</td><td>Industrial environment</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/music/ambient-music-pack-355268">Ambient (Music Pack)</a></th><td>juanjo_sound</td><td>Menu and gameplay music</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/ambient/urban/free-general-ambience-sounds-246000">Free General Ambience Sounds</a></th><td>Gregor Quendel</td><td>Environmental ambience</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/sound-fx/weapons/free-weapon-sound-effects-388474">Free Weapon Sound Effects</a></th><td>SoundLab_1</td><td>Weapon sounds</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-essentials-189879">Footsteps - Essentials</a></th><td>Nox_Sound</td><td>Movement sounds</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/sound-fx/free-casual-game-sfx-pack-54116">FREE Casual Game SFX Pack</a></th><td>Dustyroom</td><td>UI button sounds</td></tr>
+              </tbody>
+            </table>
+            <h3>Project-Created Assets</h3>
+            <p>Tim used AI-assisted tools to create inventory icons and low-poly pickup models for resources, medical supplies, ammunition, and armor. The December 9 work also included the crafting interface, HUD connections, Animator configuration, and spawning scripts.</p>
           </div>
         </section>
       </main>

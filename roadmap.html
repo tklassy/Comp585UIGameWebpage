@@ -22,7 +22,7 @@
             Shared development tracker for planned features and completed
             project systems.
           </p>
-          <p class="as-of-date"><strong>As of:</strong> November 9, 2026</p>
+          <p class="as-of-date"><strong>As of:</strong> December 9, 2026</p>
         </div>
       </header>
 
@@ -43,8 +43,13 @@
           </summary>
           <div class="roadmap-content">
             <div class="roadmap-item priority">
-              <h3>Custom Icons</h3>
-              <p>Create custom icons for inventory items, menus, HUD elements, and other interface actions.</p>
+              <h3>Final Build, Testing, and Presentation</h3>
+              <p>Balance waves and resource distribution, check UI consistency, test the integrated build, resolve bugs, and complete the technical documentation and final demonstration.</p>
+            </div>
+
+            <div class="roadmap-item priority">
+              <h3>Additional Interface Icons</h3>
+              <p>Extend the existing item icons to the remaining menus, HUD elements, and interface actions.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -63,13 +68,13 @@
             </div>
 
             <div class="roadmap-item priority">
-              <h3>Main Menu</h3>
-              <p>Implement functionality for the v0.5 main menu layout and continue developing the planned Resume, Settings, Controls, and Exit Game options.</p>
+              <h3>Settings, Controls, and Dev Commands</h3>
+              <p>Connect the remaining menu options and add audio volume controls.</p>
             </div>
 
             <div class="roadmap-item priority">
-              <h3>Basic Enemies</h3>
-              <p>Expand the current target/enemy prototype with basic enemy behavior, spawning, and combat interaction.</p>
+              <h3>Score and Kill Tracking</h3>
+              <p>Track zombie kills and display the player’s score.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -78,8 +83,8 @@
             </div>
 
             <div class="roadmap-item priority">
-              <h3>Crafting Menu</h3>
-              <p>Continue developing the crafting interface and its recipe, requirement, and item-creation behavior. The crafting panel has received the military tablet styling.</p>
+              <h3>Additional Crafting Recipes</h3>
+              <p>Expand the initial four recipes and give Wood a use in crafting.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -93,8 +98,8 @@
             </div>
 
             <div class="roadmap-item priority">
-              <h3>Refine Character and Enemies</h3>
-              <p>Improve the player character, enemy models, behaviors, feedback, and related interface presentation.</p>
+              <h3>Aiming and Combat Feedback</h3>
+              <p>Refine third-person aiming and add clearer player respawn feedback, zombie damage reactions, and death animations.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -123,8 +128,8 @@
             </div>
 
             <div class="roadmap-item priority">
-              <h3>Expanded Interaction Prompts</h3>
-              <p>Improve contextual world-space prompts so interaction text changes based on the nearby object and available action.</p>
+              <h3>Additional Interaction Prompts</h3>
+              <p>Extend the existing pickup prompts to other objects and actions.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -146,11 +151,6 @@
               <h3>Web / Firebase Exploration</h3>
               <p>Investigate Firebase and a possible web-based version or online data feature after the core game systems are stable.</p>
             </div>
-
-            <div class="roadmap-item priority">
-              <h3>Final Integration / Polish</h3>
-              <p>Connect remaining systems, polish the UI, fix bugs, test gameplay, prepare the final build, and complete the final demonstration.</p>
-            </div>
           </div>
         </details>
 
@@ -162,6 +162,46 @@
             </span>
           </summary>
           <div class="roadmap-content">
+            <div class="roadmap-item completed">
+              <h3>Main Menu and Pause Menu</h3>
+              <p>Play opens the wasteland and Exit closes the game. Escape opens the pause menu, where players can resume or return to the main menu.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Directional Movement and Rifle Animations</h3>
+              <p>The survivor walks, sprints, strafes, crouches, and jumps. Upper-body rifle animations play while the character moves.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Music, Footsteps, and Sound Effects</h3>
+              <p>Menu and gameplay music, ambience, movement-based footsteps, weapon sounds, and button sounds are implemented.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Zombie AI, Waves, and Wave HUD</h3>
+              <p>Zombies pursue and attack the player. The wave spawner tracks survivors, starts the next wave, and updates the enemy count and countdown.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Player Damage and Respawning</h3>
+              <p>Player health responds to damage and healing. Respawning restores health and preserves inventory while the wave continues.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Resource Spawning and Manual Pickup</h3>
+              <p>Five resources spawn on walkable ground. Pickups align to the terrain and display a name and quantity. Pressing E collects a pickup when the full quantity fits.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Crafting and Ammunition</h3>
+              <p>The crafting panel checks materials and available space, consumes ingredients, and creates one of four recipe outputs. Rifle Ammo produces 30 rounds per craft.</p>
+            </div>
+
+            <div class="roadmap-item completed">
+              <h3>Healing Items and Armor</h3>
+              <p>Bandages and Medkits restore health from the hotbar. Equipping the Light Armor Vest reduces incoming damage by 15%.</p>
+            </div>
+
             <div class="roadmap-item completed">
               <h3>Military Tablet UI Styling</h3>
               <p>Updated the hotbar, inventory, crafting panel, tooltip panel, notes panel, and ammo counter panel to use a consistent ruggedized military tablet appearance. These interfaces now share a visual direction across the gameplay HUD and screen overlays.</p>

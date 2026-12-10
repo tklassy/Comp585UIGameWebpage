@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="390" viewBox="0 0 560 390" role="img" aria-labelledby="title desc">
+  <title id="title">How Gameplay Updates the HUD</title>
+  <desc id="desc">Pickups and crafting change the inventory and recipe display. Enemy hits and healing change the health bar and HP number. The wave spawner updates the enemy counter and next-wave countdown.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#47594b"/>
+    </marker>
+  </defs>
+  <style>
+    .node { fill: #f7f5f0; stroke: #778474; stroke-width: 1.4; }
+    .state { fill: #dce6d6; stroke: #627763; }
+    .edge { fill: none; stroke: #47594b; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+    text { font: 600 16px Arial, sans-serif; text-anchor: middle; fill: #302f2c; }
+    .label { font-size: 13px; font-weight: 400; paint-order: stroke; stroke: #f7f5f0; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect width="560" height="390" rx="10" fill="#f7f5f0"/>
+  <path d="M 12 140 H 548" stroke="#d9d7cb"/>
+  <path d="M 12 276 H 548" stroke="#d9d7cb"/>
+  <path class="edge" d="M 147 42 H 171 V 60 H 199"/>
+  <path class="edge" d="M 147 104 H 171 V 86 H 199"/>
+  <path class="edge" d="M 340 61 H 367 V 42 H 391"/>
+  <path class="edge" d="M 340 85 H 367 V 104 H 391"/>
+  <path class="edge" d="M 147 178 H 171 V 196 H 199"/>
+  <path class="edge" d="M 147 240 H 171 V 222 H 199"/>
+  <path class="edge" d="M 340 209 H 391"/>
+  <path class="edge" d="M 232 332 H 264 V 309 H 391"/>
+  <path class="edge" d="M 232 352 H 265 V 363 H 391"/>
+  <g>
+    <rect class="node" x="8" y="18" width="139" height="48" rx="8"/>
+    <text x="77.5" y="38.5"><tspan x="77.5">Collect a</tspan><tspan x="77.5" dy="18">pickup</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="8" y="80" width="139" height="48" rx="8"/>
+    <text x="77.5" y="109.5"><tspan x="77.5">Craft a recipe</tspan></text>
+  </g>
+  <g>
+    <rect class="node state" x="202" y="49" width="138" height="48" rx="8"/>
+    <text x="271" y="69.5"><tspan x="271">Inventory</tspan><tspan x="271" dy="18">quantities</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="394" y="18" width="158" height="48" rx="8"/>
+    <text x="473" y="38.5"><tspan x="473">Inventory slots</tspan><tspan x="473" dy="18">and hotbar</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="394" y="80" width="158" height="48" rx="8"/>
+    <text x="473" y="100.5"><tspan x="473">Materials in</tspan><tspan x="473" dy="18">recipe panel</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="8" y="154" width="139" height="48" rx="8"/>
+    <text x="77.5" y="174.5"><tspan x="77.5">Zombie hits</tspan><tspan x="77.5" dy="18">player</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="8" y="216" width="139" height="48" rx="8"/>
+    <text x="77.5" y="236.5"><tspan x="77.5">Use a bandage</tspan><tspan x="77.5" dy="18">or medkit</tspan></text>
+  </g>
+  <g>
+    <rect class="node state" x="202" y="185" width="138" height="48" rx="8"/>
+    <text x="271" y="214.5"><tspan x="271">Player health</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="394" y="185" width="158" height="48" rx="8"/>
+    <text x="473" y="205.5"><tspan x="473">Health bar and</tspan><tspan x="473" dy="18">HP number</tspan></text>
+  </g>
+  <g>
+    <rect class="node state" x="35" y="319" width="197" height="48" rx="8"/>
+    <text x="133.5" y="339.5"><tspan x="133.5">Wave spawner</tspan><tspan x="133.5" dy="18">tracks enemies</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="394" y="285" width="158" height="48" rx="8"/>
+    <text x="473" y="305.5"><tspan x="473">Wave number and</tspan><tspan x="473" dy="18">zombies remaining</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="394" y="339" width="158" height="48" rx="8"/>
+    <text x="473" y="359.5"><tspan x="473">Next-wave</tspan><tspan x="473" dy="18">countdown</tspan></text>
+  </g>
+  <text class="label" x="328" y="353">Wave cleared</text>
+</svg>

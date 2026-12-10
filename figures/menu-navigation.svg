@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="370" viewBox="0 0 530 370" role="img" aria-labelledby="title desc">
+  <title id="title">Menu and Interface Navigation</title>
+  <desc id="desc">Play opens gameplay. Exit closes the game. Inventory opens alongside crafting. Escape opens the pause menu, which offers Resume and Exit to Main Menu.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#47594b"/>
+    </marker>
+  </defs>
+  <style>
+    .node { fill: #f7f5f0; stroke: #778474; stroke-width: 1.4; }
+    .state { fill: #dce6d6; stroke: #627763; }
+    .edge { fill: none; stroke: #47594b; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+    text { font: 600 16px Arial, sans-serif; text-anchor: middle; fill: #302f2c; }
+    .label { font-size: 13px; font-weight: 400; paint-order: stroke; stroke: #f7f5f0; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect width="530" height="370" rx="10" fill="#f7f5f0"/>
+
+  <path class="edge" d="M 334 49 H 399"/>
+  <path class="edge" d="M 244 74 V 145"/>
+  <path class="edge" d="M 192 198 V 226 H 65 V 296"/>
+  <path class="edge" d="M 145 299 V 264 H 222 V 201"/>
+  <path class="edge" d="M 313 198 V 226 H 418 V 296"/>
+  <path class="edge" d="M 350 299 V 264 H 284 V 201"/>
+  <path class="edge" d="M 486 326 H 511 V 105 H 306 V 77"/>
+  <g>
+    <rect class="node state" x="168" y="24" width="166" height="50" rx="8"/>
+    <text x="251" y="54.5"><tspan x="251">Main Menu</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="402" y="24" width="116" height="50" rx="8"/>
+    <text x="460" y="54.5"><tspan x="460">Close game</tspan></text>
+  </g>
+  <g>
+    <rect class="node state" x="168" y="148" width="166" height="50" rx="8"/>
+    <text x="251" y="178.5"><tspan x="251">Gameplay</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="22" y="299" width="186" height="54" rx="8"/>
+    <text x="115" y="322.5"><tspan x="115">Inventory and</tspan><tspan x="115" dy="18">Crafting</tspan></text>
+  </g>
+  <g>
+    <rect class="node" x="328" y="299" width="158" height="54" rx="8"/>
+    <text x="407" y="331.5"><tspan x="407">Pause Menu</tspan></text>
+  </g>
+  <text class="label" x="367" y="39">Exit</text>
+  <text class="label" x="267" y="119">Play</text>
+  <text class="label" x="117" y="219">Open inventory</text>
+  <text class="label" x="165" y="257">Close inventory</text>
+  <text class="label" x="367" y="219">Escape</text>
+  <text class="label" x="335" y="257">Resume / Escape</text>
+  <text class="label" x="418" y="97">Exit to Main Menu</text>
+</svg>
