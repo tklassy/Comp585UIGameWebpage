@@ -183,7 +183,7 @@ function switcher(){
 function viewerFrame(entry){
  const frame=document.createElement('iframe');frame.title=entry.name+' 3D viewer';frame.name=entry.id;frame.allowFullscreen=true;
  frame.onload=()=>{if(frame.isConnected&&night)frame.contentWindow.postMessage({type:'apply-lighting',dark:true},'*')};
- if(window.widgets)frame.srcdoc=window.widgets[entry.bundle];else frame.src='models/'+entry.bundle+'.html';
+ if(window.widgets)frame.srcdoc=window.widgets[entry.bundle];else frame.src={"haven": "models/haven.html?v=c1a242cb944a", "humvee": "models/humvee.html?v=ea9414b31b63"}[entry.bundle];
  $('custom').replaceChildren(frame);
 }
 window.addEventListener('message',e=>{
@@ -254,7 +254,7 @@ async function route(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  if(!document.fullscreenElement)$('viewer').scrollIntoView({block:'start'});
  try{
-  await script('js/thumbnails.js');
+  await script('js/thumbnails.js?v=49aee847fdb4');
   if(token!==routeToken)return;
   const cats=[...new Set(group.items.map(a=>a.category))];
   $('category').replaceChildren(new Option('All subtypes',''),...cats.map(s=>new Option(s,s)));
