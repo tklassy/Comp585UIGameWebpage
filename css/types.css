@@ -1,0 +1,79 @@
+/* Model type index */
+.library-tools{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.06fr) auto;gap:12px 15px;align-items:end}
+.library-tools .searchbox,.library-tools .field{display:grid;gap:6px;min-width:0}
+.library-tools label{font-size:.93rem}
+.library-tools input,.library-tools select{width:100%;height:42px;text-overflow:ellipsis;font-size:.945rem}
+.library-tools .maps-link{line-height:42px;color:#344f63;font-weight:600}
+#clear{font-weight:600;min-height:42px;padding-inline:3px}
+#matches{font-weight:600;line-height:1.4}
+.inventory .sets{display:block}
+.index-links{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(203px,100%),1fr));gap:3px 20px}
+#houses .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+#houses .index-links{display:block}
+.set:has(.family) .index-links{grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:12px 18px}
+.family{padding:8px 0 10px}
+.family strong{font-size:1rem}
+.family>small{display:block;color:#53635f;margin:3px 0 8px;font-size:.8rem}
+.variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.set .variants a{background:#e7eef2;margin:0;padding:9px 3px;text-align:center;color:#284c5d;border-radius:6px;font-size:.86rem}
+.set .variants a:hover{background:#d0e1da;color:#203f33}
+.set h4{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.set h4 small{font:normal .82rem "IBM Plex Sans","Segoe UI",sans-serif;color:#54625d}
+.set a{padding:6px 4px;margin:1px -4px;text-decoration:none}
+.set a span{text-decoration:underline;text-decoration-color:#99acad;line-height:1.32}
+.set a small,#list .choice small{display:block;font-size:.8rem;line-height:1.3;margin-top:4px;color:#58655f;font-weight:400}
+#list .choice small{font-size:.74rem;color:#4d5e54;margin-top:2px}
+.set a:hover span{text-decoration-color:#38554d}
+#viewer .byline{display:block;font-size:.79rem;color:#42576a;margin-top:4px;overflow-wrap:anywhere}
+#viewer #name{font-size:1.38rem}
+#viewer .model-heading{margin-bottom:10px}
+#viewer #regular.special{height:clamp(698px,79dvh,794px)}
+#viewer #custom{flex:1;min-height:0;overflow:hidden;border-radius:12px}
+#viewer #custom iframe{height:100%}
+#viewer:is(.expanded,:fullscreen) #regular.special{min-height:595px;flex:1}
+#viewer #filter{font-size:.9rem}
+#viewer #close-browser{display:none}
+@media(max-width:800px){
+ #viewer .chooser{grid-template-columns:minmax(0,1fr) auto}
+ #viewer #close-browser{display:flex;grid-column:2;grid-row:1;background:var(--pine);color:white}
+ #viewer #filter{grid-column:1;grid-row:1}
+ #viewer #category{grid-column:1/-1}
+}
+#viewer #list p{font-size:.9rem;margin:10px 7px}
+#viewer #switches{grid-template-columns:78px repeat(8,minmax(0,1fr));padding:7px 9px;gap:3px 4px}
+#viewer #switches a{font-size:.845rem;min-height:35px;display:flex;align-items:center;justify-content:center;line-height:1.22}
+#viewer #switches a:first-child{padding-inline:1px}
+#viewer #switches a:last-of-type{grid-column:auto}
+@media(max-width:1080px){
+ #viewer #switches{display:flex;gap:8px}
+ #viewer #switches a:not(:first-child){display:none}
+ #viewer #switches a:first-child{flex:none;padding:8px 6px}
+ #viewer #switches select{display:block;flex:1}
+}
+@media(max-width:900px){
+ .library-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
+ .library-tools .searchbox{grid-column:1/-1}
+ #viewer #regular.special{height:755px}
+}
+@media(max-width:670px){
+ .library-tools{padding:12px 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .library-tools input,.library-tools select{font-size:.90rem;padding-inline:8px}
+ .library-tools .maps-link,#clear{grid-column:1/-1;line-height:1.25;min-height:0;padding:4px 0;text-align:left;font-size:.9rem}
+ .library-tools label{font-size:.85rem}
+ #viewer #name{font-size:1.19rem}
+ #viewer #regular.special{height:clamp(720px,87dvh,785px)}
+ #viewer .studio{padding:10px}
+ #viewer #switches a:first-child{padding-inline:2px}
+ #viewer .byline{font-size:.75rem}
+ .searching .collection-body{padding:11px 14px}
+ .searching .action{padding:8px 10px;font-size:.86rem;gap:7px}
+ .searching .viewer-link h3{font-size:1.07rem}
+}
+@media(max-width:375px){
+ .library-tools{grid-template-columns:1fr}
+ #viewer #regular.special{height:750px}
+ #viewer .studio{padding:9px 6px}
+ #viewer .model-heading{padding-inline:2px}
+ #viewer #switches select{padding-inline:6px;max-width:calc(100% - 76px)}
+ .searching .collection-body{flex-wrap:wrap}
+}

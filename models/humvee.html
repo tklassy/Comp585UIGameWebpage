@@ -166,7 +166,26 @@ h3{font-size:16px}
 @media(max-height:585px) and (max-width:880px){.titlebar{display:none}article:not(.full):not(:fullscreen) #stage{height:47dvh;min-height:0}#presets button{min-height:30px;flex-direction:row}#presets button svg{display:none}#cameras{padding:5px}}
 @media(max-height:455px){.titlebar{display:none}.head,section{padding-block:7px}.head{min-height:36px}.camhead{display:none}#presets button{min-height:28px;padding-block:4px}#presets button svg{display:none}#cameras{padding:4px}}
 
-</style></head>
+@media (min-width:620px) and (max-width:880px){
+  article:not(.full):not(:fullscreen) #stage{height:clamp(205px,calc(100dvh - 380px),470px)}
+  .titlebar{display:flex;min-height:36px;padding-block:3px}
+  .titlebar h2{font-size:16px}
+  #cameras{padding:6px 10px}
+  .camhead{display:none}
+  #presets button{min-height:34px;flex-direction:row;gap:5px;padding-block:6px}
+  #presets button svg{width:15px}
+  .range{margin-top:6px}
+  .buttons button,.buttons.four button,#engine{min-height:32px}
+  #motion .buttons,#bodyControls .buttons+.row,#bodyControls .row+.buttons,#access .buttons{margin-top:6px}
+  #signals{margin-top:6px}
+  aside{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr}
+  .head{grid-column:1/-1;min-height:35px;padding:5px 12px}
+  #motion{grid-row:2/4;border-right:1px solid var(--line)}
+  #motion,#access,#bodyControls{padding:7px 11px}
+  .note{display:none}
+  }
+  @media(max-width:330px){#presets button{font-size:10.5px}.tools{gap:3px}.name{font-size:12px;padding-inline:6px}}
+  </style></head>
 <body>
 
 <main><article id="panel"><div class="row titlebar"><h2>Humvee <span>· Close</span></h2><div class="strip"><div class="readout"><b id="speedValue">0</b><span>km/h</span></div><div class="readout"><b id="rpmValue">0</b><span>rpm</span></div><div id="status" class="status">Engine off</div></div></div><div id="stage">
@@ -646,4 +665,9 @@ async function init(){
  loaded=true;preset('outside');render();$('report').hidden=true;document.body.dataset.ready='true';
 }
 init().catch(error);
+window.addEventListener('message',evt=>{
+ if (evt.source!==parent || evt.data?.type!=='apply-lighting')return;
+ $(evt.data.dark?'night':'day').click();
+});
+for (const id of ['night','day']) $(id).addEventListener('click',()=>parent.postMessage({type:'lighting585',dark:id==='night'},'*'));
 </script></body></html>

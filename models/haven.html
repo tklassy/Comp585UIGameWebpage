@@ -167,7 +167,11 @@ aside{border-right:1px solid #d5cdbf;background:#f2ede5}
 @media(max-width:345px){.tools,.rail{padding:5px}#spin span{display:none}#room{min-width:0;flex:1}.group button,#spin,#reset{min-width:28px}#levels button{padding-inline:4px}.tools .group button{min-width:28px}#zoom{min-width:33px}}
 @media(max-height:585px) and (max-width:800px){.detail{display:none}.floors{padding-block:6px}.titlebar{padding-block:6px}#stage{min-height:0}}
 @media(max-height:455px){.detail{display:none}#stage{min-height:0}.titlebar,.floors{padding-block:4px}.floors{flex-direction:row}.actions{width:auto}.actions span{display:none!important}}
-</style></head>
+main{display:flex;height:100%;flex-direction:column}
+  aside,.titlebar{display:none!important}
+  article{height:100%;min-width:0;min-height:0}
+  #panel #stage{flex:1;min-height:130px;height:auto}
+  </style></head>
 <body>
 
 <main>
@@ -659,7 +663,7 @@ canvas.addEventListener('wheel',e=>{
 window.addEventListener('keydown',e=>{
  if(e.key==='Escape')turn(false);
  if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT'||!active.length)return;
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowLeft'?-1:1))}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();parent.postMessage({type:'step585',dir:e.key==='ArrowLeft'?-1:1},'*')}
  if(e.key==='+'||e.key==='=')magnify(1.2);
  if(e.key==='-')magnify(1/1.2);
  if(e.key==='0')$('reset').click();
@@ -672,5 +676,10 @@ new ResizeObserver(()=>{
  rect=[canvas.clientWidth,canvas.clientHeight];fit();queue();
 }).observe(canvas);
 try{catalog();setup();select(Math.max(0,getHash()))}catch(err){error(err)}
+window.addEventListener('message',evt=>{
+ if (evt.source!==parent || evt.data?.type!=='apply-lighting')return;
+ $(evt.data.dark?'night':'day').click();
+});
+for (const id of ['night','day']) $(id).addEventListener('click',()=>parent.postMessage({type:'lighting585',dark:id==='night'},'*'));
 </script></body></html>
 
