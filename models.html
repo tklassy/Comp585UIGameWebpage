@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COMP 585 UI Game | Model Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
+    <link rel="stylesheet" href="css/explore.css" />
+  </head>
+  <body class="explore">
+    <div class="site-container">
+      <header>
+        <div class="content-wrap">
+          <h1 id="pageTitle">Model Library</h1>
+          <p id="intro">Browse 508 models across 12 collections, including character outfits, house upgrades and vehicle variants. Explore Atropia and Torbia in the map viewer.</p>
+          <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
+        </div>
+      </header>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="models.html" aria-current="page">Model Library</a>
+        <a href="atropia.html">Atropia Map</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="changelog.html">Changelog</a>
+      </nav>
+      <main>
+        <div id="library" class="page-content">
+          <div class="library-tools">
+            <label for="query">Find a model</label>
+            <div class="searchbox"><input type="search" id="query" placeholder="Search by name, category or map" autocomplete="off"><button type="button" hidden id="clear">Clear</button></div>
+            <div class="jumps"><a href="#game">Game models</a><a href="#field">World models</a><a href="#maps">Maps</a></div>
+          </div>
+          <p id="matches" role="status" hidden></p>
+          <div id="groups"></div>
+        </div>
+        <div id="viewer" hidden>
+          <div id="switches" role="navigation" aria-label="3D collections"></div>
+          <div id="regular">
+            <aside id="browser">
+              <div class="chooser">
+                <input id="filter" type="search" placeholder="Find in collection" aria-label="Find in collection" autocomplete="off">
+                <select id="category" aria-label="Filter by category"></select>
+              </div>
+              <div id="list"></div>
+            </aside>
+            <div class="studio">
+              <div class="model-heading">
+                <div class="namebox"><span id="sub"></span><h2 id="name" aria-live="polite"></h2></div>
+                <div class="stepper">
+                  <button id="browse" aria-expanded="false" aria-controls="browser">Browse</button>
+                  <span id="position"></span>
+                  <button id="prev" aria-label="Previous model" title="Previous model">‹</button>
+                  <button id="next" aria-label="Next model" title="Next model">›</button>
+                  <button id="expand" aria-label="Expand viewer" title="Expand viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+                </div>
+              </div>
+              <div class="stage" id="stage">
+                <canvas id="view" tabindex="0" aria-label="3D model. Drag or use arrow keys to orbit. Scroll or pinch to zoom."></canvas>
+                <div id="report" role="status" hidden></div>
+                <div id="options">
+                  <button id="alternate" hidden></button><button id="park" hidden>Park Humvee</button><button id="lamp" hidden>Light on</button>
+                  <button id="animate" hidden>Play motion</button><button id="pose" hidden>Bind pose</button>
+                  <select id="variant" aria-label="Model variant" hidden></select>
+                </div>
+                <span id="tris"></span><span id="scale"></span>
+              </div>
+              <div class="controls">
+                <div class="presets" role="group" aria-label="Camera view">
+                  <button data-preset="orbit">Orbit</button><button data-preset="front">Front</button><button data-preset="side">Side</button><button data-preset="top">Top</button>
+                </div>
+                <button id="rotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7C0 9 1 17 12 17s12-8 5-10m-6 0H6l3-4"/></svg>Rotate</button>
+                <div class="lighting" role="group" aria-label="Lighting">
+                  <button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button>
+                </div>
+                <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></div>
+              </div>
+            </div>
+          </div>
+          <div id="custom" hidden></div>
+          <div id="tips">Drag to orbit · Scroll or pinch to zoom · Shift-drag to pan · Double-click to reset</div>
+        </div>
+      </main>
+      <footer><div class="content-wrap">
+        <p>COMP 585 UI Game Development Project</p><p>Fall 2026</p>
+      </div></footer>
+    </div>
+    <script src="js/catalog.js"></script>
+    <script src="js/geometry.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/viewer.js"></script>
+  </body>
+</html>

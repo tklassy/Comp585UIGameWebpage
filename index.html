@@ -11,6 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
 </head>
 
 <body>
@@ -25,16 +26,18 @@
           overview, roadmap, and a changelog with expandable implementation
           notes.
         </p>
-          <p class="as-of-date"><strong>As of:</strong> November 9, 2026</p>
+          <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
         </div>
       </header>
 
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="project.html">Project Overview</a>
-      <a href="roadmap.html">Roadmap</a>
-      <a href="changelog.html">Changelog</a>
-    </nav>
+    <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="models.html">Model Library</a>
+        <a href="atropia.html">Atropia Map</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="changelog.html">Changelog</a>
+      </nav>
 
     <section class="ai-notice">
       <div class="notice-content">
@@ -110,6 +113,16 @@
                 Original project goals, current implementation, UI systems,
                 layout patterns, and technology stack.
               </p>
+            </a>
+
+            <a class="page-card" href="models.html">
+              <h3>Model Library</h3>
+              <p>Search the 3D collections and inspect characters, equipment, vehicles and buildings.</p>
+            </a>
+
+            <a class="page-card" href="atropia.html">
+              <h3>Atropia Map</h3>
+              <p>Explore Qaya Pass in daylight or at night, then switch to Torbia’s San Isidro Basin.</p>
             </a>
 
             <a class="page-card" href="roadmap.html">

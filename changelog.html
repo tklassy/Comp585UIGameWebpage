@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
     <style>
       .change-entry {
         background: #f7f5f0;
@@ -79,18 +80,60 @@
             interface changes made during development of the COMP 585 UI Game.
             Each change can be expanded to view additional implementation notes.
           </p>
-          <p class="as-of-date"><strong>As of:</strong> December 9, 2026</p>
+          <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
         </div>
       </header>
 
-      <nav>
+      <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="project.html">Project Overview</a>
+        <a href="models.html">Model Library</a>
+        <a href="atropia.html">Atropia Map</a>
         <a href="roadmap.html">Roadmap</a>
-        <a href="changelog.html">Changelog</a>
+        <a href="changelog.html" aria-current="page">Changelog</a>
       </nav>
 
       <main class="page-content">
+        <details class="date-entry" id="december-15-2026">
+          <summary>
+            December 15, 2026
+            <span class="date-description">
+              3D Model Library, Interactive Maps, and Website Navigation
+            </span>
+          </summary>
+          <div class="date-content">
+            <details class="change-entry">
+              <summary>Added a Searchable 3D Model Library</summary>
+              <div class="change-documentation">
+                <p>The <a href="models.html">Model Library</a> groups 508 models into 12 collections. Visitors can search by name, category, or map and open an individual model directly from the results.</p>
+                <p>The viewers support rotation, zoom, and day and night lighting. The Haven Heights viewer also shows individual floors and rooms. The Humvee viewer includes interior seating positions and working doors.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Interactive Maps of Atropia and Torbia</summary>
+              <div class="change-documentation">
+                <p>The <a href="atropia.html">map viewer</a> opens at Qaya Pass in Atropia. Visitors can switch to San Isidro Basin in Torbia, select a landmark, or explore either region in 3D or from an overhead site plan.</p>
+                <p>The Day and Night controls change the lighting across the terrain, streets, and buildings. Each region includes 33 saved views and illustrated location cards that move the camera to selected landmarks.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Website Navigation</summary>
+              <div class="change-documentation">
+                <p>The homepage and shared navigation now link to the Model Library and Atropia Map. Visitors can switch collections directly from a model viewer or return to the library.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated the Roadmap’s Default View</summary>
+              <div class="change-documentation">
+                <p>The <a href="roadmap.html">Roadmap</a> now opens with both To Do and Completed collapsed. Each section expands independently.</p>
+              </div>
+            </details>
+          </div>
+        </details>
+
         <details class="date-entry" id="december-9-2026">
           <summary>
             December 9, 2026
