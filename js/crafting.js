@@ -20,7 +20,7 @@ function head(txt,action=''){return `<div class="barhead"><h4>${txt}</h4>${actio
 function tag(txt,cls=''){return `<span class="tag ${cls}">${txt}</span>`}
 function small(k,n=0){let it=I[k];return `<button class="mini" onclick="inspect('${k}')">${img(it.art)}<span>${it.name}</span>${n?`<b class="num">×${n}</b>`:''}</button>`}
 function mini(obj){return `<div class="flex wrap">${mapjoin(E(obj),([k,v])=>small(k,v))}</div>`}
-function goBook(group='',station='',phase='',needle=''){filters={group,station,phase,needle};go('book',true)}
+function goBook(group='',station='',phase='',needle=''){filters={group,station,phase,needle};go('book',{preserve:true})}
 function pick(k,sub=''){let it=I[k];return `<button class="pick" onclick="inspect('${k}')">${img(it.art)}<span class="grown"><b>${it.name}</b><small>${sub||it.group}</small></span>${ico('arrowr')}</button>`}
 function card(k,sub){let it=I[k],r=R[k];return `<button class="card" onclick="inspect('${k}')"><div class="pic">${img(it.art)}</div>${tag(r?'P'+it.phase:'LOOT','corner')}<h3>${it.name}</h3><div class="sub">${sub||(r?S[r.station].name+(r.count>1?' · ×'+r.count:''):'Collection only')}</div></button>`}
 const list=a=>`<div class="grid">${mapjoin(a,k=>card(k))}</div>`;
@@ -33,12 +33,12 @@ const main=$('craft-display'),dlg=$('craft-dialog'),menu=$('craft-nav');
 menu.innerHTML=mapjoin(tools,([id,name,g])=>`<button data-tool="${id}" aria-controls="craft-display">${ico(g)}${name}</button>`);
 menu.addEventListener('click',e=>{
  const button=e.target.closest('button[data-tool]');
- if(button)go(button.dataset.tool);
+ if(button)go(button.dataset.tool,{scroll:false});
 });
 function paintNav(){
  for (const b of menu.children) b.setAttribute('aria-pressed',String(b.dataset.tool===page));
 }
-function go(v,preserve=false,scroll=true){
+function go(v,{preserve=false,scroll=true}={}){
  if(dlg.open)dlg.close();
  page=v;historyItems=[];
  if(!preserve){
@@ -47,6 +47,12 @@ function go(v,preserve=false,scroll=true){
   if(page==='book')filters={group:'',station:'',phase:'',needle:''};
   if(page==='library'){groupArt='';queryArt=''}
  }
+ renderTool();
+ syncPage();
+ if(scroll)menu.scrollIntoView({block:'start'});
+}
+function renderTool(){
+ const v=page;
  pageNum=0;
  paintNav();
  $('workstation-list').hidden=v!=='stations';
@@ -55,10 +61,6 @@ function go(v,preserve=false,scroll=true){
  if(v==='library')updateArt();
  if(v==='map')updateMap();
  if(v==='plan')updatePlan();
- if(scroll){
-  syncPage();
-  menu.scrollIntoView({block:'start'});
- }
 }
 window.addEventListener('keydown',e=>{
  if(e.key!=='/'||dlg.open||e.ctrlKey||e.altKey||e.metaKey||/input|select|textarea/i.test(e.target.tagName))return;
@@ -83,7 +85,7 @@ function core(){
  let pool=V(I).filter(x=>x.group===coreGroup);
  const families=coreGroup==='Core'?['Field','Industrial','Electrical','Survival']:[coreGroup];
  return title('Materials & components','Select a material to see where it comes from, how to process it and every recipe that uses it.')+
- `<div class="tabs">${mapjoin(['Core','Components','Pantry'],k=>`<button class="chip ${k===coreGroup?'on':''}" onclick="coreGroup='${k}';go('core',true)">${k} · ${V(I).filter(x=>x.group===k).length}</button>`)}</div><div class="notice">${coreGroup==='Core'?'The 29 core material types cover four families. The common stock stays useful throughout the game. Advanced parts are made on demand.':coreGroup==='Components'?'Refine small batches before long expeditions. The copper winding is a motor part, distinct from the insulated wire used in lighting.':'Grain, fruit and tea support optional food recipes. Packed snow is always available from cold stores.'}</div>`+
+ `<div class="tabs">${mapjoin(['Core','Components','Pantry'],k=>`<button class="chip ${k===coreGroup?'on':''}" onclick="coreGroup='${k}';go('core',{preserve:true,scroll:false})">${k} · ${V(I).filter(x=>x.group===k).length}</button>`)}</div><div class="notice">${coreGroup==='Core'?'The 29 core material types cover four families. The common stock stays useful throughout the game. Advanced parts are made on demand.':coreGroup==='Components'?'Refine small batches before long expeditions. The copper winding is a motor part, distinct from the insulated wire used in lighting.':'Grain, fruit and tea support optional food recipes. Packed snow is always available from cold stores.'}</div>`+
  mapjoin(families,f=>{let a=pool.filter(x=>!x.family||x.family===f);return head(f,tag(a.length+' items','gray'))+`<div class="grid">${mapjoin(a,x=>card(x.id,`${x.uses.length} uses · ${x.harvest?'Gather':R[x.id]?S[R[x.id].station].name:'Loot'}`))}</div>`})+
  head('When supplies run low')+`<div class="panel">${flow([['dirty_water','Collect or fill a bottle'],['filter_media','Coal + cloth makes three'],['water','Spend one cartridge']])}<div class="sepline"></div><p>Combine one dirty bottle and one cartridge by hand. Drinking the resulting water restores 35 hydration and returns one empty bottle. Crafting with water consumes the unit, including its container.</p></div>`;
 }
@@ -95,7 +97,7 @@ function book(){
  <select aria-label="Category" id="group" onchange="filters.group=this.value;updateBook()">${options(groups.map(g=>[g,g]),filters.group,'All categories')}</select>
  <select aria-label="Station" id="station" onchange="filters.station=this.value;updateBook()">${options([['craft','All formulas'],['loot','Collection only'],...E(S).map(([k,s])=>[k,s.name])],filters.station,'All sources')}</select>
  <select aria-label="Phase" id="phase" onchange="filters.phase=this.value;updateBook()">${options(phases.slice(1).map((g,i)=>[i+1,'P'+(i+1)+' · '+g]),filters.phase,'Any phase')}</select>
- <button class="link" onclick="goBook()">Clear</button></div>
+ <button class="link" onclick="go('book',{scroll:false})">Clear</button></div>
  <div class="toolrow"><b id="resultCount" class="small" role="status"></b><div class="treebar">${mapjoin(['grid','table'],k=>`<button id="${k}Btn" onclick="mode='${k}';updateBook(true)">${k==='grid'?'Cards':'Formulas'}</button>`)}</div></div><div id="results"></div>`
 }
 const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -145,7 +147,7 @@ function table(headings,lines){return `<div class="tablebox"><table><thead><tr>$
 function itemrow(k,sub){return `<button class="itemrow" onclick="inspect('${k}')">${img(I[k].art)}<span>${I[k].name}<small>${sub}</small></span></button>`}
 
 
-function viewSite(n){selected=n;mapQuery='';go('map',true)}
+function viewSite(n){selected=n;mapQuery='';go('map',{preserve:true})}
 function mapPage(){
  return title('Where to gather','Each numbered site provides a guaranteed resource bundle and local supplies. Select a marker for exact quantities, coordinates and uses.')+
  `<div class="filters" style="margin-bottom:15px"><select aria-label="Highlight supply" id="res" onchange="mapQuery=this.value;selected=H.findIndex(x=>x.base[mapQuery]||x.extra[mapQuery]);if(selected<0)selected=0;updateMap()">${options([...new Set(H.flatMap(x=>[...K(x.base),...K(x.extra)]))].sort().map(k=>[k,I[k].name]),mapQuery,'Highlight a material')}</select><span class="minor small" id="siteCount"></span></div>
@@ -268,7 +270,7 @@ function expand(targets,build){
  for(const k of order)emit(k);
  return {gather,crafts,stations,spare,order:ordered}
 }
-function preset(name){planner=({starter:{bench:1,bandage:1,tool_kit:1},power:{ion_cell:1},armor:{t07_helmet:1,t07_armor:1,t07_legs:1,t07_boots:1,t07_bag:1},trek:{bedroll:1,headlamp:1,water:3,ration:2,bandage:2},jet:{jetpack:1}})[name];withFacilities=false;go('plan')}
+function preset(name){planner=({starter:{bench:1,bandage:1,tool_kit:1},power:{ion_cell:1},armor:{t07_helmet:1,t07_armor:1,t07_legs:1,t07_boots:1,t07_bag:1},trek:{bedroll:1,headlamp:1,water:3,ration:2,bandage:2},jet:{jetpack:1}})[name];withFacilities=false;go('plan',{scroll:page!=='plan'})}
 function supplyRun(gather){
  let left={...gather},visits=[],candidates=H.map(n=>({id:n.id,name:n.name,hours:n.hours,q:{...n.base,...n.extra}})).concat(DB.interactions.filter(a=>a.hours&&!a.consume).map(n=>({id:n.id,name:n.name,hours:n.hours,q:n.yields})));
  for(let z=0;z<candidates.length;z++){
@@ -394,5 +396,5 @@ $('crafting').addEventListener('click',e=>{
  menu.scrollIntoView({block:'start'});
 });
 window.addEventListener('hashchange',follow);
-go('stations',false,false);
+renderTool();
 follow();
