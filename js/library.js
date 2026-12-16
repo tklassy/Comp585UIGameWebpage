@@ -4,14 +4,32 @@ const target=(group,id)=>group.slug==='armor-sets'?'#quartermaster/'+(id||4):'#v
 const imageSource=path=>window.embeddedImages?.[path]||path;
 const openText=label=>`<span class="action">${label} <span aria-hidden="true">→</span></span>`;
 const mapGroups=[
- {slug:'A',title:'Atropia',region:'Qaya Pass',count:135,desc:'Explore Compact V3 from Haven at Qaya Central to the coastal ports. Visit 20 resource sites or follow either train route.'},
- {slug:'T',title:'Torbia',region:'San Isidro Basin',count:33,desc:'Follow the river past the island airfield and into the freight towns of San Isidro Basin.'}
+ {slug:'A',title:'Atropia',region:'Qaya Pass',count:135,desc:'Explore the playable region around Haven. Find 20 resource sites, ten radio parts and two rail routes.'},
+ {slug:'T',title:'Torbia',region:'San Isidro Basin',count:33,desc:'Torbia is a map study in the model library. Follow the river from the island airfield to the freight towns of San Isidro Basin.'}
 ];
+// The catalog includes source models beyond the equipment and vehicles in the playable scenes.
+const collectionNotes={
+ vehicles:'The player can drive the Humvee. The collection also includes parked vehicles, rail cars, aircraft and ships.',
+ weapons:'The collection includes 25 models. In Atropia, Locator.exe lists the 21 weapons available to the player.',
+ wearables:'Compare seven Quartermaster outfits with other helmets, bags, mobility gear and winter clothing. The game assigns protection to 53 wearable items.'
+};
+for(const group of collections)if(collectionNotes[group.slug])group.desc=collectionNotes[group.slug];
 const libraryName=$('pageTitle').textContent,libraryIntro=$('intro').textContent;
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');
 const byModel=new Map(collections.flatMap(g=>g.items.map(x=>[x.id,g])));
 // The library counts each model once. The two extra views reuse those assets.
-const armorSets={slug:'armor-sets',title:'Armor Sets',short:'Armor Sets',items:[{"name":"Rivet","theme":"Scrapyard salvager","tier":1,"dr":10},{"name":"Briar","theme":"Woodland scout","tier":2,"dr":16},{"name":"Kiln","theme":"Fire & rescue","tier":3,"dr":22},{"name":"Sounder","theme":"Harbor salvage","tier":4,"dr":28},{"name":"Drift","theme":"Alpine medic","tier":5,"dr":34},{"name":"Bastion","theme":"Heavy response","tier":6,"dr":40},{"name":"Zenith","theme":"Experimental exosuit","tier":7,"dr":46}]};
+// Atropia and Wasteland rate helmet, chest, legs, boots and bag in this order.
+const armorSets={slug:'armor-sets',title:'Armor Sets',short:'Armor Sets',items:[
+ {name:'Rivet',theme:'Scrapyard salvager',tier:1,ratings:[2, 10, 1, 1, 0.5]},
+ {name:'Briar',theme:'Woodland scout',tier:2,ratings:[3, 16, 2, 1.5, 1]},
+ {name:'Kiln',theme:'Fire & rescue',tier:3,ratings:[4, 22, 3, 2, 1.5]},
+ {name:'Sounder',theme:'Harbor salvage',tier:4,ratings:[5, 28, 4, 2.5, 2]},
+ {name:'Drift',theme:'Alpine medic',tier:5,ratings:[6, 34, 5, 3, 2.5]},
+ {name:'Bastion',theme:'Heavy response',tier:6,ratings:[7, 40, 6, 4, 3]},
+ {name:'Zenith',theme:'Experimental exosuit',tier:7,ratings:[8, 46, 7, 5, 4]}
+]};
+const totalProtection=ratings=>Math.min(70,ratings.reduce((sum,value)=>sum+value,0));
+for(const set of armorSets.items)set.dr=totalProtection(set.ratings);
 const craftingOrder=['Workstations','Core materials','Components','Pantry','Food & water','Medical','Field gear','Equipment','Quartermaster','Lighting','Survey','Storage','Haven','Transport','Resource nodes','Resource cargo','Natural sources','Legacy pickups','Winter'];
 const crafting={slug:'crafting',title:'Crafting',short:'Crafting',hero:'Foundry_bench',image:'crafting',color:'#efdcc1',
  desc:'Inspect workstations, materials, components and finished items. Each model links to its recipe or collection site in the crafting system.',
@@ -28,7 +46,7 @@ function findArmor(words){
 }
 function armorCard(entries,filtering){
  const chosen=entries.find(x=>x.tier===4)||entries[0];
- const setLinks=entries.map(x=>`<a class="set-link" href="#quartermaster/${x.tier}"><b>Tier ${x.tier} · ${x.name}</b><span>${escapeHTML(x.theme)}</span><small>${x.dr}% damage reduction</small></a>`).join('');
+ const setLinks=entries.map(x=>`<a class="set-link" href="#quartermaster/${x.tier}"><b>Tier ${x.tier} · ${x.name}</b><span>${escapeHTML(x.theme)}</span><small>${x.dr}% full outfit</small></a>`).join('');
  return `<article class="collection" id="armor-sets" style="--tint:#dae5ee">
    <a class="viewer-link" href="#quartermaster/${chosen.tier}">
     <div class="preview"><img loading="lazy" src="${imageSource('images/library/armor-sets.webp')}" alt="Rivet, Sounder and Zenith armor sets"></div>

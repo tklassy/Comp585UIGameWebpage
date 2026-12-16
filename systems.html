@@ -18,8 +18,8 @@
       <header>
         <div class="content-wrap">
           <h1>In game Systems</h1>
-          <p>Explore Qaya Pass from the first supply run to the final radio upgrade at Haven.</p>
-          <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
+          <p>Explore Atropia, stock the shelves at Haven and restore the rooftop radio in Containment Protocol.</p>
+          <p class="as-of-date"><strong>As of:</strong> December 16, 2026</p>
         </div>
       </header>
       <nav aria-label="Main">
@@ -36,8 +36,8 @@
           <section class="feature craft">
             <div>
               <h2 id="crafting-title">Crafting and workstations</h2>
-              <p>Pressing <kbd>C</kbd> opens Crafting.exe beside the inventory. Players can check ingredients and make hand recipes here. For a station recipe, <kbd>G</kbd> opens the screen at the matching workbench.</p>
-              <p>Crafting draws from the bag first, then the hotbar. If the bag has no room for the result, the player keeps all the materials.</p>
+              <p>Pressing <kbd>Tab</kbd> or <kbd>C</kbd> opens Inventory.exe with the backpack, equipment slots and hand recipes together. Picking a category reveals its recipes. Selecting one shows the amount already owned and any missing ingredients.</p>
+              <p>To build a workbench, the player combines four wood and three scrap metal, carries the bench to the ground-floor workshop at Haven and presses <kbd>E</kbd> at the marker. Using the installed screen brings the camera in close and adds the workbench recipes to the hand recipes.</p>
               <div class="links">
                 <a class="primary" href="#crafting/book">Browse recipes <span>↓</span></a>
                 <a href="#crafting/plan">Build planner</a>
@@ -53,12 +53,11 @@
             <section class="guide">
               <h3>Inventory controls</h3>
               <dl class="controls">
-                <div><dt><kbd>E</kbd></dt><dd>Pick up an item or interact with a nearby object.</dd></div>
-                <div><dt><kbd>G</kbd></dt><dd>Gather supplies or use a station screen.</dd></div>
-                <div><dt><kbd>P</kbd></dt><dd>Open or close the phone.</dd></div>
-                <div><dt><kbd>C</kbd></dt><dd>Switch between crafting and the bag.</dd></div>
-                <div><dt><kbd>Tab</kbd></dt><dd>Close or reopen the last tablet app.</dd></div>
-                <div><dt><kbd>B</kbd></dt><dd>Open the character and equipment panel.</dd></div>
+                <div><dt><kbd>E</kbd></dt><dd>Collect the highlighted item, install a station or use its screen.</dd></div>
+                <div><dt><kbd>Tab</kbd></dt><dd>Open inventory from the field or another app. Press again to close it.</dd></div>
+                <div><dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Select a hotbar slot. Press the same key to put the item away.</dd></div>
+                <div><dt><kbd>B</kbd></dt><dd>Check equipped gear and statistics in Character.exe.</dd></div>
+                <div><dt><kbd>I</kbd></dt><dd>Find supplies in Atropia with Locator.exe and mark a source on the map.</dd></div>
               </dl>
             </section>
             <section class="guide example">
@@ -69,12 +68,20 @@
                 <button data-recipe="light_armor_vest" aria-pressed="false">Light armor vest</button>
               </div>
               <div id="formula" aria-live="polite"></div>
-              <div class="links"><a href="#crafting/station/hands">All 32 hand recipes →</a></div>
+              <div class="links"><a href="#crafting/station/hands">All 33 hand recipes →</a></div>
             </section>
           </div>
+          <section class="guide">
+            <h3>What happens to a stack?</h3>
+            <div class="facts">
+              <div><h4>In the backpack</h4><p>A left click shows item details and the available actions. A right click uses a consumable. Shift-clicking armor equips it directly from the bag.</p></div>
+              <div><h4>On the hotbar</h4><p>Eight quick slots stay at the top of the tablet, separate from the 32 backpack slots. The garage chute skips every item on this row.</p></div>
+              <div><h4>In a recipe</h4><p>Crafting checks the bag first, then the hotbar and finally nearby <a href="#haven-storage">Haven shelves</a>. If the result won’t fit, the player keeps the ingredients.</p></div>
+            </div>
+          </section>
           <section id="craft-tools" class="guide" aria-labelledby="craft-heading">
             <h3 id="craft-heading">Crafting at Haven</h3>
-            <p>Of the 235 recipes, 32 can be made by hand. The rest use workstations at Haven. The dispatch board also offers one supply exchange.</p>
+            <p>Of the 236 recipes, 33 can be made by hand and 203 require a station. The dispatch board offers one supply exchange. Separate equipment lists add 21 workbench choices and six ammo types available by hand.</p>
             <div id="craft-nav" role="group" aria-label="Crafting tools"></div>
             <div id="workstation-list">
               <p class="caption">Select a station to see how to build it, inspect its model or browse its recipes.</p>
@@ -90,7 +97,7 @@
             <div>
               <h2 id="movement-title">Movement on foot</h2>
               <p>Players move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and use the mouse to look around. The scroll wheel brings the camera into first person or pulls it back for a third-person view.</p>
-              <p>The phone’s Vitals panel tracks stamina and jetpack charge separately. A player who runs out of stamina can still use a charged jetpack.</p>
+              <p>The exposed edge of the phone shows health, stamina and jetpack charge. A player who runs out of stamina can still fly on battery power. Food and water appear in Vitals.</p>
               <div class="links"><a class="primary" href="models.html#view/characters/Recruit">Preview the Recruit <span>→</span></a><a href="models.html#armor-sets">Armor sets</a></div>
             </div>
             <a class="feature-art" href="models.html#view/characters/Recruit"><img src="images/library/people.webp" alt="Character models from the survivor group" /><span>Character preview ↗</span></a>
@@ -106,7 +113,7 @@
               </dl>
             </section>
             <section class="guide speeds">
-              <h3>Ground speed</h3>
+              <h3>Base ground speed</h3>
               <div class="choice-row" id="speed-picks" role="group" aria-label="Leg equipment">
                 <button data-speed="1" aria-pressed="true">Standard</button>
                 <button data-speed="1.5" aria-pressed="false">Exo legs</button>
@@ -118,18 +125,38 @@
             <h3>Stamina and mobility gear</h3>
             <div class="facts">
               <div><h4>Sprinting</h4><p>Sprinting uses 11 stamina per second. Recovery starts after 0.55 seconds and restores 17 per second. After exhaustion, sprinting unlocks again at 22 stamina.</p></div>
-              <div><h4><a href="models.html#view/wearables/RidgeExo">Exo legs ↗</a></h4><p>Equipping exo legs in the character panel increases horizontal speed by 50% in every ground movement mode. Leg armor shares this equipment slot.</p></div>
-              <div><h4><a href="models.html#view/wearables/KestrelPack">Kestrel jetpack ↗</a></h4><p>A full charge gives up to five seconds of thrust. Landing recharges the pack, taking 2.5 seconds from empty.</p></div>
+              <div><h4><a href="models.html#view/wearables/RidgeExo">Exo legs ↗</a></h4><p>New games start with Exo Legs in the bag. Equipping them adds 50% to base ground speed and 3% protection. Other leg armor uses the same slot.</p></div>
+              <div><h4><a href="models.html#view/wearables/KestrelPack">Kestrel jetpack ↗</a></h4><p>A full battery gives five seconds of thrust. Releasing <kbd>Space</kbd> restores four units per second, even in midair. A full recharge from empty takes 25 seconds.</p></div>
             </div>
           </section>
+          <section class="guide">
+            <h3>Checking the route while moving</h3>
+            <div class="facts">
+              <div><h4>Phone</h4><p><kbd>G</kbd> or <kbd>P</kbd> raises the phone. Players can leave an objective in view while moving, then hold <kbd>Left Alt</kbd> to select an app.</p></div>
+              <div><h4>Compass</h4><p>The compass rim and map turn with the camera. Coordinates, heading and distance stay in the case. <kbd>Q</kbd> opens the radial menu and <kbd>M</kbd> opens Map.exe.</p></div>
+              <div><h4>Tablet</h4><p><kbd>T</kbd> opens the desktop. Weather.exe shows the day, time and conditions. Players can select clear skies, overcast, mist, rain or a storm. Auto returns control to the field clock.</p></div>
+            </div>
+          </section>
+          <div class="pair">
+            <section class="guide">
+              <h3>Protection and damage</h3>
+              <p>The helmet, chest, legs, boots and bag contribute to a combined protection limit of 70%. The jetpack has its own slot. Character.exe shows how the equipped pieces look together.</p>
+              <p>When an enemy lands a hit, an edge marker shows the direction and a number shows how much health was lost after armor. The blocks above an enemy show its remaining health.</p>
+            </section>
+            <section class="guide">
+              <h3>Spending skill points</h3>
+              <p>Each enemy defeated earns one point by default. <kbd>K</kbd> opens Skills.exe near the starting node. Scrolling out reveals 11,520 skills across Vitality, Mobility, Salvage, Driving, Engineering and Medicine.</p>
+              <p>A search for a stat such as sprint speed leads to matching nodes. Selecting one previews the path, its cost and the change in bonuses. <strong>Learn path</strong> buys the missing nodes together.</p>
+            </section>
+          </div>
         </article>
 
         <article id="vehicles" data-system="vehicles" aria-labelledby="vehicles-title" tabindex="-1">
           <section class="feature drive">
             <div>
               <h2 id="vehicles-title">Driving the Humvee</h2>
-              <p>At either front door, <kbd>F</kbd> puts the player in the driver’s seat. The Humvee shifts through five forward gears automatically, reaching 76 km/h forward and 24 km/h in reverse.</p>
-              <p>The driving display shows speed, engine RPM and gear. Once the vehicle has stopped, <kbd>F</kbd> returns the player to a clear spot outside.</p>
+              <p>At a front door, <kbd>E</kbd> seats the player in the Humvee. A player approaching in first person stays in the cab. The truck shifts through three forward gears and reaches 55 mph.</p>
+              <p>The dashboard shows speed and engine RPM. Once the Humvee stops, <kbd>E</kbd> returns the player to a clear spot outside. The Controls page in Settings lists the driving commands.</p>
               <div class="links"><a class="primary" href="models.html#view/vehicles/Cabin">Explore the cabin <span>→</span></a><a href="atropia.html#A/134">Find the garage</a></div>
             </div>
             <a class="feature-art" href="models.html#view/vehicles/Cabin"><img src="images/library/humvee.webp" alt="Inspect the Humvee interior and exterior in 3D" /><span>Humvee · 3D ↗</span></a>
@@ -154,7 +181,7 @@
           </div>
           <section class="guide">
             <h3>Recovery and parking</h3>
-            <p>Holding <kbd>R</kbd> for 1.25 seconds while stopped returns the Humvee to an open bay at <a href="#haven">Haven</a>. The garage can also recall the truck. Loading a game saved while driving places the player beside the parked vehicle, with Haven as the fallback if the area is blocked.</p>
+            <p>Holding <kbd>R</kbd> for 1.25 seconds while stopped returns the Humvee to an open bay at <a href="#haven">Haven</a>. On foot, the player can use <kbd>E</kbd> at the garage recall panel on the right pillar. Loading a game saved while driving places the player beside the parked vehicle, with Haven as the fallback if the area is blocked.</p>
           </section>
         </article>
 
@@ -162,8 +189,8 @@
           <section class="feature home">
             <div>
               <h2 id="haven-title">Haven at Qaya Central</h2>
-              <p>The furnished house at airfield A3 starts with Tier 1 services. <kbd>H</kbd> opens Haven.exe, and <kbd>E</kbd> at either garage terminal opens the House panel.</p>
-              <p>On foot on the south driveway, the player can activate each upgrade in order at no material cost. The house stays furnished as new services come online.</p>
+              <p>The house at airfield A3 starts with Tier 1 services. <kbd>H</kbd> opens Haven.exe. The house terminals at the garage entrance open the same panel with <kbd>E</kbd>.</p>
+              <p>Players can review the five tiers from the field. Activating an upgrade requires standing on the south driveway. Each upgrade is free and unlocks the next tier.</p>
               <div class="links"><a class="primary" href="models.html#view/houses/V3_V2Tier5">Inspect the house <span>→</span></a><a href="atropia.html#A/20">Map cutaway</a></div>
             </div>
             <a class="feature-art" href="atropia.html#A/0"><img src="images/locations/A0.webp?v=82d9ffcba325" alt="Haven at the Qaya Central airfield" /><span>Haven on the map ↗</span></a>
@@ -182,10 +209,18 @@
               <div><h4><a href="atropia.html#A/134">Garage ↗</a></h4><p>The garage can mark Haven as a waypoint or recall the existing Humvee to an empty bay. The phone tracks the active dispatch run.</p></div>
             </div>
           </section>
+          <section id="haven-storage" class="guide">
+            <h3>Sorting a haul at Haven</h3>
+            <div class="facts">
+              <div><h4>Garage chute</h4><p>One press of <kbd>E</kbd> sends eligible crafting supplies and consumables from the backpack to their assigned shelves. Moving a stack to the hotbar first keeps it in hand.</p></div>
+              <div><h4>Six supply shelves</h4><p>Metals, fabrication, provisions, medical supplies, electronics and textiles each have a shelf. On foot at Haven, the player can craft with stored supplies without collecting them first.</p></div>
+              <div><h4>Personal chests</h4><p>The garage and bedroom each have a general chest. Only the player fills them. A terminal shows the bag and storage grids side by side. Shift-click moves a whole stack between them.</p></div>
+            </div>
+          </section>
           <section class="guide dispatch">
             <h3>A dispatch run</h3>
-            <ol><li>Choose one of the 20 destinations at Haven.</li><li>Travel within 32 metres of the selected site.</li><li>Return to Haven on foot and put an item from the bag into the stash.</li></ol>
-            <p>Three local save slots preserve the service tier, stash, dispatch progress and world clock. With a save active, the game autosaves on return to Haven or completion of a run.</p>
+            <ol><li>Open Dispatch in Haven.exe and choose one of 20 destinations.</li><li>Travel within 32 metres of the selected site.</li><li>Return to Haven on foot and put an item from the bag into the stash.</li></ol>
+            <p>Three local save slots preserve the service tier, storage, dispatch progress and world clock. With a save active, the game autosaves on return to Haven or completion of a run.</p>
             <div class="links"><a href="atropia.html#A/21">Garage entrance →</a><a href="atropia.html#A/8">Roof garden →</a></div>
           </section>
         </article>
@@ -194,8 +229,8 @@
           <section class="feature radio">
             <div>
               <h2 id="radio-title">Restoring the Haven radio</h2>
-              <p>Ten signal chests across Atropia each hold one part for the radio at Haven. Players can collect the parts in any order and install them in tier order at the worktable.</p>
-              <p>Installing the relay decoder at Tier 10 restores the signal and wins the game. <strong>Continue exploring</strong> keeps the world open after the win.</p>
+              <p>Ten signal chests across Atropia each hold one part for the radio at Haven. Players can collect the parts in any order. The radio on the roof accepts one part at a time, in tier order.</p>
+              <p>Installing the relay decoder at Tier 10 restores the signal and wins the game. Players can keep exploring or start a new radio hunt with larger patrols.</p>
               <div class="links">
                 <a class="primary" href="#radio-upgrades">Explore all 10 tiers <span>↓</span></a>
                 <a href="atropia.html#A/0">Haven on the map ↗</a>
@@ -243,16 +278,24 @@
                   <p id="radio-coords"></p>
                 </div>
               </div>
-              <p><strong>★ Haven</strong> · The radio sits on the south wall, about 11 metres west of the garage driveway.</p>
+              <p><strong>★ Haven</strong> · The radio terminal sits on the roof beside the antenna mast.</p>
             </section>
           </div>
           <section class="guide radio-steps">
             <h3>From the first chest to the final signal</h3>
             <ol>
-              <li><strong>Mark a chest</strong><p>Pressing <kbd>P</kbd> opens the phone. Players hold <kbd>Left Alt</kbd> to select Relay, then choose a part to mark its chest on the map.</p></li>
-              <li><strong>Recover the part</strong><p>At the gold crest, <kbd>G</kbd> opens the chest. Relay stores the part even if the bag is full. Tracking a recovered part points back to the worktable.</p></li>
-              <li><strong>Upgrade at Haven</strong><p>At the mounted radio screen, <kbd>G</kbd> opens the upgrade panel. Each tier uses the next part in the sequence. No other materials are required.</p></li>
+              <li><strong>Mark a chest</strong><p><kbd>J</kbd> opens Dispatch.exe. Choosing a part in Radio and selecting <strong>Track chest</strong> marks its location. The phone’s Relay app keeps the objective visible on the way.</p></li>
+              <li><strong>Recover the part</strong><p>At the gold crest, <kbd>E</kbd> transfers the part to a free backpack slot. If the bag is full, the part stays in the chest. Tracking a recovered part points back to Haven.</p></li>
+              <li><strong>Upgrade at Haven</strong><p>If a part is in storage, the radio lists where to retrieve it. With the next part in the bag, <kbd>E</kbd> at the rooftop screen opens the upgrade panel. Installing it consumes that part.</p></li>
             </ol>
+          </section>
+          <section class="guide">
+            <h3>After the signal returns</h3>
+            <div class="facts">
+              <div><h4>Continue exploring</h4><p>The completed radio stays online. Ordinary supplies and patrols return at 05:00 on days 3, 6, 9 and every third day thereafter.</p></div>
+              <div><h4>Clear completed</h4><p>Dispatch.exe lists finished jobs separately. Clearing the list hides those entries and leaves the installed parts, score and completed runs intact.</p></div>
+              <div><h4>Prestige</h4><p>After confirmation, the radio resets, field loot and chests refill and each site gains one more enemy. Haven, gear, stored items, skills, kills and score carry over. Unclaimed enemy drops disappear.</p></div>
+            </div>
           </section>
         </article>
       </main>
@@ -263,6 +306,6 @@
     <script src="js/systems.js?v=b36e47251e4b"></script>
     <script src="js/crafting-data.js?v=b52632d44fbb"></script>
     <script src="js/crafting-preview.js?v=bca37af3e9eb"></script>
-    <script src="js/crafting.js?v=88f377226c65"></script>
+    <script src="js/crafting.js?v=2f059f7dcc7e"></script>
   </body>
 </html>

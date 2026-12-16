@@ -11,7 +11,7 @@ const details = {
   },
   T: {
     name: 'Torbia', places: [0, 5, 9, 11], title: 'San Isidro Basin',
-    intro: 'Four river crossings connect the northern terraces, the island airfield and the freight towns to the south.',
+    intro: 'This map study shows the northern terraces, island airfield and freight towns. The game’s level selector offers Atropia and Wasteland.',
     desc: 'The river divides the basin around Isla Verde. The port, the industrial district and the residential streets of Santa Rita follow its banks.'
   }
 };
@@ -39,7 +39,7 @@ function describe(region) {
   $('facts').innerHTML = facts.map(([label, count]) =>
     `<div><dt>${label}</dt><dd>${count}</dd></div>`).join('');
   $('other').href = '#' + other;
-  $('other').textContent = 'Explore ' + details[other].name + ' →';
+  $('other').textContent = other === 'T' ? 'View the Torbia map study →' : 'Explore Atropia →';
   $('places').replaceChildren();
   for (const index of d.places) {
     const v = r.views[index], b = document.createElement('button');
@@ -111,6 +111,19 @@ const sites = [
   ['Grain Bank', 'Grain store', 'Food', 110],
   ['Relay Centre', 'Signal station', 'Electronics', 111]
 ];
+// Order follows the radio console at Haven, independent of the site numbers.
+const radioParts = new Map([
+  ['High Water', 'Receiver chassis'],
+  ['Qaya Coal', 'Power cell'],
+  ['Cedar Mill', 'Tuning dial'],
+  ['Atlas Radio', 'Frequency crystal'],
+  ['Canal Hospital', 'Speaker module'],
+  ['Bazaar Plaza', 'Filter board'],
+  ['Copper House', 'Copper coil'],
+  ['Caspian Motel', 'Signal meter'],
+  ['Cypress Salvage', 'Antenna mast'],
+  ['Relay Centre', 'Relay decoder']
+]);
 const filter = $('resource-type');
 for (const resource of [...new Set(sites.map(site => site[2]))].sort()) {
   filter.add(new Option(resource, resource));
@@ -119,8 +132,10 @@ sites.forEach(([name, landmark, resource, index], i) => {
   const id = String(i + 1).padStart(2, '0');
   const item = document.createElement('li');
   item.dataset.resource = resource;
+  const part = radioParts.get(name);
   item.innerHTML = `<span class="marker">${id}</span>
-    <div class="site-name"><strong>${name}</strong><span>${landmark} · <a href="systems.html#crafting/map/${i+1}" aria-label="See ${resource.toLowerCase()} and other supplies at ${name}">${resource}</a></span></div>
+    <div class="site-name"><strong>${name}</strong><span>${landmark} · <a href="systems.html#crafting/map/${i+1}" aria-label="See ${resource.toLowerCase()} and other supplies at ${name}">${resource}</a></span>
+      ${part ? `<span>Signal chest · ${part}</span>` : ''}</div>
     <div class="site-actions">
       <button aria-label="View ${name} on map">View on map</button>
       <a href="models.html#view/buildings/V3_Works${id}" aria-label="Open ${name} 3D model">3D model</a>

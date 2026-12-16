@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Last synced Comp585Game commit: 9fc435f3aba74a60b5b0ea8ca2acc97b10991000 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -76,11 +75,10 @@
         <div class="content-wrap">
           <h1>Development Changelog</h1>
           <p>
-            A chronological record of project decisions, UI features, fixes, and
-            interface changes made during development of the COMP 585 UI Game.
-            Each change can be expanded to view additional implementation notes.
+            Changes to Containment Protocol and the project website, grouped by
+            work cycle. Expand a date and select a change to read the details.
           </p>
-          <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
+          <p class="as-of-date"><strong>As of:</strong> December 16, 2026</p>
         </div>
       </header>
 
@@ -104,9 +102,128 @@
           </summary>
           <div class="date-content">
             <details class="change-entry">
+              <summary>Added Atropia and the Haven Base</summary>
+              <div class="change-documentation">
+                <p>The main menu now opens on a scene at Qaya Central. The player can start in Atropia or choose the Wasteland practice map. A vehicle and runners pass through the background while the tablet stays in place.</p>
+                <p>In Atropia, the player leaves Haven to search 20 resource sites in Qaya Pass. Supplies go back to the house for storage, crafting, and the next trip. The garage, workshop, and roof each serve a different part of the trip.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Built a Tablet Desktop and Hands-Free Phone</summary>
+              <div class="change-documentation">
+                <p>The tablet slides up from the hotbar. T opens the desktop, Tab goes straight to Inventory.exe, and the Start menu lists the available apps. The taskbar shows the open app, date, and time.</p>
+                <p>G opens the phone without stopping movement. The player can keep an objective in view while driving and hold Left Alt to select another app. With the phone tucked away, its edge still shows health, stamina, and jetpack charge. Vitals adds food and thirst.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Connected the Compass, Map, and Waypoints</summary>
+              <div class="change-documentation">
+                <p>The minimap and compass markings rotate together as the camera turns, on foot and in the Humvee. Coordinates, heading, and distance stay upright in the case. Pressing Q moves the compass to the center and fades the map to reveal the radial shortcuts.</p>
+                <p>A destination chosen on the map also appears on the phone and dashboard. The player can leave the map screen and keep following the same waypoint.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added the Kestrel Jetpack and a Drivable Humvee</summary>
+              <div class="change-documentation">
+                <p>The jetpack uses a rechargeable battery. Releasing thrust lets the battery recharge even while the player is airborne. New games also start with Exo Legs in the backpack. Equipping them increases movement speed by 50%.</p>
+                <p>The Humvee has cab and chase views, a three-speed transmission, dashboard instruments, and engine sounds. Entering from first person keeps the camera in the cab. The garage panel recalls the vehicle to Haven.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Reworked Inventory and Equipment</summary>
+              <div class="change-documentation">
+                <p>The backpack and equipment slots share a window with hand crafting. The eight-slot hotbar has its own row above the desktop, so the player can see the selected item and ammunition while using another app.</p>
+                <p>Item details show quantities, restored vitals, or the change in protection from an equipment swap. Right-click uses a consumable. Left-click opens item actions, including Drop and Delete. Deleting a stack requires confirmation.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Crafting Stations and Storage at Haven</summary>
+              <div class="change-documentation">
+                <p>Atropia’s tablet shows recipes that can be made by hand. Pressing E at a bench brings its screen into view and adds the recipes for that station. The player can browse by category, check what is missing, and see how much of the output is already on hand.</p>
+                <p>The garage chute sends eligible backpack supplies to six shelf groups and leaves the hotbar alone. At home, recipes can draw from those shelves. Shift-click transfers a full stack between the two inventory grids. Separate chests in the garage and bedroom stay outside automatic sorting.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Item Search and Pickup Feedback</summary>
+              <div class="change-documentation">
+                <p>Locator.exe groups items by category, including separate Weapons, Ammo, and Armor &amp; gear tabs. Following a recipe ingredient leads to its sources. Back restores the previous selection and source. The paperclip helper reappears after a delay, with an extra second for each dismissal during a visit.</p>
+                <p>Five muted background colors indicate rarity. A centered E prompt identifies the item in focus. Nearby drops are spaced apart so the player can take a single stack. A looted chest loses its marker.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Connected Dispatch to the Rooftop Radio</summary>
+              <div class="change-documentation">
+                <p>Ten chests contain ten distinct radio parts. At High Water, for example, the player can recover the receiver chassis and bring it to the first installation at Haven. Dispatch.exe tracks progress, and the phone’s Relay page keeps the next destination visible.</p>
+                <p>Every part takes up inventory space until it is stored or installed. The rooftop console shows each new radio stage. Tier 10 restores the signal and gives the player a choice to continue exploring or start Prestige.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Patrols, Site Resets, and Prestige</summary>
+              <div class="change-documentation">
+                <p>Zombies, bandits, rebels, survivors, and military patrols populate Atropia. Their equipment and supplies vary by group. A distant hit can draw an enemy beyond its normal patrol area. If the player disappears from view, the enemy investigates the last known position.</p>
+                <p>Ordinary loot and patrols return at 05:00 on days 3, 6, 9, and so on. Prestige immediately refreshes supplies and radio chests, restarts the radio hunt, and increases enemy numbers. Gear, skills, base upgrades, and score carry over.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Expanded the Character Sheet and Armor Ratings</summary>
+              <div class="change-documentation">
+                <p>Character.exe displays a rotating view of the equipped character beside the equipment list and statistics. The player can drag the model to inspect a change, then check protection, score, kills, day, and Prestige on the same screen.</p>
+                <p>All 53 wearable pieces have protection values. Helmets, chest armor, leg armor, boots, and bags contribute to a total capped at 70%. The jetpack has a separate slot.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Six Skill Branches and Route Selection</summary>
+              <div class="change-documentation">
+                <p>Skills.exe opens close to the starting node. Zooming out reveals 11,520 nodes and 12,500 links across Vitality, Mobility, Salvage, Driving, Engineering, and Medicine.</p>
+                <p>Defeating enemies earns points. Searching for a skill highlights a route and shows its cost before the player commits. Moving the pointer now redraws the highlight separately from the rest of the tree.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Combat and Damage Feedback</summary>
+              <div class="change-documentation">
+                <p>The equipment catalog includes 19 ranged items, two melee items, and six ammunition types. Held models carry the sight details in first and third person. The center crosshair disappears while aiming.</p>
+                <p>Block-shaped health bars appear above enemies. When the player takes a hit, an edge marker indicates the direction and a number shows the health lost after armor. Consecutive hits can share a readout.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added a Day and Night Cycle With Weather</summary>
+              <div class="change-documentation">
+                <p>The phone and tablet share the game clock. Lamps follow the time of day. The forecast moves through clear skies, overcast skies, mist, rain, and storms. Weather.exe shows the current conditions and offers a manual override or a return to automatic weather.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Save Slots, Settings, and Help</summary>
+              <div class="change-documentation">
+                <p>Three local slots store the player’s progress and show time played. Continue loads the latest game. Save checks protect read-only files, and a temporary autosave failure at Haven can retry once before prompting the player.</p>
+                <p>The main menu and pause menu share difficulty, field of view, look sensitivity, audio settings, and control lists. Help.exe explains gear, storage, and the restock schedule. Developer commands can skip six hours, grant skill points, or free a stuck player.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Fixed Pickup Imports and Checked Atropia Routes</summary>
+              <div class="change-documentation">
+                <p>Three older pickup prefabs were linked back to their parent so the Wasteland scene could load them. The skill display now checks for its CanvasRenderer before applying clipping. Two scenes also had an unused reference to a removed ambience clip cleared.</p>
+                <p>The Unity Editor reported 142 of 142 startup checks passed. Atropia completed all 1,147 navigation checks across 230 groups. Eleven routes needed connected segments to reach the destination.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
               <summary>Added the In game Systems Guide</summary>
               <div class="change-documentation">
-                <p>The <a href="systems.html">In game Systems page</a> now presents Crafting, Movement, Vehicles, Haven House and Radio in one continuous guide. Interactive examples show how equipment affects movement speed and which services each house upgrade unlocks.</p>
+                <p>The <a href="systems.html">In game Systems page</a> brings together guides to crafting, movement, vehicles, Haven, and the radio. Interactive examples show how equipment affects movement speed and which services each house upgrade unlocks.</p>
               </div>
             </details>
 
@@ -122,7 +239,7 @@
               <summary>Added the Foundry Crafting Collection</summary>
               <div class="change-documentation">
                 <p>The Model Library’s <a href="models.html#crafting">Crafting category</a> brings together 279 models. It adds 43 Foundry designs and eight original pickup models alongside 228 existing entries.</p>
-                <p>The <a href="systems.html#crafting/book">recipe book</a> and <a href="systems.html#crafting/plan">build planner</a> are part of the Crafting panel. Visitors can search 235 recipes and one exchange, compare stations, inspect 3D models and find supplies at 20 collection sites. The Armor Sets viewer can send a mixed outfit directly to the planner.</p>
+                <p>The <a href="systems.html#crafting/book">recipe book</a> and <a href="systems.html#crafting/plan">build planner</a> are part of the Crafting panel. Visitors can search recipes, compare stations, inspect 3D models, and find supplies at 20 collection sites. The Armor Sets viewer can send a mixed outfit directly to the planner.</p>
               </div>
             </details>
 
@@ -138,14 +255,14 @@
               <summary>Added the Quartermaster Armor Viewer</summary>
               <div class="change-documentation">
                 <p>The <a href="models.html#armor-sets">Armor Sets section</a> follows Clothing &amp; Armor in the Model Library. Its Quartermaster viewer presents seven sets, from Rivet to Zenith. Visitors can inspect a full outfit or swap individual helmets, chest pieces, leg armor, boots, and backpacks between tiers.</p>
-                <p>The chest piece determines damage reduction, from 10% to 46%. The viewer calculates crafting costs for the current outfit. All <a href="models.html#armor-pieces">35 pieces</a> also appear under Clothing &amp; Armor in the Model Library.</p>
+                <p>The viewer calculates crafting costs for the selected outfit. In the game, each equipped piece contributes to protection. All <a href="models.html#armor-pieces">35 pieces</a> also appear under Clothing &amp; Armor in the Model Library.</p>
               </div>
             </details>
 
             <details class="change-entry">
               <summary>Added Interactive Maps of Atropia and Torbia</summary>
               <div class="change-documentation">
-                <p>The <a href="atropia.html">map viewer</a> opens at Qaya Pass in Atropia. Visitors can switch to San Isidro Basin in Torbia, select a landmark, or explore either region in 3D or from an overhead site plan.</p>
+                <p>The <a href="atropia.html">map viewer</a> opens at Qaya Pass in Atropia. The website also includes San Isidro Basin in Torbia as a map concept. Visitors can explore either region in 3D or from an overhead site plan. The playable destinations in Unity are Atropia and Wasteland.</p>
                 <p>The lighting controls switch between day and night. Illustrated location cards move the camera to landmarks in both regions. Atropia has 135 saved views and Torbia has 33.</p>
               </div>
             </details>
@@ -178,7 +295,7 @@
           <summary>
             December 9, 2026
             <span class="date-description">
-              Tim - Survival Gameplay Systems and UI Integration
+              Survival Gameplay Systems and UI Integration
             </span>
           </summary>
           <div class="date-content">
@@ -244,7 +361,7 @@
           <summary>
             November 9, 2026
             <span class="date-description">
-              Tim - Tablet Interface Styling, HUD Scaling, and Scene Cleanup
+              Tablet Interface Styling, HUD Scaling, and Scene Cleanup
             </span>
           </summary>
           <div class="date-content">
@@ -289,7 +406,7 @@
           <summary>
             October 23, 2026
             <span class="date-description">
-              Tim - HUD, inventory, and interaction UI expansion
+              HUD, inventory, and interaction UI expansion
             </span>
           </summary>
           <div class="date-content">
@@ -346,7 +463,7 @@
           <summary>
             October 8, 2026
             <span class="date-description">
-              Tim - Initial gameplay UI systems
+              Initial gameplay UI systems
             </span>
           </summary>
           <div class="date-content">
@@ -385,7 +502,7 @@
           <summary>
             September 2, 2026
             <span class="date-description">
-              Tim - Initial project proposal and UI direction
+              Initial project proposal and UI direction
             </span>
           </summary>
           <div class="date-content">

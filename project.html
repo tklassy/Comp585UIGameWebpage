@@ -19,11 +19,8 @@
       <header>
         <div class="content-wrap">
           <h1>Project Overview</h1>
-          <p>
-            The original proposal, current direction, major UI systems, and
-            technology used for the COMP 585 UI Game.
-          </p>
-          <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
+          <p>How the player explores Qaya Pass, manages supplies and restores the emergency radio in Containment Protocol.</p>
+          <p class="as-of-date"><strong>As of:</strong> December 16, 2026</p>
         </div>
       </header>
 
@@ -41,18 +38,18 @@
         <section class="project-section" id="gameplay-and-interfaces">
           <div class="content-wrap">
             <h2>Gameplay Loop and Interfaces</h2>
-            <p>In the December 9 build, players explore a wasteland in first or third person, collect materials, and craft supplies while fighting increasingly large waves of zombies.</p>
+            <p>The main map is <a href="atropia.html">Atropia’s Qaya Pass</a>. The player leaves Haven at Qaya Central in search of parts for a silent emergency radio. A trip can also take in a resource site, a delivery and a stop for supplies. The Humvee covers longer distances, while the jetpack helps reach roofs and cross gaps.</p>
             <figure class="project-figure" id="survival-loop">
-              <a class="figure-link" href="figures/survival-loop.svg" aria-label="Open full-size figure 1, Survival Gameplay Loop">
-                <img src="figures/survival-loop.svg" width="520" height="420" alt="A wave branches into combat or gathering and crafting. Clearing the wave starts the next one. Respawning returns the player to the same wave." />
+              <a class="figure-link" href="figures/survival-loop.svg" aria-label="Open full-size figure 1, A Supply Run from Haven">
+                <img src="figures/survival-loop.svg" width="620" height="420" alt="Choose a signal chest, recover its part and return to the roof. Repeat until the radio reaches tier 10, then continue or start Prestige." />
               </a>
-              <figcaption><strong>Figure 1. Survival Gameplay Loop</strong> Players can gather and craft during a wave. Clearing the last zombie starts the countdown. If the player dies, they return to the current wave with their inventory.</figcaption>
+              <figcaption><strong>Figure 1. A Supply Run from Haven</strong> The ten parts can be collected in any order. The rooftop console installs them in tier order. If a player finds a later part first, it can stay in the backpack until the radio is ready for it.</figcaption>
             </figure>
             <figure class="project-figure" id="menu-navigation">
-              <a class="figure-link" href="figures/menu-navigation.svg" aria-label="Open full-size figure 2, Menu and Interface Navigation">
-                <img src="figures/menu-navigation.svg" width="530" height="370" alt="The main menu leads to gameplay or exit. Inventory and crafting open together. The pause menu can resume gameplay or return to the main menu." />
+              <a class="figure-link" href="figures/menu-navigation.svg" aria-label="Open full-size figure 2, Opening a Screen in the Field">
+                <img src="figures/menu-navigation.svg" width="620" height="411" alt="T raises the tablet, G opens the hands-free phone and Q expands the compass. Escape closes the active screen before pausing." />
               </a>
-              <figcaption><strong>Figure 2. Menu and Interface Navigation</strong> Play loads the wasteland. Opening the inventory also opens crafting. Escape pauses gameplay so the player can resume or return to the main menu. The hotbar, health display, and wave counter remain on the gameplay HUD.</figcaption>
+              <figcaption><strong>Figure 2. Opening a Screen in the Field</strong> Reading a short objective while moving calls for a different screen from comparing equipment. The phone stays at the edge, leaving the route visible. Opening the tablet gives the pointer to the inventory while the world keeps running.</figcaption>
             </figure>
           </div>
         </section>
@@ -61,31 +58,31 @@
           <div class="content-wrap">
             <h2>Technical Overview</h2>
             <figure class="project-figure" id="gameplay-hud">
-              <a class="figure-link" href="figures/gameplay-hud.svg" aria-label="Open full-size figure 3, How Gameplay Updates the HUD">
-                <img src="figures/gameplay-hud.svg" width="560" height="390" alt="Inventory quantities update the hotbar and crafting panel. Damage and healing update the health display. The wave spawner updates the enemy count and countdown." />
+              <a class="figure-link" href="figures/gameplay-hud.svg" aria-label="Open full-size figure 3, From Two Cloth to a Health Update">
+                <img src="figures/gameplay-hud.svg" width="620" height="406" alt="The Bandage recipe checks cloth and space. If it succeeds, using the result while injured updates health. Otherwise the materials stay available." />
               </a>
-              <figcaption><strong>Figure 3. How Gameplay Updates the HUD</strong> Picking up a second piece of Cloth changes the recipe panel to show 2 of 2 available. If the output fits, Craft becomes available. Crafting consumes both pieces and adds one Bandage. Using it from the hotbar restores up to 20 HP and updates the health display.</figcaption>
+              <figcaption><strong>Figure 3. From Two Cloth to a Health Update</strong> Two pieces of cloth make a bandage. If the bag cannot hold the result, the player keeps the cloth. Right-clicking a bandage while injured restores up to 20 HP before Medicine bonuses. The number on the phone reflects the health actually recovered.</figcaption>
             </figure>
-            <p>Each item’s ScriptableObject links its inventory data to a world pickup. The resource spawner finds walkable ground, checks the surface height, and places the bottom of each model against it. Pressing E transfers the pickup only when the full quantity fits. Zombie navigation uses the baked NavMesh, and the wave spawner tracks enemies for the HUD.</p>
+            <p>The same item record supplies the icon, name and description wherever that item appears. The recipe checks available quantities and room for the result. Near Haven, eligible shelf stock also counts. The inventory and phone read the updated values after an item is crafted or used.</p>
+            <p>Station jobs take time. Walking out of range stops the job and leaves the ingredients intact. This matters when an enemy approaches while the player is reading a terminal.</p>
           </div>
         </section>
 
         <section class="project-section" id="crafting-recipes">
           <div class="content-wrap">
             <h2>Crafting Recipes</h2>
-            <p>The crafting panel shows the player’s current and required quantities for each ingredient. Crafting takes place immediately when both the ingredients and space for the output are available.</p>
+            <p>Inventory.exe offers 33 hand recipes. At Haven, a station also offers its own recipes. The list shows how many items the player already owns and what each recipe needs. The examples below show why the choice of station matters.</p>
             <table class="project-table">
               <thead>
-                <tr><th scope="col">Item</th><th scope="col">Materials</th><th scope="col">Result</th></tr>
+                <tr><th scope="col">Item</th><th scope="col">Materials</th><th scope="col">Where and what it makes</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Bandage</th><td>2 Cloth</td><td>1 bandage, restores up to 20 HP</td></tr>
-                <tr><th scope="row">Medkit</th><td>3 Cloth + 2 Chemicals</td><td>1 medkit, restores up to 75 HP</td></tr>
-                <tr><th scope="row">Rifle Ammo</th><td>2 Scrap Metal + 1 Gunpowder</td><td>30 rounds</td></tr>
-                <tr><th scope="row">Light Armor Vest</th><td>4 Cloth + 3 Scrap Metal</td><td>1 vest, reduces incoming damage by 15% while equipped</td></tr>
+                <tr><th scope="row">Bandage</th><td>2 Cloth</td><td>By hand. One bandage restores up to 20 HP before bonuses.</td></tr>
+                <tr><th scope="row">Medkit</th><td>3 Cloth + 2 Chemicals</td><td>By hand. One medkit restores up to 75 HP.</td></tr>
+                <tr><th scope="row">Workbench</th><td>4 Wood + 3 Scrap Metal</td><td>By hand. Take the kit to the marked spot and press E to install it.</td></tr>
+                <tr><th scope="row">Paracord</th><td>2 Cloth</td><td>At the workbench. The same cloth used for a bandage makes two lengths of paracord.</td></tr>
               </tbody>
             </table>
-            <p>Wood is also collectible. The four current recipes use Cloth, Chemicals, Scrap Metal, and Gunpowder. Players can select a medical item or the vest on the hotbar and left-click to use it.</p>
             <p>The <a href="systems.html#crafting">crafting guide</a> explains how to use workstations, find supplies and plan a build. The Model Library’s <a href="models.html#armor-sets">Armor Sets</a> section uses the same recipes to calculate materials for mixed outfits.</p>
           </div>
         </section>
@@ -93,9 +90,9 @@
         <section class="project-section">
           <div class="content-wrap">
             <h2>Tablet Interface and Screen Overlays</h2>
-            <p>The interface uses a ruggedized military tablet visual style across the hotbar, inventory, crafting panel, tooltip panel, notes panel, and ammo counter panel. Shared styling connects these panels as parts of the same interface.</p>
-            <p>Screen-edge effects reinforce the tablet appearance. GameHUD uses a 1920 × 1080 reference resolution for screen scaling.</p>
-            <p>The November v0.5 layout provided the starting point for the functional main and pause menus in the December build.</p>
+            <p>The hotbar stays on the upper strip of the tablet when the rest of the device slides away. The selected item and ammunition stay in the same place when the player opens the bag. On the desktop, a taskbar button appears for each app the player opens.</p>
+            <p>The right edge of the phone shows health, stamina and jetpack charge. Vitals adds food and thirst. The phone and tablet take turns on screen so opening one never compresses the other.</p>
+            <p>At a workbench or shelf, the camera moves toward a screen on the object. Part of the bench remains visible behind the display, making it easier to tell which station is in use.</p>
           </div>
         </section>
         <section class="project-section">
@@ -119,162 +116,87 @@
         <section class="project-section alternate">
           <div class="content-wrap">
             <h2>UI / UX Goals</h2>
-            <p>
-              The project investigates how game interfaces can be created,
-              implemented, and improved so they remain useful and intuitive for
-              players ranging from beginners to experienced users.
-            </p>
-            <p>
-              Early planned interfaces included a character sheet, dialogue UI,
-              open-world map, game launcher, and other interaction-focused
-              screens. The project also explores HUD elements, contextual
-              prompts, inventory interaction, menus, and visual feedback.
-            </p>
+            <p>A player leaving Haven needs to know what to bring, where to go and how to return. The design separates information needed on the move from choices that call for a closer look. For example, the compass shows a heading and distance while Map.exe gives the player room to compare sites.</p>
+            <p>The original proposal included a character sheet, dialogue, a full map and a launcher. The current game implements the character sheet and map. The <a href="roadmap.html">roadmap</a> separates working features from remaining ideas.</p>
           </div>
         </section>
 
         <section class="project-section">
           <div class="content-wrap">
             <h2>Current Implementation</h2>
-            <p>
-              The wave display tracks enemies remaining and time until the next wave. Players use the crafting interface to turn collected materials into healing items, ammunition, and armor.
-            </p>
-            <p>
-              The original proposal listed Godot and C++ as the planned engine
-              and programming language. During development, the implementation
-              moved to <strong>Unity and C#</strong>, with Unity UI and
-              TextMeshPro used for interface work.
-            </p>
+            <p>Play opens a choice of Continue, New Game or Load Game. New Game offers Atropia and Wasteland, then a choice of three local slots. Selecting an occupied slot requires confirmation.</p>
+            <p>Atropia has 20 outposts, each with local enemies and resources. Ordinary loot and patrols return at 5 a.m. on days 3, 6, 9 and so on. A missed radio part stays available. A collected part stays collected until Prestige. The Wasteland scene retains the earlier zombie waves and hand crafting.</p>
           </div>
         </section>
 
         <section class="project-section alternate">
           <div class="content-wrap">
             <h2>Inventory, Hotbar, and Tooltip</h2>
-            <p>
-              The inventory uses a grid layout to organize item slots and allow
-              the player to move items between locations. An eight-slot hotbar
-              exposes commonly used inventory slots directly on the HUD.
-            </p>
-            <p>
-              Hovering over an item displays a temporary tooltip containing item
-              information such as its name, type, description, and quantity.
-              The tooltip uses an overlay pattern because the information is
-              only needed while inspecting an item.
-            </p>
+            <p>The 32-slot backpack and eight-slot hotbar are separate. A player can sort supplies or use the garage chute without losing the items set aside for quick use. Muted backgrounds indicate rarity. Hovering gives a quick description, while selecting a stack opens its actions.</p>
+            <p>Right-click uses a consumable. Shift-click equips armor from the backpack or transfers a stack when a storage terminal is open. The terminal places the backpack and the destination grid side by side so the result of a transfer is visible immediately.</p>
           </div>
         </section>
 
         <section class="project-section">
           <div class="content-wrap">
             <h2>Combat and Status HUD</h2>
-            <p>
-              The combat HUD includes an ammo counter with reload tracking and a
-              no-ammo alert when the player attempts to fire without usable
-              ammunition.
-            </p>
-            <p>
-              Player health and stamina are displayed as persistent HUD
-              elements. Enemies use a world-space health bar positioned above
-              the target so health information remains visually associated with
-              the object.
-            </p>
+            <p>A segmented bar above an enemy follows that enemy. When the player takes damage, an edge flash indicates direction and a number reports HP lost after armor. The phone gives the remaining total. The player can see where the hit came from without looking away to check a combat log.</p>
+            <p>Character.exe shows the equipped model, armor, bonuses, kills, score, day and Prestige. All 53 protective items have ratings. Helmet, chest, legs, boots and bag add up to a maximum of 70% protection. The jetpack has its own slot.</p>
           </div>
         </section>
 
         <section class="project-section alternate">
           <div class="content-wrap">
             <h2>Menus and Interaction Feedback</h2>
-            <p>
-              A radial menu presents multiple choices around a central point
-              while allowing the game world to remain visible. A separate menu
-              hint provides contextual input guidance on the HUD.
-            </p>
-            <p>
-              Floating interaction text uses world-space UI near interactable
-              objects so players can identify items and understand available
-              actions without opening a separate screen.
-            </p>
+            <p>E follows the centered interaction prompt. It can pick up a targeted item, open a terminal or enter the Humvee. Aiming at a particular drop helps the player choose among nearby items.</p>
+            <p>Q opens eight choices around the compass. Returning the wheel to the compass frees the middle of the screen for navigation. The same destinations also have direct keys, including Tab for Inventory, M for Map and K for Skills.</p>
+            <p>The main and pause menus share controls, audio and gameplay settings. Players can change difficulty, sensitivity, field of view and individual sound levels from either menu.</p>
           </div>
         </section>
 
         <section class="project-section">
           <div class="content-wrap">
-            <h2>Additional UI Ideas</h2>
-            <p>
-              Planned and exploratory interface ideas include a real-time date
-              display, date picker, UI and crosshair color selection, difficulty
-              controls, camera-sensitivity and FOV sliders, graphics settings,
-              custom cursors, a minimap/full map, dialogue, character
-              sheets, and computer/puzzle interfaces.
-            </p>
+            <h2>Skills and Equipment Choices</h2>
+            <p>A defeat at an Atropia outpost awards one point by default. Skills.exe starts close to the current area of a network with 11,520 nodes and 12,500 links. Zooming out reveals six branches. Search locates a skill, and the preview shows the connected path, total cost and bonuses before the player spends points.</p>
+            <p>A player looking for faster movement can compare the Mobility path with equipping the starter Exo Legs. The skill affects sprinting. The legs give a 50% movement bonus while equipped and occupy the same slot as other leg armor.</p>
           </div>
         </section>
 
         <section class="project-section alternate">
           <div class="content-wrap">
-            <h2>Data and Web Direction</h2>
-            <p>
-              The current game is designed around locally stored application and
-              user data. Game assets are distributed with the application.
-            </p>
-            <p>
-              The original proposal also identified Firebase as a possible
-              future service for a web-based version or online data features.
-              That remains a future direction rather than a currently completed
-              system.
-            </p>
+            <h2>Save Data and Website</h2>
+            <p>Three local save slots preserve inventory, equipment, skills, the state of Haven and radio progress. Continue uses the latest valid slot. The save list includes time played so players can recognize a run.</p>
+            <p>Firebase was an option in the proposal. The current game saves locally. This website documents the game and provides interactive reference tools, including the crafting planner and the Qaya Pass map.</p>
           </div>
         </section>
 
         <section class="project-section">
           <div class="content-wrap">
             <h2>Layout Patterns</h2>
-            <p>
-              The inventory uses a Grid pattern, while the hotbar uses a compact
-              horizontal grid / stack. Temporary tooltip information and most
-              gameplay status indicators use Overlay patterns. Enemy health and
-              interaction labels use world-space overlays, and the menu wheel
-              uses a radial / circular layout.
-            </p>
-            <p>
-              Future UI screens will continue to incorporate layout and
-              interaction patterns covered in COMP 585 where they improve
-              readability or usability.
-            </p>
+            <p>The inventory grid borrows from Grounded, Valheim and Minecraft. The separate hotbar keeps quick actions stable. An adjacent grid makes transfers between the backpack and storage easy to check.</p>
+            <p>The crafting browser draws on the column view in a file manager. The selected category remains visible as the next column opens. A player can switch from consumables to workstations without backing out of the recipe screen.</p>
+            <p>Path of Exile inspired the size of the skill network, and Skyrim inspired its recognizable branch shapes. The muted gray, green, blue, purple and gold inventory backgrounds take their cue from the rarity colors in Borderlands.</p>
           </div>
         </section>
 
         <section class="project-section alternate">
           <div class="content-wrap">
             <h2>Development Process</h2>
-            <p>
-              Development is organized around roughly two-week milestones.
-              Planned milestones include world creation, player controls,
-              interactable objects, informational UI, major gameplay menus, and
-              final integration and polish.
-            </p>
+            <p>The December 9 prototype established the inventory, recipes and wave encounters. The December 15 work cycle connected those systems to Haven, outposts and the radio objective. The Unity Editor checks scene references and item data at startup. Play sessions record which screens opened and whether outpost routes could be completed. The <a href="changelog.html">changelog</a> records how the early interfaces changed.</p>
           </div>
         </section>
 
         <section class="project-section">
           <div class="content-wrap">
             <h2>Technology Stack</h2>
-            <p>
-              Current development uses Unity, C#, Unity UI, TextMeshPro, Visual
-              Studio Code, GitHub, and public / Unity Asset Store assets.
-            </p>
-            <p>
-              The proposal originally specified Godot and C++; those technologies
-              describe the initial plan rather than the current implementation.
-            </p>
+            <p>The proposal originally called for Godot and C++. The current project uses Unity 6000.6.4f1 and C#, with the Input System, Unity UI, TextMeshPro, the Universal Render Pipeline and navigation meshes. GitHub hosts the project repositories and the development website.</p>
           </div>
         </section>
         <section class="project-section" id="playtesting">
           <div class="content-wrap">
-            <h2>December 9 Playtesting</h2>
-            <p>Systems were tested in Unity as they were added. Menu tests covered loading the wasteland, pausing, and resuming gameplay. Movement, rifle animations, and audio were checked during play. Combat tests covered zombie pursuit, wave transitions, damage, and respawning.</p>
-            <p>During testing, some resources floated above the ground and failed to show an interaction prompt. After the placement and detection fixes, pickups rested on the ground, displayed the prompt, and could be collected with E. Crafting, healing items, and armor were also tested in the local build.</p>
+            <h2>December 15 Playtesting</h2>
+            <p>The final Editor session passed 142 startup checks. Atropia found a complete route for each of 1,147 checks across 230 groups. Eleven routes needed intermediate connections. The play log also recorded a saved run loading, driving, use of the tablet and skill tree, and a change in equipment.</p>
+            <p>These checks establish that the scene and its connections loaded. They do not measure how easily a new player can find the right workbench or understand Prestige. Those questions need observation of players using the interface.</p>
           </div>
         </section>
 
@@ -287,21 +209,22 @@
                 <tr><th scope="col">Asset</th><th scope="col">Publisher</th><th scope="col">Use in the game</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row"><a href="https://marketplace.unity.com/packages/3d/characters/low-poly-apocalyptic-survivor-assassin-character-386630">Low Poly - Apocalyptic Survivor/Assassin Character</a></th><td>Shady_3d</td><td>Survivor model</td></tr>
+                <tr><th scope="row"><a href="https://marketplace.unity.com/packages/3d/characters/low-poly-apocalyptic-survivor-assassin-character-386630">Low Poly - Apocalyptic Survivor/Assassin Character</a></th><td>Shady_3d</td><td>Survivor model in the earlier prototype</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/animations/rpg-character-mecanim-animation-pack-free-65284">RPG Character Mecanim Animation Pack FREE</a></th><td>Explosive</td><td>Player locomotion</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/animations/human-soldier-animations-free-340690">Human Soldier Animations FREE</a></th><td>Kevin Iglesias</td><td>Rifle poses, firing, and reloading</td></tr>
-                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/props/guns/low-poly-weapons-vol-1-151980">Low Poly Weapons VOL.1</a></th><td>Simon Mercuzot</td><td>Weapon models</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/props/guns/low-poly-weapons-vol-1-151980">Low Poly Weapons VOL.1</a></th><td>Simon Mercuzot</td><td>Equipment models in the earlier prototype</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/characters/humanoids/zombie-30232">Zombie</a></th><td>Pxltiger</td><td>Enemy models and animations</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/3d/environments/industrial/rpg-fps-game-assets-for-pc-mobile-industrial-set-v2-0-86679">RPG/FPS Game Assets for PC/Mobile (Industrial Set v2.0)</a></th><td>Dmitrii Kutsenko</td><td>Industrial environment</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/music/ambient-music-pack-355268">Ambient (Music Pack)</a></th><td>juanjo_sound</td><td>Menu and gameplay music</td></tr>
-                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/ambient/urban/free-general-ambience-sounds-246000">Free General Ambience Sounds</a></th><td>Gregor Quendel</td><td>Environmental ambience</td></tr>
+                <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/ambient/urban/free-general-ambience-sounds-246000">Free General Ambience Sounds</a></th><td>Gregor Quendel</td><td>Environmental ambience in the earlier prototype. The park recording has been removed.</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/sound-fx/weapons/free-weapon-sound-effects-388474">Free Weapon Sound Effects</a></th><td>SoundLab_1</td><td>Weapon sounds</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-essentials-189879">Footsteps - Essentials</a></th><td>Nox_Sound</td><td>Movement sounds</td></tr>
                 <tr><th scope="row"><a href="https://assetstore.unity.com/packages/audio/sound-fx/free-casual-game-sfx-pack-54116">FREE Casual Game SFX Pack</a></th><td>Dustyroom</td><td>UI button sounds</td></tr>
               </tbody>
             </table>
             <h3>Project-Created Assets</h3>
-            <p>AI-assisted tools helped create inventory icons and low-poly pickup models for resources, medical supplies, ammunition, and armor. The December 9 work also included the crafting interface, HUD connections, Animator configuration, and spawning scripts.</p>
+            <p>AI-assisted tools helped create inventory icons, low-poly models and the paperclip helper in Locator.exe. The <a href="models.html">Model Library</a> also includes the character sets, vehicles, facilities, radio parts and radio stages. Some models appear only in the collection.</p>
+            <p>The desktop borrows its green hillside and taskbar conventions from Windows XP. The paperclip assistant is a visual joke about the Office Assistant. The game uses its own low-poly artwork.</p>
           </div>
         </section>
       </main>

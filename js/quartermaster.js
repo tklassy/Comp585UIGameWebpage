@@ -26,6 +26,7 @@ function decode(item){
   }
   return item.displayGeometry={geo,lo,hi};
 }
+const pieceRating=item=>armorSets.items[item.tier-1].ratings[item.slot];
 const equipped=()=>worn.map((index,slot)=>items.get(sets[index].items[slot]));
 function visible(){return equipped().filter((_,i)=>focusSlot<0||focusSlot===i)}
 function camera(){
@@ -325,12 +326,12 @@ function outfitCosts(current){
  let time=0;
  $('breakdown').innerHTML=current.map((item,i)=>{
   const id=item.key.toLowerCase(),recipe=outfitData.recipes[id];
-  const name=escapeHTML(item.name),location=escapeHTML(sets[worn[i]].location);
+  const name=escapeHTML(item.name);
   const station=escapeHTML(outfitData.stations[recipe.station]);
   for(const [key,amount] of Object.entries(recipe.inputs))totals[key]=(totals[key]||0)+amount;
   time+=recipe.seconds;
   return `<tr class="${i===focusSlot?'qm-selected':''}">
-   <th scope="row"><a href="#view/wearables/${item.key}">${name}</a><small>Suggested loot · ${location}</small></th>
+   <th scope="row"><a href="#view/wearables/${item.key}">${name}</a><small>${slots[i]} · ${pieceRating(item)}% protection</small></th>
    <td class="qm-station"><a href="systems.html#crafting/station/${recipe.station}">${station}</a><small>${recipe.seconds} s</small></td>
    <td class="qm-cost">${ingredientList(recipe.inputs)}</td>
    <td class="qm-recipe"><a href="systems.html#crafting/item/${id}" aria-label="Recipe for ${name}">Recipe <span aria-hidden="true">→</span></a></td>
@@ -340,13 +341,15 @@ function outfitCosts(current){
  $('plan').href='systems.html#crafting/outfit/'+worn.map(tier=>tier+1).join('');
 }
 function update(){
- const current=equipped(),chest=current[1],tier=sets[base],mixed=worn.some(t=>t!==base);
+ const current=equipped(),tier=sets[base],mixed=worn.some(t=>t!==base);
+ const protection=totalProtection(current.map(pieceRating));
  const full=focusSlot<0,focus=full?null:current[focusSlot];
  $('theme').textContent=focus?'Tier '+num(worn[focusSlot])+' · '+slots[focusSlot]:mixed?'Mixed tiers':'Tier '+num(base)+' · '+tier.theme;
  $('title').textContent=focus?focus.name:mixed?'Custom outfit':tier.name;
- $('description').textContent=focus?focus.description:mixed?'The '+chest.name+' determines protection for this outfit. The other four slots change its appearance.':tier.desc;
- $('dr').textContent=chest.dr+'%';
- $('meter').style.width=chest.dr+'%';
+ const pieceText=focusSlot===4?'The bag keeps its protection when the player equips a jetpack. The two items use separate slots.':focus?.description;
+ $('description').textContent=focus?pieceText:mixed?'Each piece adds protection. The table below shows the materials needed for this combination.':tier.desc;
+ $('dr').textContent=protection+'%';
+ $('meter').style.width=protection+'%';
  $('restore').hidden=!mixed;$('full').hidden=full;
  $('select').value=String(base);
  for(let i=0;i<sets.length;i++)rack.children[i].setAttribute('aria-pressed',String(!mixed&&i===base));
@@ -355,11 +358,11 @@ function update(){
   row.classList.toggle('qm-focused',chosen);
   b.setAttribute('aria-pressed',String(chosen));
   b.title=chosen?'Return to full outfit':'Inspect '+item.name;
-  b.setAttribute('aria-label',b.title);
+  b.setAttribute('aria-label',b.title+' · '+pieceRating(item)+'% protection');
   if(row.dataset.tier!==String(item.tier)){
    row.dataset.tier=item.tier;
    row.querySelector('img').src=specialThumbs[item.key];
-   row.querySelector('small').textContent=slots[i]+' · T'+num(worn[i]);
+   row.querySelector('small').textContent=slots[i]+' · T'+num(worn[i])+' · '+pieceRating(item)+'%';
    row.querySelector('strong').textContent=item.name;
   }
  });
@@ -398,7 +401,7 @@ function build(){
  canvas.addEventListener('webglcontextrestored',()=>{draw=renderer(gl);refresh()});
  sets.forEach((tier,i)=>{
   const btn=document.createElement('button');btn.className='qm-preset';
-  btn.title='Tier '+(i+1)+' · '+tier.name+' · '+tier.dr+'% damage reduction';
+  btn.title='Tier '+(i+1)+' · '+tier.name+' · '+armorSets.items[i].dr+'% damage reduction';
   btn.setAttribute('aria-label',btn.title);
   btn.innerHTML='<img alt=""><span><small>Tier '+num(i)+'</small><b>'+escapeHTML(tier.name)+'</b></span>';
   btn.querySelector('img').src=specialThumbs[tier.items[0]];
