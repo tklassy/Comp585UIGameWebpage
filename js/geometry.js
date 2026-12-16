@@ -3,7 +3,7 @@ async function fieldGeometry(r){
  if(r.geom)return r.geom;
  if(r.loading)return r.loading;
  return r.loading=(async()=>{
-  let bin=atob(r.mesh), x=Uint8Array.from(bin,c=>c.charCodeAt(0));
+  const x=Uint8Array.fromBase64?Uint8Array.fromBase64(r.mesh):Uint8Array.from(atob(r.mesh),c=>c.charCodeAt(0));
   let buf=await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const bounds=new Float32Array(buf,0,6), bytes=new Uint8Array(buf,24), q=new Uint16Array(buf,24),n=r.tri, pts=new Float32Array(n*9), norm=new Float32Array(n*3),freq=new Map();
   if(bytes.length!=24*n)throw Error(r.key);
@@ -21,10 +21,11 @@ async function fieldGeometry(r){
    let at=i*24+18,k=(bytes[at]<<16)|(bytes[at+1]<<8)|bytes[at+2];
    freq.set(k,(freq.get(k)||0)+len);
   }
-  return r.geom={pts,norm,bytes,radius,colors:[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,7).map(pair=>'#'+pair[0].toString(16).padStart(6,'0'))};
+  return r.geom={pts,norm,bytes,radius,baseY:(bounds[1]-bounds[4])/2,colors:[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,7).map(pair=>'#'+pair[0].toString(16).padStart(6,'0'))};
  })();
 }
 function fieldView(r){
+ if(r.key.startsWith('V3_'))return {yaw:r.yaw??.5,pitch:r.pitch??.38,zoom:1};
  const car=r.category=='Transport',truck=r.group=='Units',big=r.group=='Buildings'||r.group=='Resources';
  return {yaw:car?-2.45:truck?.77:2.48,pitch:big?.62:car||truck?.37:.46,zoom:1};
 }
@@ -100,6 +101,7 @@ function paintField(cv,r,c,dark=false,fast=false,mini=false){
  cv.width=W;cv.height=H;
  const ctx=cv.getContext('2d'),frame=ctx.createImageData(W,H),pix=frame.data,depth=new Float32Array(W*H);depth.fill(-1e6);
  const glow=dark&&!mini?ctx.createImageData(W,H):null,gb=glow?.data; const {pts,norm,bytes}=g,n=r.tri,coords=new Float32Array(pts.length);
+ const clipEnd=r.clip?.end??0,clipY=r.clip?.height;
  let co=Math.cos(c.yaw),si=Math.sin(c.yaw),cp=Math.cos(c.pitch),sp=Math.sin(c.pitch);
  let l=Infinity,h=-Infinity,top=Infinity,bot=-Infinity;
  for(let k=0;k<pts.length;k+=3){
@@ -125,6 +127,7 @@ function paintField(cv,r,c,dark=false,fast=false,mini=false){
    for(let xx=xa,j=yy*W+xa;xx<=xb;xx++,j++,a+=ax,b+=bx){
     if(a<-.00001||b<-.00001||a+b>1.00001)continue;
     let zz=z+a*(z1-z)+b*(z2-z);if(zz<depth[j])continue;
+    if(i<clipEnd&&pts[k+1]+a*(pts[k+4]-pts[k+1])+b*(pts[k+7]-pts[k+1])>clipY)continue;
     depth[j]=zz;let ix=j*4;pix[ix]=red;pix[ix+1]=green;pix[ix+2]=blue;pix[ix+3]=255;
     if(gb){gb[ix]=bytes[p+3];gb[ix+1]=bytes[p+4];gb[ix+2]=bytes[p+5];gb[ix+3]=(bytes[p+3]|bytes[p+4]|bytes[p+5])?210:0;}
    }

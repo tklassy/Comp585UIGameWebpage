@@ -4,8 +4,8 @@ const target=(group,id)=>'#view/'+group.slug+'/'+encodeURIComponent(id||group.he
 const imageSource=path=>window.embeddedImages?.[path]||path;
 const openText=label=>`<span class="action">${label} <span aria-hidden="true">→</span></span>`;
 const mapGroups=[
- {slug:'A',title:'Atropia',region:'Qaya Pass',desc:'Explore the markets, hillside neighborhoods and waterfront industries of Qaya Pass.'},
- {slug:'T',title:'Torbia',region:'San Isidro Basin',desc:'Follow the river past the island airfield and into the freight towns of San Isidro Basin.'}
+ {slug:'A',title:'Atropia',region:'Qaya Pass',count:135,desc:'Explore Compact V3 from Haven at Qaya Central to the coastal ports. Visit 20 resource sites or follow either train route.'},
+ {slug:'T',title:'Torbia',region:'San Isidro Basin',count:33,desc:'Follow the river past the island airfield and into the freight towns of San Isidro Basin.'}
 ];
 const libraryName=$('pageTitle').textContent,libraryIntro=$('intro').textContent;
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');
@@ -14,7 +14,7 @@ const byType=new Map(collections.map(g=>[g.slug,g]));
 const typeFilter=$('type-filter'),packageFilter=$('package-filter');
 const labelFor=(n,word)=>n+' '+word+(n===1?'':'s');
 const sourceName=x=>packages[x.package];
-const shortSource=x=>sourceName(x).replace(/^COMP585-/,'').replace('Catalog-2','Catalog 2').replace('HavenHeights','Haven Heights').replace('Humvee-Cabin','Humvee Cabin').replace('WinterKit','Winter Kit');
+const shortSource=x=>sourceName(x).replace(/^COMP585-/,'').replace('Catalog-2','Catalog 2').replace('HavenHeights','Haven Heights').replace('Humvee-Cabin','Humvee Cabin').replace('WinterKit','Winter Kit').replace('Atropia-Compact-V3','Atropia Compact V3');
 function terms(q){return q.trim().split(/\s+/).map(clean).filter(Boolean)}
 function match(entry,words){
  if(!words.length)return true;
@@ -73,11 +73,11 @@ function showLibrary(){
  }
  if(!type&&!pkg){
   for(const m of mapGroups){
-   if(!query.every(t=>clean(m.title+' '+m.region+' maps').includes(t)))continue;
+   if(!query.every(t=>clean(m.title+' '+m.region+' maps '+m.desc).includes(t)))continue;
    maps+=`<article class="collection" style="--tint:${m.slug==='T'?'#d6e8e5':'#eadcc4'}">
      <a class="viewer-link" href="atropia.html#${m.slug}">
-      <div class="preview map"><img loading="lazy" src="${imageSource('images/locations/'+m.slug+'2.webp')}" alt="${m.region} in 3D"></div>
-      <div class="collection-body"><h3>${m.title}</h3><span class="amount">${m.region} · 33 destinations</span>
+      <div class="preview map"><img loading="lazy" src="${imageSource('images/locations/'+m.slug+'2.webp'+(m.slug==='A'?'?v=compact3':''))}" alt="${m.region} in 3D"></div>
+      <div class="collection-body"><h3>${m.title}</h3><span class="amount">${m.region} · ${m.count} saved views</span>
       <p>${m.desc}</p>${openText('View map')}</div>
      </a></article>`;
   }
@@ -90,9 +90,13 @@ function showLibrary(){
  $('matches').textContent=count?labelFor(count,'model')+' found'+(pkg?' in '+packages[pkg]:''):maps?'Matching maps':'No matching models. Try another search or clear the filters.';
  document.querySelector('.maps-link').hidden=filtering;
 }
-$('query').oninput=typeFilter.onchange=packageFilter.onchange=showLibrary;
+function updateFilters(){
+ if(location.hash==='#atropia-v3')history.replaceState(null,'','#library');
+ showLibrary();
+}
+$('query').oninput=typeFilter.onchange=packageFilter.onchange=updateFilters;
 $('query').onkeydown=e=>{if(e.key==='Enter')document.querySelector('#groups .viewer-link')?.click()};
-function clearFilters(){typeFilter.value=packageFilter.value=$('query').value='';showLibrary()}
+function clearFilters(){typeFilter.value=packageFilter.value=$('query').value='';updateFilters()}
 $('clear').onclick=()=>{clearFilters();$('query').focus()};
 $('groups').addEventListener('click',e=>{if(e.target.closest('a'))returnY=scrollY});
 showLibrary();

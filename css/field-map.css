@@ -1,0 +1,148 @@
+#edition {
+  display:inline-block;
+  vertical-align:middle;
+  background:#eff2e8;
+  color:var(--pine);
+  border-radius:7px;
+  font:600 .94rem/1.25 "IBM Plex Sans","Segoe UI",sans-serif;
+  padding:6px 10px;
+}
+#field-guide { background:#efe2d6; overflow:hidden }
+.field-intro {
+  display:grid;
+  grid-template-columns:36% minmax(0,1fr);
+  gap:26px;
+  padding:22px 26px;
+  align-items:center;
+}
+#preview-map { cursor:zoom-in; padding:0; border:0; overflow:hidden; border-radius:10px }
+#map-sheet { display:block; width:100%; height:auto }
+#preview-map:hover { box-shadow:0 0 0 3px var(--pine) }
+.field-copy h2 { font-size:1.65rem; margin-bottom:6px }
+.field-copy p { margin:0 0 16px }
+.field-actions,.site-tools,.sheet-tools,.site-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.field-actions a,.site-actions a { font-weight:600; color:var(--blue) }
+#open-map,#close-sheet,.site-actions button {
+  background:var(--pine); color:white; font-weight:600; border-color:transparent;
+}
+#open-map { display:inline-flex; align-items:center; gap:8px; padding:10px 15px }
+#open-map:hover,#close-sheet:hover,.site-actions button:hover { background:#21382f }
+#resource-directory { --tint:#efe2d6 }
+#resource-directory summary { padding:15px 26px }
+#resource-directory summary:hover { background:#ffffff70 }
+.site-tools {
+  padding:10px 26px 16px;
+  border-block:1px solid #e1e4df;
+  font-size:.94rem;
+}
+.site-tools label { font-weight:600 }
+#site-count { color:var(--pine); margin-left:auto }
+#resource-list {
+  display:grid;
+  list-style:none;
+  margin:0;
+  padding:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#resource-list li {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  padding:14px 22px;
+  border-bottom:1px solid #e1e4df;
+}
+#resource-list li:nth-child(odd) { border-right:1px solid #e1e4df }
+.site-name { display:grid; gap:3px }
+.site-name span { font-size:.89rem; color:#4f5659; line-height:1.45 }
+.site-actions { gap:12px; font-size:.86rem; white-space:nowrap }
+.site-actions button { padding:8px 10px }
+.site-actions a { padding:8px 0 }
+.marker {
+  display:grid;
+  place-content:center;
+  font-size:.88rem;
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+  color:white;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+}
+[data-resource="Wood"] .marker { background:#22685a }
+[data-resource="Metal"] .marker { background:#884532 }
+[data-resource="Food"] .marker { background:#476138 }
+[data-resource="Electronics"] .marker { background:#4d477f }
+[data-resource="Fuel"] .marker { background:#a6372d }
+[data-resource="Water"] .marker { background:#215c7f }
+[data-resource="Coal"] .marker { background:#374c55 }
+[data-resource="Sulfur"] .marker { background:#786623 }
+body:has(#field-dialog[open]) { overflow:hidden }
+#field-dialog {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  padding:0;
+  width:96vw;
+  height:94dvh;
+  max-width:100%;
+  max-height:100%;
+  border:none;
+  border-radius:14px;
+  overflow:hidden;
+  background:#e6eef5;
+  color:var(--ink);
+}
+#field-dialog[open] { display:flex; flex-direction:column }
+#field-dialog::backdrop { background:#122833c9 }
+.sheet-tools { padding:10px 14px; gap:8px }
+.sheet-tools strong { margin-right:auto }
+.sheet-tools button { min-width:40px; height:38px; padding:4px 10px; font-size:.94rem }
+#zoom-out,#zoom-in { font-size:1.3rem }
+#sheet-scroll {
+  display:flex;
+  position:relative;
+  flex:1;
+  overflow:auto;
+  overscroll-behavior:contain;
+  user-select:none;
+  background:#21383a;
+  cursor:zoom-in;
+  outline-offset:-3px;
+}
+#sheet-scroll.zoomed { cursor:grab }
+#sheet-scroll.zoomed:active { cursor:grabbing }
+#sheet-large { margin:auto; flex:none; height:auto; aspect-ratio:4610/3036 }
+@media(max-width:1030px) {
+  #resource-list li { grid-template-columns:auto 1fr; padding:14px 20px; gap:6px 12px }
+  .site-actions { grid-column:2 }
+}
+@media(max-width:720px) {
+  .field-intro { grid-template-columns:1fr; padding:18px; gap:16px }
+  #resource-directory summary { padding:14px 18px }
+  #resource-list { grid-template-columns:1fr }
+  #resource-list li { grid-template-columns:auto 1fr auto; gap:8px }
+  #resource-list li:nth-child(odd) { border-right:0 }
+  .site-actions { grid-column:3 }
+  .site-tools { padding:10px 18px; gap:10px }
+  #sheet-title { flex-basis:100% }
+  .sheet-tools { justify-content:center; gap:5px; padding:10px }
+  #close-sheet { margin-left:auto }
+}
+@media(max-width:495px) {
+  #resource-list li { grid-template-columns:auto 1fr; padding:14px 18px }
+  .site-actions { grid-column:2 }
+  .field-actions { gap:12px; font-size:.92rem }
+  .site-tools { font-size:.875rem }
+  .site-tools select { padding:8px }
+}
+@media(max-width:365px) {
+  #facts { display:grid; grid-template-columns:1fr 1fr }
+  #site-count { flex-basis:100% }
+  .sheet-tools button { min-width:36px; padding:4px 8px }
+}

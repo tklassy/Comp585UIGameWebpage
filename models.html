@@ -13,14 +13,14 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/navigation.css" />
     <link rel="stylesheet" href="css/explore.css" />
-    <link rel="stylesheet" href="css/types.css" />
+    <link rel="stylesheet" href="css/types.css?v=6011b3eacc9f" />
   </head>
   <body class="explore">
     <div class="site-container">
       <header>
         <div class="content-wrap">
           <h1 id="pageTitle">Model Library</h1>
-          <p id="intro">Explore 508 models across 16 types. Filter by name or Unity package to find a specific model.</p>
+          <p id="intro">Filter by name or Unity package to find a specific model.</p>
           <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
         </div>
       </header>
@@ -41,8 +41,11 @@
             </div>
             <div class="field"><label for="type-filter">Model type</label><select id="type-filter"><option value="">All types</option></select></div>
             <div class="field"><label for="package-filter">Source package</label><select id="package-filter"><option value="">All packages</option></select></div>
-            <a class="maps-link" href="#maps">Maps ↓</a>
-            <button type="button" id="clear" hidden>Clear filters</button>
+            <div class="library-links">
+              <a id="v3-link" href="#atropia-v3">Atropia V3</a>
+              <a class="maps-link" href="#maps">Maps ↓</a>
+              <button type="button" id="clear" hidden>Clear filters</button>
+            </div>
           </div>
           <p id="matches" role="status" hidden></p>
           <div id="groups"></div>
@@ -60,7 +63,10 @@
             </aside>
             <div class="studio">
               <div class="model-heading">
-                <div class="namebox"><span id="sub"></span><h2 id="name" aria-live="polite"></h2><span class="byline" id="origin"></span></div>
+                <div class="namebox">
+                  <span id="sub"></span><h2 id="name" aria-live="polite"></h2>
+                  <div class="byline"><span id="origin"></span> <a id="seeMap" hidden>View on map</a></div>
+                </div>
                 <div class="stepper">
                   <button id="browse" aria-expanded="false" aria-controls="browser">Browse</button>
                   <span id="position"></span>
@@ -77,6 +83,7 @@
                   <button id="alternate" hidden></button><button id="park" hidden>Park Humvee</button><button id="lamp" hidden>Light on</button>
                   <button id="animate" hidden>Play motion</button><button id="pose" hidden>Bind pose</button>
                   <select id="variant" aria-label="Model variant" hidden></select>
+                  <select id="floor" aria-label="Building cutaway" hidden></select>
                 </div>
                 <span id="tris"></span><span id="scale"></span>
               </div>
@@ -99,9 +106,9 @@
         <p>COMP 585 UI Game Development Project</p><p>Fall 2026</p>
       </div></footer>
     </div>
-    <script src="js/catalog.js?v=db61f7dfc520"></script>
-    <script src="js/geometry.js"></script>
-    <script src="js/library.js?v=f1aaa231d613"></script>
-    <script src="js/viewer.js?v=acbdcc41e9bc"></script>
+    <script src="js/catalog.js?v=38e0b9c807b3"></script>
+    <script src="js/geometry.js?v=25e8d96e36fe"></script>
+    <script src="js/library.js?v=33afbade9b89"></script>
+    <script src="js/viewer.js?v=de7367600d89"></script>
   </body>
 </html>

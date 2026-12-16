@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COMP 585 UI Game | Atropia</title>
+    <title>COMP 585 UI Game | Atropia Compact V3</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,13 +13,14 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/navigation.css" />
     <link rel="stylesheet" href="css/explore.css" />
+    <link rel="stylesheet" href="css/field-map.css?v=c11cbf985265" />
   </head>
   <body class="explore">
     <div class="site-container">
       <header>
         <div class="content-wrap">
-          <h1 id="pageTitle">Atropia</h1>
-          <p id="intro">Four road crossings and a rail viaduct connect the plateau at Qaya Pass to the coastal lowlands.</p>
+          <h1><span id="pageTitle">Atropia</span> <span id="edition">Compact V3</span></h1>
+          <p id="intro">Explore Qaya Pass from the airfield at Haven to the docks at Duz Quay. Follow a train through the hills or look inside the buildings along the route.</p>
           <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
         </div>
       </header>
@@ -39,6 +40,47 @@
           </div>
           <dl id="facts"></dl>
         </section>
+        <section id="field-guide" aria-labelledby="field-title">
+          <div class="field-intro">
+            <button id="preview-map" aria-label="Enlarge the field map" aria-haspopup="dialog">
+              <img id="map-sheet" src="images/field-map.png" width="4610" height="3036"
+                alt="North-up field map of Qaya Pass showing Haven at A3, four airfields, five stations and 20 numbered resource sites." />
+            </button>
+            <div class="field-copy">
+              <h2 id="field-title">Atropia field map</h2>
+              <p>The gold star marks Haven at Qaya Central. Match the numbers on this map to the resource sites below to find a building in the 3D viewer or inspect its model.</p>
+              <div class="field-actions">
+                <button id="open-map" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+                  Open field map
+                </button>
+                <a href="models.html#atropia-v3">Browse V3 models <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+          <details id="resource-directory" class="inventory">
+            <summary>Resource sites (20)</summary>
+            <div class="site-tools">
+              <label for="resource-type">Resource</label>
+              <select id="resource-type"><option value="">All resources</option></select>
+              <span id="site-count" role="status"></span>
+            </div>
+            <ol id="resource-list" aria-label="Resource sites on the field map"></ol>
+          </details>
+          <dialog id="field-dialog" aria-labelledby="sheet-title">
+            <div class="sheet-tools">
+              <strong id="sheet-title">Qaya Pass field map</strong>
+              <button id="zoom-out" aria-label="Zoom out">−</button>
+              <button id="zoom-in" aria-label="Zoom in">+</button>
+              <button id="fit-sheet" title="Fit entire map">Fit</button>
+              <button id="actual-size" title="Show full-size map">100%</button>
+              <button id="close-sheet" autofocus>Close</button>
+            </div>
+            <div id="sheet-scroll" tabindex="0" role="region" aria-label="Field map. Zoom in and drag or use arrow keys to pan.">
+              <img id="sheet-large" alt="Atropia field map with road and rail routes, numbered sites and resource legend." draggable="false" />
+            </div>
+          </dialog>
+        </section>
         <section id="landmarks">
           <h2>Places to explore</h2>
           <div id="places"></div>
@@ -49,7 +91,7 @@
         <p>COMP 585 UI Game Development Project</p><p>Fall 2026</p>
       </div></footer>
     </div>
-    <script src="js/atlas.js"></script>
-    <script src="js/locations.js"></script>
+    <script src="js/atlas.js?v=63d2ab3fe469"></script>
+    <script src="js/locations.js?v=36b34e946f4d"></script>
   </body>
 </html>

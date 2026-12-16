@@ -3,6 +3,8 @@ const canvas=$('view'),ctx=canvas.getContext('2d'),layer=document.createElement(
 const raster=layer.getContext('2d'),bloom=mask.getContext('2d'),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),deg=Math.PI/180;
 window.modelPacks=window.modelPacks||{};
 const cache={},scripts={},pointers=new Map();
+const librarySummary='Explore '+collections.reduce((n,g)=>n+g.items.length,0).toLocaleString('en-US')+' models across '+collections.length+' types. '+libraryIntro;
+let cutaway=null;
 let colors,grid,model,geo,original,car,pack,group,selection,shown=[],ticket=0,routeToken=0;
 let night=false,lamp=true,zoom=1,yaw=0,pitch=0,roll=0,panX=0,panY=0;
 let spin=false,animated=false,bound=false,alt=false,parked=false,ready=false,time=.16,last=0,raf,refine,fastUntil=0,fit={};
@@ -25,7 +27,7 @@ function paintScene(t){
  const quick=spin||animated||t<fastUntil;
  if(model.kind===3)paintGear(quick);
  else{
-  const value=model.kind===2?pose([[model,geo]],bound?-1:time):model;
+  const value=model.kind===2?pose([[model,geo]],bound?-1:time):(cutaway||model);
   Object.assign(fit,{yaw,pitch,zoom});
   paintField(canvas,value,fit,night,quick);
  }
@@ -51,7 +53,7 @@ function preset(view){
  rotate(false);mark(view);panX=panY=roll=0;fit={};
  const initial=model.kind===1?fieldView(model):model.kind===2?peopleView(model):{
   yaw:((alt?model.altYaw:null)??model.yaw??34)*deg,pitch:((alt?model.altPitch:null)??model.pitch??14)*deg};
- yaw=initial.yaw;pitch=initial.pitch;
+ yaw=initial.yaw;pitch=cutaway?1.02:initial.pitch;
  if(model.kind===3)roll=((alt?model.altRoll:null)??model.roll??0)*deg;
  if(view!=='orbit'){roll=0;pitch=view==='top'?Math.PI/2:0;yaw=view==='side'?Math.PI/2:0}
  zoom=1;$('scale').textContent='100%';$('minus').disabled=$('plus').disabled=false;draw()
@@ -97,6 +99,46 @@ function selectVariants(entry){
  $('variant').hidden=options.length<2;
  $('variant').replaceChildren(...options.map(x=>new Option(x.variant,x.id,false,x===entry)));
 }
+function floorOptions(item){
+ const levels=item.layers,menu=$('floor');
+ if(item.kind!==1||!levels?.length)return;
+ menu.replaceChildren(new Option('Full model',''));
+ // The roof is the final layer. In a single-storey building, removing it
+ // exposes the only floor, so one control serves both purposes.
+ const roof=levels.at(-1)[0]==='Roof';
+ if(roof&&levels.length>2)menu.add(new Option('Roof off','open'));
+ levels.forEach(([label],i)=>{
+  if(label==='Ground')label='Ground floor';
+  if(roof&&levels.length===2&&i===0)label='Roof off';
+  menu.add(new Option(label,String(i)));
+ });
+ menu.hidden=false;
+}
+$('floor').onchange=()=>{
+ if(!ready||!model.layers)return;
+ const selected=$('floor').value,wasOpen=!!cutaway;
+ cutaway=null;
+ if(selected!==''){
+  const levels=model.layers,open=selected==='open';
+  const start=open?0:levels.slice(0,+selected).reduce((sum,[,count])=>sum+count,0);
+  const end=open?model.tri-levels.at(-1)[1]:start+levels[+selected][1];
+  // Reference the original triangle buffers so switching floors stays instant.
+  const {pts,norm,bytes}=model.geom;
+  cutaway={tri:end-start,geom:{
+   pts:pts.subarray(start*9,end*9),
+   norm:norm.subarray(start*3,end*3),
+   bytes:bytes.subarray(start*24,end*24)
+  }};
+  // The RTS facility shells include a solid ceiling in the ground mesh.
+  // Cut just that layer above head height, keeping the upper floors intact.
+  if(start===0&&/^V3_(?!.*Airstrip).*_L[12]$/.test(model.key)){
+   cutaway.clip={end:levels[0][1],height:model.geom.baseY+2.55};
+  }
+ }
+ $('tris').textContent=(cutaway||model).tri.toLocaleString('en-US')+' triangles';
+ fit={};
+ if(wasOpen!==!!cutaway)preset('orbit');else draw();
+};
 function showError(){ready=false;$('report').textContent='Unable to open this 3D view. Reopen the complete preview in Chrome or Edge.';$('report').hidden=false}
 function highlight(entry){
  for(const b of $('list').querySelectorAll('.choice')){
@@ -109,13 +151,18 @@ function highlight(entry){
 async function choose(entry,alternate=false){
  if(!entry)return;
  const generation=++ticket;
- selection=entry;model=null;ready=false;canvas.dataset.rendered='';
+ selection=entry;model=cutaway=null;ready=false;canvas.dataset.rendered='';
+ $('floor').hidden=true;
  ctx.clearRect(0,0,canvas.width,canvas.height);$('report').hidden=true;
  changeId(entry.id);motion();rotate(false);time=.16;
  $('name').textContent=entry.name;
  $('sub').textContent=group.title===entry.category?group.title:group.short+' / '+entry.category;
- $('origin').textContent='Package · '+sourceName(entry)+(entry.maps?'   /   '+entry.maps:'');
+ const linked=Number.isInteger(entry.stop);
+ $('origin').textContent='Package · '+sourceName(entry)+(entry.maps&&!linked?'   /   '+entry.maps:'');
  $('origin').title=sourceName(entry)+'.unitypackage';
+ $('seeMap').hidden=!linked;
+ if(linked)$('seeMap').href='atropia.html#A/'+entry.stop;
+ else $('seeMap').removeAttribute('href');
  $('position').textContent=(shown.indexOf(entry)+1)+' / '+shown.length;
  highlight(entry);
  const custom=['humvee','haven'].includes(entry.bundle);
@@ -144,6 +191,7 @@ async function choose(entry,alternate=false){
   if(item.cat==='Homes'&&!car)car=await parse(pack.car);
   if(generation!==ticket)return;
   original=geo=value;
+  floorOptions(item);
   if(item.cat==='Homes')parkedCar();
   ready=true;$('report').hidden=true;draw()
  }catch(err){if(generation===ticket){showError();console.error(err)}}finally{clearTimeout(timer)}
@@ -234,11 +282,14 @@ async function route(){
  group=mode==='view'&&(byModel.get(key)||byType.get(slug)||byType.get(oldAnchors[slug]));
  $('library').hidden=!!group;$('viewer').hidden=!group;
  $('pageTitle').textContent=group?group.title:libraryName;
- $('intro').textContent=group?group.desc:libraryIntro;document.title='COMP 585 UI Game | '+$('pageTitle').textContent;
+ $('intro').textContent=group?group.desc:librarySummary;document.title='COMP 585 UI Game | '+$('pageTitle').textContent;
  if(!group){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   $('viewer').classList.remove('expanded');
-  if(mode==='library'||(!mode&&wasOpen))scrollTo(0,returnY);
+  if(mode==='atropia-v3'){
+   typeFilter.value=$('query').value='';packageFilter.value='v3';showLibrary();
+   $('library').scrollIntoView({block:'start'});
+  }else if(mode==='library'||(!mode&&wasOpen))scrollTo(0,returnY);
   else if(mode){
    const anchor=oldAnchors[mode]||mode;
    if(!$(anchor)&&(byType.has(anchor)||anchor==='maps'))clearFilters();
@@ -249,12 +300,13 @@ async function route(){
  const id=group.items.some(r=>r.id===key)?key:group.hero;
  switcher();setExpanded();
  $('filter').value='';$('list').replaceChildren();$('name').textContent='Loading…';$('sub').textContent=group.short;
- $('origin').textContent='';$('category').replaceChildren();$('prev').disabled=$('next').disabled=true;
+ $('origin').textContent='';$('seeMap').hidden=$('floor').hidden=true;
+ $('category').replaceChildren();$('prev').disabled=$('next').disabled=true;
  $('stage').hidden=$('controls').hidden=$('tips').hidden=false;$('custom').hidden=true;
  ctx.clearRect(0,0,canvas.width,canvas.height);
  if(!document.fullscreenElement)$('viewer').scrollIntoView({block:'start'});
  try{
-  await script('js/thumbnails.js?v=49aee847fdb4');
+  await script('js/thumbnails.js?v=02134fbfe028');
   if(token!==routeToken)return;
   const cats=[...new Set(group.items.map(a=>a.category))];
   $('category').replaceChildren(new Option('All subtypes',''),...cats.map(s=>new Option(s,s)));
