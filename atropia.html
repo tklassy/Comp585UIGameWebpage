@@ -10,29 +10,45 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/navigation.css" />
-    <link rel="stylesheet" href="css/explore.css" />
-    <link rel="stylesheet" href="css/field-map.css?v=c11cbf985265" />
+    <link rel="stylesheet" href="css/styles.css?v=30a17b784415" />
+    <link rel="stylesheet" href="css/navigation.css?v=598b4f60593b" />
+    <link rel="stylesheet" href="css/explore.css?v=48b8c06bd21e" />
+    <link rel="stylesheet" href="css/field-map.css?v=2a288e0f8d54" />
   </head>
   <body class="explore">
     <div class="site-container">
       <header>
         <div class="content-wrap">
           <h1><span id="pageTitle">Atropia</span> <span id="edition">Compact V3</span></h1>
-          <p id="intro">Explore Qaya Pass from the airfield at Haven to the docks at Duz Quay. Follow a train through the hills or look inside the buildings along the route.</p>
+          <p id="intro">Qaya Pass stretches from the hills around Qaya Coal to the docks at Duz Quay on the Caspian coast.</p>
           <p class="as-of-date"><strong>As of:</strong> December 15, 2026</p>
         </div>
       </header>
       <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="project.html">Project Overview</a>
+        <a href="systems.html">In game Systems</a>
         <a href="models.html">Model Library</a>
-        <a href="atropia.html" aria-current="page">Atropia Map</a>
+        <a href="atropia.html" aria-current="page">Atropia</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="changelog.html">Changelog</a>
       </nav>
       <main>
+        <section id="atropia-story" aria-labelledby="story-title">
+          <div>
+            <h2 id="story-title">A silent radio at Haven</h2>
+            <p>Atropia is the fictional country where <em>Containment Protocol</em> takes place. The player starts at Haven, a base at Qaya Central airfield in the Qaya Pass region. The emergency radio is down, leaving Haven unable to broadcast across Atropia.</p>
+            <p>Ten signal chests hold the parts needed to bring the radio back online. A trip to Cedar Mill, for example, can bring back wood for the workshop and the missing tuning dial. The final upgrade at Haven restores the signal.</p>
+            <div class="field-actions">
+              <a href="#A/0">Find Haven on the map →</a>
+              <a href="systems.html#radio">Explore the radio upgrades →</a>
+            </div>
+          </div>
+          <figure>
+            <a href="#A/0" aria-label="View Haven at Qaya Central in 3D"><img src="images/locations/A0.webp?v=82d9ffcba325" width="896" height="504" alt="Haven beside the runway at Qaya Central, with the bridges of Qaya Pass beyond" /></a>
+            <figcaption>Haven at Qaya Central · Airfield A3</figcaption>
+          </figure>
+        </section>
         <div id="mapframe"></div>
         <section class="place-info">
           <div class="map-overview">
@@ -48,7 +64,7 @@
             </button>
             <div class="field-copy">
               <h2 id="field-title">Atropia field map</h2>
-              <p>The gold star marks Haven at Qaya Central. Match the numbers on this map to the resource sites below to find a building in the 3D viewer or inspect its model.</p>
+              <p>The gold star marks Haven at Qaya Central. Match the numbered sites to the directory below. Select a resource to see what the site supplies, or open the building in 3D.</p>
               <div class="field-actions">
                 <button id="open-map" aria-haspopup="dialog">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
@@ -92,6 +108,6 @@
       </div></footer>
     </div>
     <script src="js/atlas.js?v=63d2ab3fe469"></script>
-    <script src="js/locations.js?v=36b34e946f4d"></script>
+    <script src="js/locations.js?v=e12ddc2b2fe5"></script>
   </body>
 </html>

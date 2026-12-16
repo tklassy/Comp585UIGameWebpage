@@ -46,15 +46,15 @@
  #viewer #category{grid-column:1/-1}
 }
 #viewer #list p{font-size:.9rem;margin:10px 7px}
-#viewer #switches{grid-template-columns:78px repeat(8,minmax(0,1fr));padding:7px 9px;gap:3px 4px}
-#viewer #switches a{font-size:.845rem;min-height:35px;display:flex;align-items:center;justify-content:center;line-height:1.22}
-#viewer #switches a:first-child{padding-inline:1px}
-#viewer #switches a:last-of-type{grid-column:auto}
+:is(#viewer,#showcase) #switches{grid-template-columns:78px repeat(8,minmax(0,1fr));padding:7px 9px;gap:3px 4px}
+:is(#viewer,#showcase) #switches a{font-size:.845rem;min-height:35px;display:flex;align-items:center;justify-content:center;line-height:1.22}
+:is(#viewer,#showcase) #switches a:first-child{padding-inline:1px}
+:is(#viewer,#showcase) #switches a:last-of-type{grid-column:auto}
 @media(max-width:1080px){
- #viewer #switches{display:flex;gap:8px}
- #viewer #switches a:not(:first-child){display:none}
- #viewer #switches a:first-child{flex:none;padding:8px 6px}
- #viewer #switches select{display:block;flex:1}
+ :is(#viewer,#showcase) #switches{display:flex;gap:8px}
+ :is(#viewer,#showcase) #switches a:not(:first-child){display:none}
+ :is(#viewer,#showcase) #switches a:first-child{flex:none;padding:8px 6px}
+ :is(#viewer,#showcase) #switches select{display:block;flex:1}
 }
 @media(max-width:900px){
  .library-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
@@ -71,7 +71,7 @@
  #viewer #name{font-size:1.19rem}
  #viewer #regular.special{height:clamp(720px,87dvh,785px)}
  #viewer .studio{padding:10px}
- #viewer #switches a:first-child{padding-inline:2px}
+ :is(#viewer,#showcase) #switches a:first-child{padding-inline:2px}
  #viewer .byline{font-size:.75rem}
  .searching .collection-body{padding:11px 14px}
  .searching .action{padding:8px 10px;font-size:.86rem;gap:7px}
@@ -82,6 +82,6 @@
  #viewer #regular.special{height:750px}
  #viewer .studio{padding:9px 6px}
  #viewer .model-heading{padding-inline:2px}
- #viewer #switches select{padding-inline:6px;max-width:calc(100% - 76px)}
+ :is(#viewer,#showcase) #switches select{padding-inline:6px;max-width:calc(100% - 76px)}
  .searching .collection-body{flex-wrap:wrap}
 }

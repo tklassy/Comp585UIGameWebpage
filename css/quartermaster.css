@@ -1,0 +1,201 @@
+/* Quartermaster is part of the existing Clothing & armor collection. */
+.qm-lock{overflow:hidden}
+.qm-link,#seeSet,.qm-banner,.qm-toolbar a{color:var(--blue);font-weight:600}
+#seeSet{display:inline-block;margin-left:6px}
+.library-links .qm-link{background:var(--pine);color:white;border-radius:8px;padding:0 13px;text-decoration:none}
+.library-links .qm-link:hover{background:#233c32}
+.qm-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:.98rem;padding:13px 20px;background:#f2ede2;text-decoration:none;border-top:1px solid #c8bfae}
+.qm-banner span{font-weight:400}
+.qm-banner strong{font-size:.92rem;text-decoration:underline}
+.qm-banner:hover{background:#e3e9db}
+@media(max-width:1050px){
+ .library-tools{grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
+ .library-tools .searchbox{grid-column:auto}
+ .library-links{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .library-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .library-tools .searchbox{grid-column:1/-1}
+ .library-links{flex-wrap:wrap;gap:5px 10px}
+ .library-links .qm-link,.library-links #v3-link{padding-inline:10px}
+}
+@media(max-width:375px){
+ .library-tools{grid-template-columns:1fr}
+ .library-links{justify-content:flex-start;font-size:.87rem}
+ .library-links a{font-size:.83rem}
+}
+#quartermaster{color:#263d3d;font-size:.965rem;margin-bottom:20px}
+#quartermaster button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1.2;min-height:34px;padding:7px 10px;gap:6px}
+#quartermaster :is(p,h2,h3){margin:0}
+#quartermaster h2,#quartermaster h3{color:#303d38}
+.qm-toolbar,.qm-toolbar>div,.qm-dialog-head,.qm-kit-head,.qm-stat,.qm-camera,.qm-overlay,.qm-light,.qm-compact{display:flex;align-items:center;gap:10px}
+.qm-toolbar,.qm-kit-head,.qm-stat,.qm-compact{justify-content:space-between}
+.qm-toolbar{margin:0 1px 13px;flex-wrap:wrap}
+.qm-toolbar>div{gap:18px}
+#quartermaster #qm-compare{background:var(--pine);color:white;border-color:var(--pine);padding:9px 14px}
+#quartermaster #qm-compare:hover{background:#213c31}
+.qm-workspace{display:grid;grid-template-columns:17% minmax(0,1fr) 33.5%;gap:12px;background:#d6e4ef;border:1px solid #b8cbd8;padding:13px;border-radius:16px}
+#qm-rack{display:grid;grid-template-rows:repeat(7,1fr);gap:8px;min-width:0}
+#quartermaster .qm-preset{display:grid;grid-template-columns:min(42%,64px) auto;justify-content:stretch;gap:6px;background:#fcfcf8;color:#263d3d;border:1px solid #b7c6c5;border-radius:10px;text-align:left;padding:5px;transition:background .15s ease}
+#quartermaster .qm-preset:hover{background:#edf2e6;border-color:#6f896f}
+#quartermaster .qm-preset[aria-pressed=true]{color:#fff;background:#344d44;border-color:#344d44}
+.qm-preset img{width:100%;max-height:64px;object-fit:contain;filter:drop-shadow(0 2px 2px #26314226)}
+.qm-preset span{min-width:0}
+.qm-preset small,#qm-theme,.qm-piece small{display:block;line-height:1.2;font-size:.74rem;font-weight:600;color:#506760}
+.qm-preset small,#qm-theme{letter-spacing:.09em;text-transform:uppercase}
+.qm-preset[aria-pressed=true] small{color:#e2efd5}
+.qm-preset b{display:block;margin-top:3px;font-size:1.01rem}
+.qm-compact{display:none}
+#qm-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:11px;background:radial-gradient(ellipse at 50% 48%,#395974,#0c1926);min-height:543px}
+#qm-stage.qm-night{background:radial-gradient(ellipse at 50% 46%,#203855,#070e19)}
+#qm-model{position:absolute;display:block;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#qm-model:active{cursor:grabbing}
+#qm-stage:is(.qm-big,:fullscreen){position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;z-index:1200;border-radius:0}
+.qm-overlay{position:absolute;inset:12px 12px auto;pointer-events:none;justify-content:space-between;gap:5px}
+.qm-camera,.qm-light,#qm-stage .qm-overlay>button{background:#132430eb;border:1px solid #91a9af80;padding:3px;gap:1px;border-radius:10px;pointer-events:auto;color:white}
+#qm-stage .qm-overlay>button{padding:6px 10px;min-height:40px}
+#qm-stage #qm-wide{padding:7px 10px}
+#qm-stage button{border:1px solid transparent;background:transparent;color:#f1f6f4;font-size:.88rem;padding:6px 10px;border-radius:7px;white-space:nowrap}
+#qm-stage button:hover{background:#395361}
+#qm-stage button[aria-pressed=true],#qm-stage #qm-full{background:#d9e6ce;color:#20392f}
+#qm-stage :focus-visible{outline-color:#ffc969}
+.qm-camera{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);max-width:calc(100% - 14px);justify-content:center}
+.qm-camera output{font-size:.8rem;color:white;min-width:40px;line-height:1;text-align:center}
+#qm-stage .qm-camera button{padding:6px 8px}
+#qm-stage :is(#qm-minus,#qm-plus){font-size:1.2rem;min-width:29px;padding:4px}
+.qm-kit{display:flex;flex-direction:column;min-width:0;border-radius:11px;background:#fffdf9;padding:15px 15px 11px}
+#qm-theme{color:#496256;letter-spacing:.07em}
+#quartermaster #qm-title{font-size:1.65rem;line-height:1.2;margin:4px 0 5px;font-weight:600}
+#qm-description{font-size:.9rem;line-height:1.43;min-height:4.29em;color:#3e4c4b}
+.qm-stat{margin:7px 0 5px;font-size:.86rem;font-weight:600}
+.qm-stat b{font-size:1.05rem}
+.qm-track{width:100%;height:7px;border-radius:6px;overflow:hidden;background:#dfe6e2}
+#qm-meter{height:100%;background:#47765c;border-radius:inherit;transition:width .18s ease}
+.qm-kit-head{padding:12px 0 7px;min-height:44px}
+.qm-kit-head h3{font-size:1.12rem}
+#quartermaster #qm-restore{font-size:.81rem;min-height:26px;padding:2px 4px;background:transparent;color:#365c58;border-color:transparent;text-decoration:underline}
+#qm-pieces{flex:1;display:grid;grid-template-rows:repeat(5,minmax(58px,1fr));gap:5px}
+.qm-piece{display:flex;align-items:stretch;border:1px solid #d6d9d4;border-radius:8px;background:#f7f6f2;gap:2px;padding-right:4px}
+.qm-piece.qm-focused{background:#dfead9;border-color:#81a28c}
+#quartermaster .qm-inspect{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;justify-content:stretch;flex:1;min-width:0;padding:3px 4px;white-space:normal;border:none;background:transparent;color:#263b3d;text-align:left}
+#quartermaster .qm-inspect:hover{background:#e1ebe3}
+#quartermaster .qm-inspect:focus-visible{outline-offset:-2px}
+.qm-inspect span{display:block;min-width:0}
+.qm-piece img{width:46px;height:47px;object-fit:contain}
+.qm-piece small{font-size:.69rem;line-height:1.18;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}
+.qm-piece strong{display:block;font-size:.86rem;line-height:1.22;font-weight:600}
+#quartermaster .qm-cycle{align-self:center;width:32px;height:35px;min-width:30px;background:#fffefa;border:1px solid #cbd4ce;color:#364f4c;padding:4px}
+#quartermaster .qm-cycle:hover{border-color:var(--pine);background:#e0ebe5}
+#quartermaster .qm-note{margin-top:10px;font-size:.82rem;color:#52615d;line-height:1.4}
+.qm-instructions{font-size:.85rem;line-height:1.5;color:#415d68;text-align:center;padding:9px 0 15px}
+.qm-supplies{background:#f0e6d7;border-radius:15px;padding:21px 24px}
+.qm-craft-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px 15px;margin-bottom:10px}
+#quartermaster .qm-supplies h2{font-size:1.45rem}
+#qm-plan{display:inline-flex;align-items:center;gap:10px;border-radius:8px;padding:10px 14px;background:var(--pine);color:white;font-size:.92rem;font-weight:600;text-decoration:none}
+#qm-plan:hover{background:#233c32}
+.qm-supplies>p{font-size:.92rem;color:#45514a}
+.qm-supplies table{width:100%;background:#fffcf7;text-align:left;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:10px;font-size:.92rem;line-height:1.35;margin:13px 0 8px;table-layout:fixed}
+.qm-supplies th,.qm-supplies td{padding:10px 13px;vertical-align:middle;overflow-wrap:break-word}
+.qm-supplies thead th:first-child{width:28%}
+.qm-supplies thead th:nth-child(2){width:19%}
+.qm-supplies thead th:last-child{width:105px}
+.qm-supplies :is(.qm-time,.qm-station,.qm-ingredients){font-variant-numeric:tabular-nums}
+.qm-supplies tbody small{display:block;color:#56625b;margin-top:3px;font-size:.79rem}
+.qm-supplies .qm-recipe{white-space:nowrap;font-weight:600}
+.qm-ingredients{display:flex;align-items:baseline;gap:3px 13px;list-style:none;margin:0;padding:0;font-size:.875rem;font-weight:400}
+.qm-supplies .qm-ingredients{flex-wrap:wrap}
+.qm-supplies .qm-ingredients li{margin:0;padding:0;max-width:100%}
+.qm-ingredients b{font-weight:600}
+.qm-supplies tfoot .qm-ingredients{gap:6px 15px}
+.qm-supplies thead,.qm-supplies tfoot{font-weight:600;background:#d8e2cf}
+.qm-supplies tbody th{font-weight:400}
+.qm-supplies tbody tr+tr>*{border-top:1px solid #ebe7de}
+.qm-supplies tbody tr.qm-selected{background:#e3eef4}
+.qm-supplies a{color:#224f65}
+#qm-dialog{padding:0;border:0;border-radius:13px;width:min(96vw,1680px);max-width:none;max-height:95dvh;background:#10202e;color:white}
+#qm-dialog::backdrop{background:#0d161bca}
+.qm-dialog-head{padding:10px 15px;color:#2a3a38;background:#f7f5f0;gap:7px}
+#quartermaster #qm-comparison-title{font-size:1.15rem;margin-right:auto}
+.qm-dialog-head button{white-space:nowrap}
+.qm-sheet{overflow:auto;max-height:calc(94dvh - 62px);overscroll-behavior:contain;scrollbar-width:thin}
+#qm-lineup{display:block;width:100%;max-height:calc(94dvh - 62px);object-fit:contain}
+#qm-dialog.zoomed #qm-lineup{width:max(145%,1440px);max-height:none}
+@media(max-width:1100px){
+ .qm-workspace{grid-template-columns:16% minmax(0,1fr) 35%;gap:9px;padding:10px}
+ .qm-kit{padding:13px 10px 11px}
+ .qm-preset b{font-size:.92rem}
+ #quartermaster .qm-preset{gap:2px}
+}
+@media(max-width:990px){
+ .qm-workspace{grid-template-columns:minmax(0,1fr) minmax(300px,40%);gap:10px}
+ #qm-rack{grid-column:1/-1;grid-template-rows:auto;grid-template-columns:repeat(7,1fr);gap:5px}
+ #quartermaster .qm-preset{display:flex;flex-direction:column;text-align:center;gap:1px;padding:6px 2px 8px}
+ .qm-preset img{width:49px;height:44px}
+ .qm-preset small{display:none}
+ .qm-preset b{font-size:.88rem}
+}
+@media(max-width:855px){
+ #qm-stage .qm-camera button{font-size:.8rem;padding-inline:5px}
+ .qm-supplies th,.qm-supplies td{padding:9px 7px}
+}
+@media(max-width:770px){
+ .qm-workspace{grid-template-columns:minmax(0,1fr);gap:9px}
+ #qm-rack{display:none}
+ .qm-compact{display:flex}
+ .qm-compact select{flex:1;font-size:1rem;font-weight:600}
+ #quartermaster .qm-compact button{font-size:1.4rem;width:40px;min-height:40px;padding:3px 10px}
+ #qm-stage{height:clamp(353px,54svh,525px);min-height:0}
+ .qm-kit{padding:16px}
+ #qm-description{min-height:0}
+ .qm-piece strong{font-size:.94rem}
+ #quartermaster .qm-cycle{width:40px;height:40px}
+ .qm-instructions{display:none}
+ .qm-supplies{padding:17px 13px;margin-top:15px}
+ .qm-toolbar{font-size:.9rem;gap:9px}
+ .qm-toolbar>div{gap:10px}
+ .qm-supplies table,.qm-supplies tbody,.qm-supplies tfoot{display:block;width:100%}
+ .qm-supplies thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .qm-supplies tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start;padding:13px}
+ .qm-supplies tbody tr+tr>*{border-top:none}
+ .qm-supplies tbody tr+tr{border-top:1px solid #dbd9d0}
+ .qm-supplies td,.qm-supplies th{padding:0}
+ .qm-supplies tbody th{font-weight:600}
+ .qm-supplies .qm-recipe{grid-area:1/2;font-size:.85rem}
+ .qm-supplies .qm-recipe a{display:inline-block;padding:7px 0 7px 7px}
+ .qm-supplies .qm-station,.qm-supplies .qm-cost{grid-column:1/-1}
+ .qm-supplies .qm-station{font-size:.85rem}
+ .qm-supplies .qm-station small{display:inline;margin-left:9px}
+ .qm-supplies .qm-ingredients{font-size:.84rem}
+}
+@media(max-width:500px){
+ #quartermaster .qm-toolbar{font-size:.85rem}
+ #quartermaster .qm-toolbar>div{gap:9px}
+ #quartermaster #qm-compare{padding:8px;font-size:.84rem}
+ .qm-workspace{padding:7px}
+ .qm-kit{padding:13px 10px}
+ #quartermaster .qm-overlay{inset:8px 7px auto}
+ #quartermaster .qm-overlay button{padding:5px 7px;font-size:.8rem}
+ .qm-camera{gap:0;bottom:8px}
+ #qm-stage .qm-camera button{padding-inline:6px}
+ #quartermaster .qm-supplies h2{font-size:1.25rem}
+ .qm-supplies tr{padding:11px;gap:6px}
+ .qm-dialog-head{padding:8px;font-size:.82rem}
+ #quartermaster #qm-comparison-title{font-size:1rem}
+ .qm-piece strong{font-size:.88rem}
+}
+@media(max-width:405px){
+ .qm-toolbar{justify-content:flex-start}
+ .qm-toolbar>div{flex:1;justify-content:space-between}
+ #qm-stage .qm-camera button{font-size:.77rem;padding:5px 4px}
+ #quartermaster #qm-zoom{min-width:34px;font-size:.76rem}
+ #quartermaster .qm-cycle{width:31px;min-width:31px}
+ #quartermaster .qm-inspect{grid-template-columns:39px minmax(0,1fr);gap:4px}
+ .qm-piece img{width:39px}
+ .qm-supplies{padding:14px 8px}
+}
+@media(max-width:350px){
+ #quartermaster .qm-overlay button{padding-inline:5px}
+ #qm-stage #qm-zoom{display:none}
+ .qm-toolbar>div{min-width:100%}
+ #qm-stage .qm-camera button{padding-inline:4px}
+}

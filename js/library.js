@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const target=(group,id)=>'#view/'+group.slug+'/'+encodeURIComponent(id||group.hero);
+const target=(group,id)=>group.slug==='armor-sets'?'#quartermaster/'+(id||4):'#view/'+group.slug+'/'+encodeURIComponent(id||group.hero);
 const imageSource=path=>window.embeddedImages?.[path]||path;
 const openText=label=>`<span class="action">${label} <span aria-hidden="true">→</span></span>`;
 const mapGroups=[
@@ -10,7 +10,41 @@ const mapGroups=[
 const libraryName=$('pageTitle').textContent,libraryIntro=$('intro').textContent;
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');
 const byModel=new Map(collections.flatMap(g=>g.items.map(x=>[x.id,g])));
-const byType=new Map(collections.map(g=>[g.slug,g]));
+// The library counts each model once. The two extra views reuse those assets.
+const armorSets={slug:'armor-sets',title:'Armor Sets',short:'Armor Sets',items:[{"name":"Rivet","theme":"Scrapyard salvager","tier":1,"dr":10},{"name":"Briar","theme":"Woodland scout","tier":2,"dr":16},{"name":"Kiln","theme":"Fire & rescue","tier":3,"dr":22},{"name":"Sounder","theme":"Harbor salvage","tier":4,"dr":28},{"name":"Drift","theme":"Alpine medic","tier":5,"dr":34},{"name":"Bastion","theme":"Heavy response","tier":6,"dr":40},{"name":"Zenith","theme":"Experimental exosuit","tier":7,"dr":46}]};
+const craftingOrder=['Workstations','Core materials','Components','Pantry','Food & water','Medical','Field gear','Equipment','Quartermaster','Lighting','Survey','Storage','Haven','Transport','Resource nodes','Resource cargo','Natural sources','Legacy pickups','Winter'];
+const crafting={slug:'crafting',title:'Crafting',short:'Crafting',hero:'Foundry_bench',image:'crafting',color:'#efdcc1',
+ desc:'Inspect workstations, materials, components and finished items. Each model links to its recipe or collection site in the crafting system.',
+ items:collections.flatMap(g=>g.items.filter(i=>i.foundry).map(i=>({
+  ...i,category:i.foundry.group,variant:'',name:i.foundry.group==='Legacy pickups'?i.name:i.foundry.name
+ }))).sort((a,b)=>craftingOrder.indexOf(a.category)-craftingOrder.indexOf(b.category)||(a.id==='Foundry_bench'?-1:b.id==='Foundry_bench'?1:0))};
+const libraryGroups=collections.flatMap(g=>g.slug==='wearables'?[g,armorSets]:g.slug==='tools'?[g,crafting]:[g]);
+const byType=new Map(libraryGroups.map(g=>[g.slug,g]));
+function findArmor(words){
+ return armorSets.items.filter(s=>{
+  const text=clean([s.name,s.theme,'tier '+s.tier,'tier 0'+s.tier,s.dr+' percent','Quartermaster armor sets outfits'].join(' '));
+  return words.every(w=>text.includes(w));
+ });
+}
+function armorCard(entries,filtering){
+ const chosen=entries.find(x=>x.tier===4)||entries[0];
+ const setLinks=entries.map(x=>`<a class="set-link" href="#quartermaster/${x.tier}"><b>Tier ${x.tier} · ${x.name}</b><span>${escapeHTML(x.theme)}</span><small>${x.dr}% damage reduction</small></a>`).join('');
+ return `<article class="collection" id="armor-sets" style="--tint:#dae5ee">
+   <a class="viewer-link" href="#quartermaster/${chosen.tier}">
+    <div class="preview"><img loading="lazy" src="${imageSource('images/library/armor-sets.webp')}" alt="Rivet, Sounder and Zenith armor sets"></div>
+    <div class="collection-body"><h3>Armor Sets</h3><span class="amount">7 sets · 35 pieces · COMP585-Quartermaster</span>
+     <p>Compare complete outfits from Rivet to Zenith. Swap individual pieces and check damage reduction and material costs.</p>${openText('Preview armor sets')}</div>
+   </a>
+   <details class="inventory" ${filtering||expanded.has('armor-sets')?'open':''}>
+     <summary>Browse ${labelFor(entries.length,'set')}</summary>
+     <div class="outfit-list">${setLinks}<a class="all-pieces" href="#armor-pieces">View all 35 individual pieces →</a></div>
+   </details>
+ </article>`;
+}
+function relatedViews(g){
+ if(g===crafting)return `<div class="craft-actions"><a href="systems.html#crafting">Crafting system</a><a href="systems.html#crafting/book">Recipe book</a><a href="systems.html#crafting/plan">Build planner</a></div>`;
+ return '';
+}
 const typeFilter=$('type-filter'),packageFilter=$('package-filter');
 const labelFor=(n,word)=>n+' '+word+(n===1?'':'s');
 const sourceName=x=>packages[x.package];
@@ -20,10 +54,10 @@ function match(entry,words){
  if(!words.length)return true;
  const g=byModel.get(entry.id);
  const text=clean([entry.name,entry.category,entry.variant,entry.id.replace(/^(Torbia|Atropia|Props|Attachments|Units|Resources|Buildings)__/,''),
-  entry.tags,sourceName(entry)+'.unitypackage',shortSource(entry),g.title,g.short,g.tags].join(' '));
+  entry.tags,entry.foundry?.name,entry.foundry?.item,entry.foundry?.group,entry.foundry?'foundry crafting':'',sourceName(entry)+'.unitypackage',shortSource(entry),g.title,g.short,g.tags].join(' '));
  return words.every(t=>text.includes(t));
 }
-for(const g of collections)typeFilter.add(new Option(g.title,g.slug));
+for(const g of libraryGroups)typeFilter.add(new Option(g.title,g.slug));
 for(const [id,name] of Object.entries(packages).sort((a,b)=>a[1].localeCompare(b[1])))packageFilter.add(new Option(name,id));
 let returnY=0;
 const expanded=new Set();
@@ -45,12 +79,23 @@ function indexSection(g,category,entries){
 function showLibrary(){
  const query=terms($('query').value),type=typeFilter.value,pkg=packageFilter.value;
  const search=!!(query.length||pkg),filtering=!!(search||type);
- let count=0,markup='',maps='';
- for(const g of collections){
+ const matched=new Set();
+ let outfits=0,markup='',maps='';
+ const craftSearch=!type&&(pkg==='foundry'||query.some(w=>w==='crafting'||w==='foundry'));
+ for(const g of libraryGroups){
   if(type&&g.slug!==type)continue;
-  const items=g.items.filter(r=>(!pkg||pkg===r.package)&&match(r,query));
+  if(craftSearch&&g!==crafting)continue;
+  if(g===armorSets){
+   if(pkg&&pkg!=='quartermaster')continue;
+   const result=findArmor(query);
+   outfits=result.length;
+   if(outfits)markup+=armorCard(result,filtering);
+   continue;
+  }
+  if(g===crafting&&search&&!type&&!craftSearch)continue;
+  const items=g.items.filter(r=>(!pkg||pkg===r.package||pkg==='foundry'&&r.foundry)&&match(r,query));
   if(!items.length)continue;
-  count+=items.length;
+  for(const item of items)matched.add(item.id);
   const rows=new Map();
   for(const item of items){
    if(!rows.has(item.category))rows.set(item.category,[]);
@@ -63,11 +108,12 @@ function showLibrary(){
   const packageCount=new Set(items.map(x=>x.package)).size;
   markup+=`<article class="collection" id="${g.slug}" style="--tint:${g.color}">
     <a class="viewer-link" href="${target(g,hero.id)}">
-     <div class="preview"><img ${g.slug==='houses'?'':'loading="lazy"'} src="${imageSource('images/library/'+g.image+'.webp')}" alt="${escapeHTML(g.title)}"></div>
+     <div class="preview"><img ${g.slug==='houses'?'':'loading="lazy"'} src="${imageSource('images/library/'+g.image+(g===crafting?'.png':'.webp'))}" alt="${escapeHTML(g.title)}"></div>
      <div class="collection-body"><h3>${escapeHTML(g.title)}</h3>
-      <span class="amount">${label} · ${packageCount===1?sourceName(items[0]):packageCount+' source packages'}</span>
+      <span class="amount">${label} · ${g===crafting?'Foundry collection':packageCount===1?sourceName(items[0]):packageCount+' source packages'}</span>
       <p>${escapeHTML(g.desc)}</p>${openText('View in 3D')}</div>
-    </a><details class="inventory" ${filtering||expanded.has(g.slug)?'open':''}>
+    </a>${relatedViews(g)}
+    <details class="inventory" ${filtering||expanded.has(g.slug)?'open':''}>
       <summary>${summary}</summary><div class="sets">${groups}</div></details>
    </article>`;
  }
@@ -87,11 +133,13 @@ function showLibrary(){
  if(!filtering)for(const el of document.querySelectorAll('.inventory'))el.ontoggle=()=>{if(el.isConnected){const id=el.parentElement.id;if(el.open)expanded.add(id);else expanded.delete(id)}};
  $('library').classList.toggle('searching',search);
  $('clear').hidden=!filtering;$('matches').hidden=!filtering;
- $('matches').textContent=count?labelFor(count,'model')+' found'+(pkg?' in '+packages[pkg]:''):maps?'Matching maps':'No matching models. Try another search or clear the filters.';
+ const summary=[matched.size?labelFor(matched.size,'model'):'',outfits?labelFor(outfits,'armor set'):''].filter(Boolean).join(' and ');
+ $('matches').textContent=summary?summary+' found'+(pkg?' in '+packages[pkg]:''):maps?'Matching maps':'No matching models. Try another search or clear the filters.';
+ document.querySelector('.craft-link').hidden=type==='crafting';
  document.querySelector('.maps-link').hidden=filtering;
 }
 function updateFilters(){
- if(location.hash==='#atropia-v3')history.replaceState(null,'','#library');
+ if(['#atropia-v3','#armor-pieces','#armor-sets','#crafting'].includes(location.hash))history.replaceState(null,'','#library');
  showLibrary();
 }
 $('query').oninput=typeFilter.onchange=packageFilter.onchange=updateFilters;

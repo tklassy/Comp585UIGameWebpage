@@ -1,0 +1,73 @@
+/* Haven radio field guide */
+.feature.radio{background:#eee1c6}
+.radio .feature-art img:first-child{width:70%;left:0;inset-block:0}
+.radio .feature-art img+img{width:45%;height:62%;inset:auto 4% 1% auto}
+#radio-upgrades{display:grid;grid-template-columns:1fr 1.09fr;gap:14px;scroll-margin:14px;min-width:0}
+#radio-upgrades:focus{outline:none}
+#radio-upgrades .guide{display:flex;flex-direction:column;min-width:0}
+#radio-upgrades p,.radio-steps p{font-size:.94rem}
+#radio-parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}
+#radio-parts button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;gap:2px;min-width:0;font-variant-numeric:tabular-nums;font-size:.8rem;line-height:1.2}
+#radio-parts img{width:100%;height:46px;object-fit:contain}
+#radio-parts button[aria-pressed=true]{background:#dbe7d2;color:#1f3b30;box-shadow:inset 0 0 0 1px var(--pine)}
+.radio-label{font-size:.8rem;font-weight:600;color:#50655c;letter-spacing:.045em;text-transform:uppercase}
+.radio-stage{flex:1;display:flex;gap:10px;align-items:center;justify-content:center;background:#f1f4ee;border-radius:11px;padding:10px 14px}
+.radio-stage img{width:50%;max-width:210px;height:auto;aspect-ratio:1;object-fit:contain}
+.radio-stage>div{flex:1}
+#radio-upgrades h4{font-size:1.18rem;margin-top:5px;overflow-wrap:anywhere}
+#radio-upgrades #radio-status{line-height:1.4;color:#4b6156;margin:7px 0 0}
+.radio-step{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.radio-step button{flex:1;min-height:40px}
+.radio-step button:disabled{color:#798079;border-color:var(--line);background:#f2f3ef;cursor:default}
+.radio-step button:not(:disabled):hover{background:#e9efe3}
+.radio-sites .section-title{justify-content:space-between}
+.radio-field{position:relative;isolation:isolate;margin:15px 0 10px}
+.radio-field>img{display:block;width:100%;height:auto;border-radius:10px}
+.systems main .radio-base,#radio-pins button{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #fff9df;box-shadow:0 1px 4px #1d333d70;background:#253f42;color:white;font-size:.82rem;line-height:1;width:29px;height:29px;min-height:0;padding:0;font-variant-numeric:tabular-nums}
+.systems main .radio-base{left:45.874%;top:51.47%;font-size:1.07rem;background:#24495f;color:#ffd971;text-decoration:none}
+#radio-pins button[aria-pressed=true]{z-index:1;background:#ffce62;color:#272a1a;border-color:#314337;box-shadow:0 0 0 3px #fffbea,0 2px 8px #2539347d}
+#radio-pins button:hover,.systems main .radio-base:hover{background:#447360;color:white}
+.radio-location{display:flex;gap:13px;align-items:center}
+.radio-location img{object-fit:contain}
+#radio-contents{display:none}
+#radio-upgrades #radio-coords{font-size:.84rem;line-height:1.4;margin:5px 0 0;color:#455b58;font-variant-numeric:tabular-nums}
+.radio-sites>p{padding-top:11px;border-top:1px solid #e0e5de}
+.radio-steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;gap:14px 25px;padding:0;list-style:none;counter-reset:step}
+.radio-steps li{counter-increment:step}
+.radio-steps li::before{content:counter(step,decimal-leading-zero);font-size:.86rem;font-weight:600;background:#e5ecdf;color:#354f47;display:inline-block;border-radius:6px;margin-right:9px;padding:4px 8px}
+@media(max-width:1000px){
+ #radio-upgrades{grid-template-columns:1fr 1fr}
+ .radio-stage{padding-inline:8px}
+ .radio-stage img{width:46%}
+ #radio-upgrades h4{font-size:1.07rem}
+ #radio-parts img{height:37px}
+ .radio-location img{width:62px;height:70px}
+ .systems main .radio-base,#radio-pins button{width:26px;height:26px;font-size:.77rem}
+}
+@media(max-width:835px){
+ #radio-upgrades{grid-template-columns:minmax(0,1fr)}
+ #radio-contents{display:block;margin:3px 0 0;line-height:1.3}
+ .radio-steps ol{grid-template-columns:1fr}
+ .radio-steps li p{margin-top:6px}
+ .radio-stage img{max-width:170px}
+ .radio-label{font-size:.74rem}
+ #radio-parts img{height:44px}
+}
+@media(max-width:500px){
+ #radio-upgrades{gap:10px}
+ #radio-parts{gap:4px}
+ #radio-parts img{height:36px}
+ #radio-upgrades h4{font-size:1rem}
+ #radio-upgrades #radio-status{font-size:.85rem}
+ .radio-step button{padding:7px 3px;font-size:.85rem}
+ .radio-location{gap:8px}
+ .radio-location img{width:20%}
+ .systems main .radio-base,#radio-pins button{width:24px;height:24px;font-size:.72rem}
+ #radio-upgrades #radio-coords{font-size:.79rem}
+}
+@media(max-width:365px){
+ #radio .radio-sites{padding:13px 8px}
+ #radio .radio-stage{flex-direction:column;text-align:center;gap:2px}
+ #radio .radio-stage img{width:52%}
+ #radio #radio-parts img{height:31px}
+}

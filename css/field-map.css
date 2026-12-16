@@ -146,3 +146,26 @@ body:has(#field-dialog[open]) { overflow:hidden }
   #site-count { flex-basis:100% }
   .sheet-tools button { min-width:36px; padding:4px 8px }
 }
+
+#atropia-story {
+  display:grid; grid-template-columns:1.52fr 1fr; gap:28px; align-items:center;
+  background:#dbe8f3; padding:24px 28px; margin-bottom:20px;
+}
+#atropia-story h2 {font-size:1.72rem; color:#343e38; margin:0; line-height:1.22; font-weight:600}
+#atropia-story p {margin:10px 0 0; line-height:1.53}
+#atropia-story .field-actions {gap:9px 21px; margin-top:16px; font-size:.94rem}
+#atropia-story figure {margin:0; min-width:0}
+#atropia-story figure a {display:block; border-radius:11px; overflow:hidden}
+#atropia-story img {display:block; width:100%; height:auto}
+#atropia-story figcaption {font-size:.86rem; font-weight:600; color:#42565c; margin-top:8px}
+@media(max-width:925px) {
+  #atropia-story {padding:20px; gap:18px; grid-template-columns:1.4fr 1fr}
+  #atropia-story p {font-size:.945rem}
+}
+@media(max-width:720px) {
+  #atropia-story {grid-template-columns:1fr; padding:18px; gap:18px}
+  #atropia-story h2 {font-size:1.45rem}
+  #atropia-story .field-actions {font-size:.9rem}
+}
+
+.site-name a {color:var(--blue);font-weight:600}

@@ -3,7 +3,7 @@ const canvas=$('view'),ctx=canvas.getContext('2d'),layer=document.createElement(
 const raster=layer.getContext('2d'),bloom=mask.getContext('2d'),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),deg=Math.PI/180;
 window.modelPacks=window.modelPacks||{};
 const cache={},scripts={},pointers=new Map();
-const librarySummary='Explore '+collections.reduce((n,g)=>n+g.items.length,0).toLocaleString('en-US')+' models across '+collections.length+' types. '+libraryIntro;
+const librarySummary='Explore '+byModel.size.toLocaleString('en-US')+' unique 3D models, compare armor sets and browse the crafting collection. '+libraryIntro;
 let cutaway=null;
 let colors,grid,model,geo,original,car,pack,group,selection,shown=[],ticket=0,routeToken=0;
 let night=false,lamp=true,zoom=1,yaw=0,pitch=0,roll=0,panX=0,panY=0;
@@ -163,6 +163,17 @@ async function choose(entry,alternate=false){
  $('seeMap').hidden=!linked;
  if(linked)$('seeMap').href='atropia.html#A/'+entry.stop;
  else $('seeMap').removeAttribute('href');
+ $('seeSet').hidden=entry.package!=='quartermaster';
+ if(!$('seeSet').hidden){
+  $('seeSet').href='#quartermaster/'+entry.tier;
+  $('seeSet').textContent='View Tier '+entry.tier+' set →';
+ }
+ $('seeFoundry').hidden=!entry.foundry;
+ if(entry.foundry){
+  const {art,item,group:kind}=entry.foundry;
+  $('seeFoundry').href='systems.html#crafting/'+(item && kind!=='Legacy pickups'?'item/'+item:'art/'+art);
+  $('seeFoundry').textContent=item && kind!=='Legacy pickups'?'Crafting details →':'Collection details →';
+ }
  $('position').textContent=(shown.indexOf(entry)+1)+' / '+shown.length;
  highlight(entry);
  const custom=['humvee','haven'].includes(entry.bundle);
@@ -223,9 +234,9 @@ function listItems(id){
  choose(shown.find(x=>x.id===id)||shown[0])
 }
 function switcher(){
- $('switches').innerHTML='<a href="#library">← Library</a>'+collections.map(g=>`<a href="${target(g)}" ${g===group?'aria-current="page"':''}>${escapeHTML(g.short)}</a>`).join('');
+ $('switches').innerHTML='<a href="#library">← Library</a>'+libraryGroups.map(g=>`<a href="${target(g)}" ${g===group?'aria-current="page"':''}>${escapeHTML(g.short)}</a>`).join('');
  const menu=document.createElement('select');menu.setAttribute('aria-label','Switch model type');
- menu.replaceChildren(...collections.map(g=>new Option(g.title,target(g),false,g===group)));
+ menu.replaceChildren(...libraryGroups.map(g=>new Option(g.title,target(g),false,g===group)));
  menu.onchange=()=>location.hash=menu.value;$('switches').append(menu);
 }
 function viewerFrame(entry){
@@ -276,18 +287,62 @@ $('reset').onclick=()=>preset('orbit');
 for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>preset(b.dataset.preset);
 const oldAnchors={people:'characters',haven:'houses',humvee:'vehicles',gear:'tools',winter:'decorations',ranged:'weapons',props:'infrastructure',civic:'buildings',field:'buildings'};
 async function route(){
- const [mode,slug,key]=location.hash.slice(1).split('/');
- const token=++routeToken,wasOpen=!$('viewer').hidden;
+ const [mode,slug,key,focus]=location.hash.slice(1).split('/');
+ const token=++routeToken,wasOpen=!$('library').hidden;
  resetFrame();browse(false);
- group=mode==='view'&&(byModel.get(key)||byType.get(slug)||byType.get(oldAnchors[slug]));
- $('library').hidden=!!group;$('viewer').hidden=!group;
+ quartermaster.leave();
+ characterPreview.leave();
+ // Resolve older character and outfit links through the same category bar.
+ const inCrafting=slug==='crafting'&&(!key||crafting.items.some(i=>i.id===key));
+ const normal=inCrafting?crafting:byModel.get(key)||byType.get(slug)||byType.get(oldAnchors[slug]);
+ group=mode==='character-preview'?byType.get('characters'):mode==='quartermaster'?armorSets:mode==='view'?normal:null;
+ const characters=group?.slug==='characters',showcase=characters||group===armorSets;
+ $('library').hidden=!!group;
+ $('viewer').hidden=!group||showcase;
+ $('showcase').hidden=!showcase;
+ if(group){
+  $(showcase?'showcase':'viewer').prepend($('switches'));
+  switcher();
+ }
+ if(showcase){
+  $('pageTitle').textContent=group.title;
+  $('intro').textContent=characters
+   ?'Explore 13 characters across five groups. Compare poses, play animations and try equipment on the Recruit.'
+   :'Explore seven armor sets in 3D. Mix and match 35 pieces to compare protection and crafting costs.';
+  document.title='COMP 585 UI Game | '+group.title;
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  $('viewer').classList.remove('expanded');
+  const panel=$(characters?'character-preview':'quartermaster');
+  panel.hidden=false;
+  if(!characters)$('qm-loading').hidden=false;
+  try{
+   await Promise.all([script('js/thumbnails.js?v=e6e83a8916a3'),script(characters?'models/people.js':'models/quartermaster.js')]);
+   if(token!==routeToken)return;
+   if(characters)await characterPreview.open(mode==='character-preview'?slug:key);
+   else if(mode==='quartermaster')quartermaster.open(slug,key,focus);
+   else quartermaster.open(key);
+  }catch(err){
+   if(token===routeToken){
+    const notice=characters?panel:$('qm-loading');
+    notice.textContent='The viewer could not load. Reload the page to try again.';
+   }
+   console.error(err);
+  }
+  if(token===routeToken)$('showcase').scrollIntoView({block:'start'});
+  return;
+ }
  $('pageTitle').textContent=group?group.title:libraryName;
  $('intro').textContent=group?group.desc:librarySummary;document.title='COMP 585 UI Game | '+$('pageTitle').textContent;
  if(!group){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   $('viewer').classList.remove('expanded');
-  if(mode==='atropia-v3'){
-   typeFilter.value=$('query').value='';packageFilter.value='v3';showLibrary();
+  if(mode==='crafting'||mode==='armor-sets'){
+   typeFilter.value=mode;
+   $('query').value=packageFilter.value='';
+   showLibrary();
+   $('library').scrollIntoView({block:'start'});
+  }else if(mode==='atropia-v3'||mode==='armor-pieces'){
+   typeFilter.value=$('query').value='';packageFilter.value=mode==='armor-pieces'?'quartermaster':'v3';showLibrary();
    $('library').scrollIntoView({block:'start'});
   }else if(mode==='library'||(!mode&&wasOpen))scrollTo(0,returnY);
   else if(mode){
@@ -298,15 +353,15 @@ async function route(){
   return
  }
  const id=group.items.some(r=>r.id===key)?key:group.hero;
- switcher();setExpanded();
+ setExpanded();
  $('filter').value='';$('list').replaceChildren();$('name').textContent='Loading…';$('sub').textContent=group.short;
- $('origin').textContent='';$('seeMap').hidden=$('floor').hidden=true;
+ $('origin').textContent='';$('seeMap').hidden=$('seeSet').hidden=$('floor').hidden=$('seeFoundry').hidden=true;
  $('category').replaceChildren();$('prev').disabled=$('next').disabled=true;
  $('stage').hidden=$('controls').hidden=$('tips').hidden=false;$('custom').hidden=true;
  ctx.clearRect(0,0,canvas.width,canvas.height);
  if(!document.fullscreenElement)$('viewer').scrollIntoView({block:'start'});
  try{
-  await script('js/thumbnails.js?v=02134fbfe028');
+  await script('js/thumbnails.js?v=e6e83a8916a3');
   if(token!==routeToken)return;
   const cats=[...new Set(group.items.map(a=>a.category))];
   $('category').replaceChildren(new Option('All subtypes',''),...cats.map(s=>new Option(s,s)));

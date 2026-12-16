@@ -10,10 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/navigation.css" />
-    <link rel="stylesheet" href="css/explore.css" />
-    <link rel="stylesheet" href="css/types.css?v=6011b3eacc9f" />
+    <link rel="stylesheet" href="css/styles.css?v=30a17b784415" />
+    <link rel="stylesheet" href="css/navigation.css?v=598b4f60593b" />
+    <link rel="stylesheet" href="css/explore.css?v=48b8c06bd21e" />
+    <link rel="stylesheet" href="css/types.css?v=ccd5e6aaf4b9" />
+    <link rel="stylesheet" href="css/quartermaster.css?v=47786acaa6ec" />
+    <link rel="stylesheet" href="css/characters.css?v=f9c8eb16dfd1" />
+    <link rel="stylesheet" href="css/collections.css?v=9a167cd07961" />
   </head>
   <body class="explore">
     <div class="site-container">
@@ -27,8 +30,9 @@
       <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="project.html">Project Overview</a>
+        <a href="systems.html">In game Systems</a>
         <a href="models.html" aria-current="page">Model Library</a>
-        <a href="atropia.html">Atropia Map</a>
+        <a href="atropia.html">Atropia</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="changelog.html">Changelog</a>
       </nav>
@@ -42,6 +46,7 @@
             <div class="field"><label for="type-filter">Model type</label><select id="type-filter"><option value="">All types</option></select></div>
             <div class="field"><label for="package-filter">Source package</label><select id="package-filter"><option value="">All packages</option></select></div>
             <div class="library-links">
+              <a class="craft-link" href="#crafting">Crafting</a>
               <a id="v3-link" href="#atropia-v3">Atropia V3</a>
               <a class="maps-link" href="#maps">Maps ↓</a>
               <button type="button" id="clear" hidden>Clear filters</button>
@@ -65,7 +70,7 @@
               <div class="model-heading">
                 <div class="namebox">
                   <span id="sub"></span><h2 id="name" aria-live="polite"></h2>
-                  <div class="byline"><span id="origin"></span> <a id="seeMap" hidden>View on map</a></div>
+                  <div class="byline"><span id="origin"></span> <a id="seeMap" hidden>View on map</a> <a id="seeSet" hidden>View full set</a> <a id="seeFoundry" hidden>Crafting details</a></div>
                 </div>
                 <div class="stepper">
                   <button id="browse" aria-expanded="false" aria-controls="browser">Browse</button>
@@ -101,14 +106,94 @@
           </div>
           <div id="tips">Drag to orbit · Scroll or pinch to zoom · Shift-drag to pan · Double-click to reset</div>
         </div>
+        <div id="showcase" hidden>
+          <div id="character-preview" hidden></div>
+          <div id="quartermaster" hidden>
+            <div class="qm-toolbar">
+              <strong>Quartermaster</strong>
+              <div>
+                <a href="#armor-pieces">Browse 35 pieces</a>
+                <button id="qm-compare" aria-haspopup="dialog">Compare sets</button>
+              </div>
+            </div>
+            <p id="qm-loading" role="status">Loading armor sets…</p>
+            <div id="qm-work" hidden>
+              <div class="qm-workspace">
+                <div id="qm-rack" role="group" aria-label="Complete armor sets"></div>
+                <div class="qm-compact">
+                  <button id="qm-prev" aria-label="Previous set">‹</button>
+                  <select id="qm-select" aria-label="Armor set"></select>
+                  <button id="qm-next" aria-label="Next set">›</button>
+                </div>
+                <div id="qm-stage">
+                  <canvas id="qm-model" tabindex="0" aria-label="Armor in 3D. Drag or use arrow keys to orbit, scroll or pinch to zoom."></canvas>
+                  <div class="qm-overlay">
+                    <div class="qm-light" role="group" aria-label="Lighting">
+                      <button id="qm-day" aria-pressed="true">Day</button><button id="qm-night" aria-pressed="false">Night</button>
+                    </div>
+                    <button id="qm-full" hidden>Full outfit</button>
+                    <button id="qm-wide" aria-pressed="false" aria-label="Expand viewer" title="Expand viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+                  </div>
+                  <div class="qm-camera" role="group" aria-label="Camera controls">
+                    <button id="qm-front">Front</button><button id="qm-back">Back</button>
+                    <button id="qm-spin" aria-pressed="false">Rotate</button>
+                    <button id="qm-minus" aria-label="Zoom out">−</button><output id="qm-zoom">100%</output><button id="qm-plus" aria-label="Zoom in">+</button>
+                    <button id="qm-home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.2 5M4 4v7h7"/></svg></button>
+                  </div>
+                </div>
+                <div class="qm-kit">
+                  <div class="qm-identity" aria-live="polite">
+                    <span id="qm-theme"></span>
+                    <h2 id="qm-title"></h2>
+                    <p id="qm-description"></p>
+                    <div class="qm-stat"><span>Damage reduction from chest piece</span><b id="qm-dr"></b></div>
+                    <div class="qm-track"><div id="qm-meter"></div></div>
+                  </div>
+                  <div class="qm-kit-head">
+                    <h3>Loadout</h3>
+                    <button id="qm-restore" hidden>Restore set</button>
+                  </div>
+                  <div id="qm-pieces"></div>
+                  <p class="qm-note">Select a piece to inspect it. Arrows swap tiers.</p>
+                </div>
+              </div>
+              <div class="qm-instructions">Drag to orbit · Scroll or pinch to zoom · Shift-drag to pan · Double-click to reset</div>
+              <section class="qm-supplies" aria-labelledby="qm-craft-title">
+                <div class="qm-craft-head">
+                  <h2 id="qm-craft-title">Crafting this outfit</h2>
+                  <a id="qm-plan" href="systems.html#crafting/outfit/44444">Plan this outfit <span aria-hidden="true">→</span></a>
+                </div>
+                <p>These recipes cover the five equipped pieces. Totals assume stations and components are ready. The planner breaks components down into raw materials.</p>
+                <table>
+                  <thead><tr><th scope="col">Piece</th><th scope="col">Station &amp; time</th><th scope="col">Ingredients</th><th scope="col">Details</th></tr></thead>
+                  <tbody id="qm-breakdown"></tbody>
+                  <tfoot><tr id="qm-total"></tr></tfoot>
+                </table>
+                <p class="qm-note">Only the chest piece sets damage reduction. It includes the sleeves and gloves. Leg armor takes the place of exo legs, and the jetpack hides the backpack.</p>
+              </section>
+            </div>
+            <dialog id="qm-dialog" aria-labelledby="qm-comparison-title">
+              <div class="qm-dialog-head">
+                <h2 id="qm-comparison-title">All seven armor sets</h2>
+                <button id="qm-size" aria-pressed="false">Zoom in</button>
+                <button id="qm-close" autofocus>Close</button>
+              </div>
+              <div class="qm-sheet" tabindex="0">
+                <img id="qm-lineup" alt="Quartermaster armor from Tier 1 Rivet to Tier 7 Zenith. Chest damage reduction progresses from 10% to 46% in six-point steps.">
+              </div>
+            </dialog>
+          </div>
+        </div>
       </main>
       <footer><div class="content-wrap">
         <p>COMP 585 UI Game Development Project</p><p>Fall 2026</p>
       </div></footer>
     </div>
-    <script src="js/catalog.js?v=38e0b9c807b3"></script>
-    <script src="js/geometry.js?v=25e8d96e36fe"></script>
-    <script src="js/library.js?v=33afbade9b89"></script>
-    <script src="js/viewer.js?v=de7367600d89"></script>
+    <script src="js/catalog.js?v=93843b2914e0"></script>
+    <script src="js/geometry.js?v=cd147b29c8d9"></script>
+    <script src="js/library.js?v=da37225c4801"></script>
+    <script src="js/quartermaster.js?v=900fbdda1fab"></script>
+    <script src="js/characters.js?v=1a48b5c6c9a0"></script>
+    <script src="js/viewer.js?v=efecff4fc7e4"></script>
   </body>
 </html>

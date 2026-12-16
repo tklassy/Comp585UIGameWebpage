@@ -11,8 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/navigation.css" />
+    <link rel="stylesheet" href="css/styles.css?v=30a17b784415" />
+    <link rel="stylesheet" href="css/navigation.css?v=598b4f60593b" />
     <style>
       .change-entry {
         background: #f7f5f0;
@@ -87,8 +87,9 @@
       <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="project.html">Project Overview</a>
+        <a href="systems.html">In game Systems</a>
         <a href="models.html">Model Library</a>
-        <a href="atropia.html">Atropia Map</a>
+        <a href="atropia.html">Atropia</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="changelog.html" aria-current="page">Changelog</a>
       </nav>
@@ -98,15 +99,46 @@
           <summary>
             December 15, 2026
             <span class="date-description">
-              3D Model Library, Interactive Maps, and Website Navigation
+              In game Systems, Haven Radio, Foundry, 3D Model Library, and Interactive Maps
             </span>
           </summary>
           <div class="date-content">
             <details class="change-entry">
+              <summary>Added the In game Systems Guide</summary>
+              <div class="change-documentation">
+                <p>The <a href="systems.html">In game Systems page</a> now presents Crafting, Movement, Vehicles, Haven House and Radio in one continuous guide. Interactive examples show how equipment affects movement speed and which services each house upgrade unlocks.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added the Haven Radio Field Guide</summary>
+              <div class="change-documentation">
+                <p>The <a href="systems.html#radio">Radio panel</a> shows all ten upgrades, from the receiver chassis to the relay decoder. Selecting a part or map pin reveals the assembled radio, the chest coordinates and a link to the location on the Atropia map.</p>
+                <p>Players can collect parts in any order. Installing them in sequence at Haven restores the signal and wins the game at Tier 10.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added the Foundry Crafting Collection</summary>
+              <div class="change-documentation">
+                <p>The Model Library’s <a href="models.html#crafting">Crafting category</a> brings together 279 models. It adds 43 Foundry designs and eight original pickup models alongside 228 existing entries.</p>
+                <p>The <a href="systems.html#crafting/book">recipe book</a> and <a href="systems.html#crafting/plan">build planner</a> are part of the Crafting panel. Visitors can search 235 recipes and one exchange, compare stations, inspect 3D models and find supplies at 20 collection sites. The Armor Sets viewer can send a mixed outfit directly to the planner.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
               <summary>Added a Searchable 3D Model Library</summary>
               <div class="change-documentation">
-                <p>The <a href="models.html">Model Library</a> groups 725 models into 16 types across nine Unity packages. Visitors can filter by type or source package and open a model directly from the results.</p>
-                <p>The viewers support rotation, zoom, and day and night lighting. The Haven Heights viewer also shows individual floors and rooms. The Humvee viewer includes interior seating positions and working doors.</p>
+                <p>The <a href="models.html">Model Library</a> contains 811 unique models from eleven Unity packages. Visitors can filter by type or source package and open a model directly from the results.</p>
+                <p>The viewers support rotation, zoom, and day and night lighting. The <a href="models.html#view/characters/Recruit">Characters viewer</a> groups 13 models by role, shows their animations and lets visitors try equipment on the Recruit. Characters and <a href="models.html#quartermaster/4">Armor Sets</a> now share the category bar with the other viewers. The Haven Heights viewer also shows individual floors and rooms. The Humvee viewer includes interior seating positions and working doors.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added the Quartermaster Armor Viewer</summary>
+              <div class="change-documentation">
+                <p>The <a href="models.html#armor-sets">Armor Sets section</a> follows Clothing &amp; Armor in the Model Library. Its Quartermaster viewer presents seven sets, from Rivet to Zenith. Visitors can inspect a full outfit or swap individual helmets, chest pieces, leg armor, boots, and backpacks between tiers.</p>
+                <p>The chest piece determines damage reduction, from 10% to 46%. The viewer calculates crafting costs for the current outfit. All <a href="models.html#armor-pieces">35 pieces</a> also appear under Clothing &amp; Armor in the Model Library.</p>
               </div>
             </details>
 
@@ -129,7 +161,7 @@
             <details class="change-entry">
               <summary>Updated Website Navigation</summary>
               <div class="change-documentation">
-                <p>The homepage and shared navigation now link to the Model Library and Atropia Map. Visitors can switch model types directly from a viewer or return to the library.</p>
+                <p>The homepage and shared navigation now link to the Model Library and Atropia. The <a href="atropia.html">Atropia page</a> introduces Qaya Pass, Haven and the mission to restore the emergency broadcast before the interactive map. Visitors can switch model types directly from a viewer or return to the library.</p>
               </div>
             </details>
 

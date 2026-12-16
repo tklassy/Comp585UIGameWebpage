@@ -29,7 +29,7 @@ function describe(region) {
   $('pageTitle').textContent = d.name;
   $('intro').textContent = d.intro;
   document.title = 'COMP 585 UI Game | ' + d.name + (region === 'A' ? ' Compact V3' : '');
-  $('edition').hidden = $('field-guide').hidden = region !== 'A';
+  $('edition').hidden = $('field-guide').hidden = $('atropia-story').hidden = region !== 'A';
   $('regionTitle').textContent = d.title;
   $('regionText').textContent = d.desc;
   const facts = [
@@ -120,7 +120,7 @@ sites.forEach(([name, landmark, resource, index], i) => {
   const item = document.createElement('li');
   item.dataset.resource = resource;
   item.innerHTML = `<span class="marker">${id}</span>
-    <div class="site-name"><strong>${name}</strong><span>${landmark} · ${resource}</span></div>
+    <div class="site-name"><strong>${name}</strong><span>${landmark} · <a href="systems.html#crafting/map/${i+1}" aria-label="See ${resource.toLowerCase()} and other supplies at ${name}">${resource}</a></span></div>
     <div class="site-actions">
       <button aria-label="View ${name} on map">View on map</button>
       <a href="models.html#view/buildings/V3_Works${id}" aria-label="Open ${name} 3D model">3D model</a>
@@ -203,3 +203,10 @@ describe(initial.region);
 if (window.widgets) viewer.srcdoc = window.widgets.regions;
 else viewer.src = `models/regions.html?v=422406276dd1#${initial.region}-${initial.index}`;
 $('mapframe').append(viewer);
+// A specific location link should land on the map. The main tab starts at the story.
+if (/^#[AT]\/\d+$/.test(location.hash)) $('mapframe').scrollIntoView({block:'start'});
+for(const a of $('atropia-story').querySelectorAll('a[href="#A/0"]')){
+  a.addEventListener('click',event=>{
+    if (location.hash === a.hash) {event.preventDefault();go(destination())}
+  });
+}

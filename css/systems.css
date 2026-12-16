@@ -1,0 +1,145 @@
+/* The systems guide follows the palette and type scale of the Model Library. */
+.systems{--pine:#344d44;--muted:#526661;--ink:#333f3c;--line:#d9dfda;color:var(--ink)}
+.systems [hidden]{display:none!important}
+.systems header .content-wrap{padding-block:25px}
+.systems header p{margin:7px 0 0}
+.systems footer p{margin:3px}
+.systems a{text-underline-offset:3px}
+.systems main a{color:#2e5367;font-weight:600}
+.systems main a:hover{color:#223d32}
+.systems main :focus-visible{outline:3px solid #397793;outline-offset:3px}
+.systems main :is(h2,h3,h4,h5){color:#343e38;margin:0;line-height:1.22;font-weight:600}
+.systems main h2{font-size:1.78rem;text-wrap:balance}
+.systems main h3{font-size:1.32rem}
+.systems main p{margin:9px 0 0;line-height:1.56}
+.systems button{font:600 .92rem "IBM Plex Sans","Segoe UI",sans-serif;background:#fffdf8;border:1px solid #bbc9c1;border-radius:8px;cursor:pointer;color:var(--pine);padding:8px 12px;min-height:38px}
+.systems button:hover{border-color:var(--pine)}
+.systems button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.systems article{display:grid;gap:14px;margin-bottom:26px;scroll-margin:14px;background:#f0f1ec;border:1px solid #d0d8d1;border-radius:17px;padding:0 14px 14px;overflow:hidden}
+.systems article:focus{outline:none}
+.systems section{margin:0;min-width:0}
+.feature{display:grid;grid-template-columns:1.44fr 1fr;align-items:stretch;overflow:hidden}
+.systems .feature{margin-inline:-14px;border-radius:0;padding:8px 12px}
+.feature>div{padding:25px 10px 26px 29px;align-self:center}
+.feature.craft{background:#dbe8f3}
+.feature.move{background:#e8dfd4}
+.feature.drive{background:#dbe6d3}
+.feature.home{background:#dbe8f3}
+.feature-art{position:relative;display:grid;min-height:272px;overflow:hidden;background:radial-gradient(ellipse at 52% 47%,#ffffffad,#ffffff00 72%)}
+.feature-art img{position:absolute;width:100%;height:100%;padding:4px 12px 10px;inset:0;object-fit:contain;transition:transform .23s ease}
+.feature-art:hover img{transform:scale(1.035)}
+.systems main a.feature-art:focus-visible{outline-offset:-4px}
+.feature-art span{position:absolute;bottom:12px;right:14px;padding:6px 10px;border:1px solid #53676125;border-radius:7px;color:#243b36;background:#fffffff0;font-size:.81rem;line-height:1.25}
+.home .feature-art{margin:16px;border-radius:11px}
+.home .feature-art img{object-fit:cover;padding:0}
+.move .feature-art img{object-position:50% bottom;padding:0 0 0 2px}
+.links,.choice-row,.section-title,.station-actions,.benefits{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.links{margin-top:17px;font-size:.95rem}
+.systems main a.primary{padding:11px 16px;background:var(--pine);border-radius:9px;display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
+.systems main a.primary:hover{background:#213b31}
+.pair{display:grid;grid-template-columns:1fr 1.14fr;gap:16px}
+.guide{padding:22px 25px 24px;background:#fffefa;border:1px solid #dad9d0}
+.controls{margin:13px 0 0}
+.controls>div{display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ebe8df;font-size:.94rem;line-height:1.45}
+.controls>div:last-child{border-bottom:0;padding-bottom:0}
+.controls dt{white-space:nowrap}
+.controls dd{margin:0}
+kbd{display:inline-block;border:1px solid #b9c4be;border-bottom:2px solid #aab9b2;background:#f5f8f5;min-width:25px;text-align:center;padding:2px 6px;border-radius:5px;line-height:1.36;color:#28493b;white-space:nowrap;font:600 .85rem/1.32 "IBM Plex Sans","Segoe UI",sans-serif}
+.choice-row{margin:14px 0 9px;gap:6px}
+.steps{display:flex;justify-content:center;align-items:center;gap:11px;padding:10px 8px;background:#f3f5f1;border-radius:10px}
+.systems main .steps a{display:grid;gap:3px;flex:1 1 0;justify-items:center;align-content:start;text-align:center;font-size:.86rem;text-decoration:none;line-height:1.33;align-self:stretch}
+.steps a:hover span{text-decoration:underline}
+.steps img{width:100%;height:63px;object-fit:contain}
+.steps b{font-size:1.32rem;margin-bottom:15px;color:#627d70}
+#formula p{color:#465b52;font-size:.92rem;text-align:center}
+.caption{font-size:.93rem;color:#4e5c56}
+#stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.station{padding:14px 12px;border-radius:11px;display:grid;grid-template-columns:32% auto;gap:10px;align-items:center;background:#fffdf8}
+.station-pic{line-height:0}
+.station img{width:100%;max-height:98px;object-fit:contain;transition:transform .15s ease}
+.station-pic:hover img{transform:scale(1.06)}
+.station h5{font-size:1.02rem}
+.systems .station p{font-size:.87rem;color:#53635d;margin-top:4px;line-height:1.4}
+.station-actions{margin-top:8px;gap:5px 14px;font-size:.85rem}
+#speed-bars{display:grid;gap:12px;margin-top:17px}
+#speed-bars>div{display:grid;grid-template-columns:58px 1fr 79px;align-items:center;gap:12px;font-size:.92rem}
+#speed-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+#speed-bars i{display:block;height:12px;border-radius:9px;background:#e7ebe5;overflow:hidden}
+#speed-bars i span{display:block;background:#527360;border-radius:9px;height:100%}
+.speeds:has([data-speed="1.5"][aria-pressed=true]) #speed-bars i span{background:#456d8b}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.facts>div{background:#ebf0e6;border-radius:10px;padding:16px 18px}
+.facts>div:nth-child(2){background:#e8eff5}
+.facts>div:nth-child(3){background:#f1e8dc}
+.facts p{font-size:.94rem}
+#tier-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:17px}
+#tier-picks button{display:grid;align-content:start;gap:4px;text-align:left;background:#f2f5ef;padding:12px;border-radius:10px;font-size:.99rem}
+#tier-picks button[aria-pressed=true]{background:var(--pine)}
+#tier-picks small{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#service{border-radius:10px;background:#ebf0e6;margin-top:12px;padding:16px}
+.systems #service p{margin-top:0}
+.benefits{margin-top:12px;gap:7px}
+.benefits span{color:#284839;background:white;padding:6px 9px;border-radius:7px;font-size:.85rem;font-weight:600}
+.dispatch ol{padding-left:22px;margin:12px 0;line-height:1.68}
+@media(max-width:1000px){
+ .pair{grid-template-columns:1fr 1.1fr}
+ .guide{padding:20px}
+ .feature>div{padding:21px 4px 22px 22px}
+ #stations{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature{grid-template-columns:1.15fr 1fr}
+ .choice-row button{font-size:.86rem;padding:7px 10px}
+ .steps{gap:6px}
+}
+@media(max-width:835px){
+ .pair,.facts{grid-template-columns:1fr}
+ .feature{grid-template-columns:1.35fr 1fr}
+ .feature-art{min-height:220px}
+ .steps img{height:70px}
+ #tier-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:710px){
+ .systems article{padding:0 8px 8px;margin-bottom:20px}
+ .systems .feature{margin-inline:-8px;padding:4px}
+ .feature{display:flex;flex-direction:column}
+ .feature>div{padding:15px 18px 20px;width:100%}
+ .feature-art{order:-1;min-height:0;height:clamp(158px,44vw,244px)}
+ .feature-art span{font-size:.74rem;bottom:5px;right:9px}
+ .home .feature-art{margin:10px 10px 0}
+ .feature-art img{padding:3px 0}
+ .feature.craft img{transform:translateX(-7%)}
+ .feature-art:hover img{transform:none}
+ .systems main h2{font-size:1.48rem}
+ .systems main h3{font-size:1.24rem}
+ .systems main p{font-size:.95rem}
+ .guide{padding:17px}
+ .systems article,.pair{gap:12px}
+ #stations{grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr))}
+ .links{font-size:.91rem;gap:12px}
+ .station img{max-height:84px}
+ .systems .station p{font-size:.87rem}
+ .controls>div{font-size:.9rem}
+ .steps img{height:55px}
+ .systems main .steps a{font-size:.8rem}
+ #tier-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tier-picks button:last-child{grid-column:1/-1}
+ #tier-picks button{font-size:.91rem;padding:9px 11px}
+}
+@media(max-width:430px){
+ .choice-row button{font-size:.8rem;padding:6px 8px}
+ #recipe-picks{display:grid;grid-template-columns:1fr 1fr 1.47fr}
+ .controls>div{grid-template-columns:auto 1fr}
+ .guide{padding:15px 12px}
+ .steps img{height:48px}
+ .systems main .steps a{font-size:.76rem}
+ .steps{gap:4px;padding-inline:4px}
+ #speed-bars>div{grid-template-columns:50px 1fr 74px;font-size:.88rem;gap:6px}
+ .links{gap:12px 16px}
+ .systems main a.primary{padding:10px 12px}
+}
+
+@media(max-width:500px){
+ .systems header .content-wrap{padding:20px 16px}
+ .systems header h1{font-size:clamp(1.6rem,7.45vw,2.12rem)}
+ .systems header p{font-size:.92rem}
+ .systems .feature h2{font-size:1.34rem}
+}

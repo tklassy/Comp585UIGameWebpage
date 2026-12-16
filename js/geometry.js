@@ -1,6 +1,24 @@
 // Geometry readers and software 3D rendering adapted from the COMP 585 catalogs.
+// The Quartermaster viewer needs all five meshes in the same display pose.
+// Only the single-piece library views are centered on the individual item.
+function armorGeometry(item){
+ const n=item.tri,pts=new Float32Array(n*9),norm=new Float32Array(n*3),bytes=new Uint8Array(n*24);
+ const {geo,lo,hi}=quartermaster.decode(item);
+ const center=hi.map((v,i)=>(v+lo[i])/2);
+ for(let face=0;face<n;face++){
+  const start=face*36;
+  for(let axis=0;axis<3;axis++){
+   for(let v=0;v<3;v++)pts[face*9+v*3+axis]=geo[start+v*12+axis]-center[axis];
+   norm[face*3+axis]=geo[start+3+axis];
+   bytes[face*24+18+axis]=Math.round(255*geo[start+6+axis]);
+   bytes[face*24+21+axis]=Math.round(255*geo[start+9+axis]);
+  }
+ }
+ return {pts,norm,bytes};
+}
 async function fieldGeometry(r){
  if(r.geom)return r.geom;
+ if(r.slot!=null && r.tier!=null)return r.geom=armorGeometry(r);
  if(r.loading)return r.loading;
  return r.loading=(async()=>{
   const x=Uint8Array.fromBase64?Uint8Array.fromBase64(r.mesh):Uint8Array.from(atob(r.mesh),c=>c.charCodeAt(0));
@@ -25,6 +43,8 @@ async function fieldGeometry(r){
  })();
 }
 function fieldView(r){
+ if(r.key.startsWith('Foundry_'))return {yaw:r.yaw,pitch:r.pitch,zoom:1};
+ if(r.slot!=null && r.tier!=null)return {yaw:r.slot===4?2.61:-.49,pitch:.215,zoom:1};
  if(r.key.startsWith('V3_'))return {yaw:r.yaw??.5,pitch:r.pitch??.38,zoom:1};
  const car=r.category=='Transport',truck=r.group=='Units',big=r.group=='Buildings'||r.group=='Resources';
  return {yaw:car?-2.45:truck?.77:2.48,pitch:big?.62:car||truck?.37:.46,zoom:1};

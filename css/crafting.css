@@ -1,0 +1,218 @@
+/* Shared crafting workspace in the first Systems panel. */
+#craft-tools {
+  --edge:#d3dbd3;
+  --paper:#fffefa;
+  --mist:#edf2f6;
+  --sage:#e5eddf;
+  --sand:#f2e9db;
+  min-width:0;
+  background:var(--sand);
+  border:0;
+  color:var(--ink);
+}
+#craft-tools :is(h2,h3,h4,h5,p,button,span,small,a,summary) {overflow-wrap:anywhere}
+#craft-tools > h3 {font-size:1.43rem}
+#craft-tools .station h5 a {color:var(--ink);text-decoration:none}
+#craft-tools .station h5 a:hover {text-decoration:underline}
+#craft-tools .station h5 {margin:0}
+#craft-tools .station a:focus-visible {outline-offset:1px}
+#craft-tools .station {grid-template-columns:30% minmax(0,1fr)}
+#craft-tools .station-actions {gap:5px 12px}
+#craft-tools .ico {width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#craft-tools :is(button,a) {touch-action:manipulation}
+#craft-nav {display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 14px;scroll-margin-top:14px}
+#craft-nav button {display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;font-size:.89rem;flex:1 1 auto}
+#craft-nav button:not([aria-pressed=true]):hover {background:var(--sage)}
+#craft-tools :is(.station-help,.panel,.card,.stage,.tablebox,.map,.empty) {
+  background:var(--paper);border:1px solid var(--edge);border-radius:12px;min-width:0
+}
+#craft-tools :is(.station-help,.panel,.empty) {padding:17px 18px}
+#craft-tools .station-help {margin-top:12px}
+#craft-tools .station-help summary {cursor:pointer;font-size:1rem;font-weight:600;color:var(--pine)}
+#craft-tools .station-help[open] {background:#f9f6ef}
+#craft-tools .station-help[open] > p {margin:11px 0 14px}
+#craft-tools :is(.craft-intro h4,.barhead h4) {font:600 1.25rem/1.25 "IBM Plex Serif",Georgia,serif}
+#craft-tools .craft-intro {margin:20px 0 13px}
+#craft-tools .craft-intro p {margin-top:6px}
+#craft-tools :is(.minor,small,.sub,.mono) {color:#51635f}
+#craft-tools :is(.minor,.small,.caption) {font-size:.91rem}
+#craft-tools small {font-size:.82rem;line-height:1.45;font-weight:400}
+#craft-tools :is(.stack,.tight) {display:flex;flex-direction:column;gap:14px;min-width:0}
+#craft-tools .tight {gap:7px}
+#craft-tools :is(.stack,.tight) > p {margin:0}
+#craft-tools .panel p {font-size:.94rem}
+#craft-tools :is(.barhead,.spread,.toolrow,.flex,.treebar,.path,.tabs,.craft-pages,.qty) {
+  display:flex;align-items:center;gap:9px;min-width:0
+}
+#craft-tools :is(.spread,.barhead,.toolrow,.craft-pages) {justify-content:space-between}
+#craft-tools :is(.barhead,.spread,.wrap,.toolrow,.tabs,.path) {flex-wrap:wrap}
+#craft-tools .barhead {margin:21px 0 12px}
+#craft-tools .tabs {margin:12px 0;gap:7px}
+#craft-tools .toolrow {margin:12px 0}
+#craft-tools .grown {min-width:0;flex:1}
+#craft-tools .over {font-size:.79rem;font-weight:600;letter-spacing:.04em;color:#4b655a;text-transform:uppercase}
+#craft-tools .mono {font-size:.85rem;font-variant-numeric:tabular-nums}
+#craft-tools .sepline {height:1px;background:var(--edge);margin:15px 0}
+#craft-tools .tag {display:inline-block;font-size:.79rem;line-height:1.3;font-weight:600;color:var(--pine);padding:4px 8px;border-radius:7px;background:var(--sage)}
+#craft-tools .tag.gray {background:var(--mist);color:#40576a}
+#craft-tools .tag.amber {background:#f4e7cd;color:#72491e}
+#craft-tools :is(.notice,.empty) {background:#f9f7ef;color:#42574e;padding:13px 15px;line-height:1.5;border-radius:10px}
+#craft-tools .notice {border-left:4px solid #9eaf93;font-size:.9rem}
+#craft-tools .empty {text-align:center;margin-top:12px}
+#craft-tools :is(.action,.link,.square) {display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.91rem;line-height:1.3}
+#craft-tools .action,#craft-tools button.on {text-decoration:none;background:var(--pine);color:white;padding:9px 13px;min-height:39px;border-radius:8px;border:1px solid var(--pine)}
+#craft-tools .action:hover {background:#203d31}
+#craft-tools .action.outline {background:#f5f8f2;color:var(--pine);border-color:#a7bcab}
+#craft-tools .action.outline:hover {background:#dce8d7}
+#craft-tools .link {border:none;padding:3px 0;min-height:30px;background:transparent;color:#2e5367;text-decoration:underline;text-underline-offset:3px;text-align:left}
+#craft-tools .link:hover {color:#152f25}
+#craft-tools button:disabled {opacity:.52;cursor:default}
+#craft-tools .filters {display:flex;align-items:center;gap:8px;flex-wrap:wrap;scroll-margin-top:14px}
+#craft-tools :is(select,input[type=search]) {
+  background:var(--paper);font:400 .92rem/1.35 "IBM Plex Sans","Segoe UI",sans-serif;
+  color:var(--ink);padding:9px;border:1px solid #aebfb6;border-radius:8px;min-width:0;min-height:41px;max-width:100%;
+}
+#craft-tools .filters :is(select,input) {flex:1 1 150px}
+#craft-tools .filters .wide {flex:1.5 1 210px}
+#craft-tools .filters input[type=search] {padding-inline:13px}
+#craft-tools .filters .link {padding-inline:6px}
+#craft-tools .treebar {gap:4px}
+#craft-tools .treebar button {padding:6px 11px;min-height:32px;font-size:.86rem}
+#craft-tools .treebar button:not(.on):hover,#craft-tools .chip:not(.on):hover {background:var(--sage)}
+#craft-tools .craft-pages {margin-top:14px;font-size:.86rem;color:#445749;font-variant-numeric:tabular-nums}
+#craft-tools .grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#craft-tools #artcards {margin-top:16px}
+#craft-tools :is(.card,.stage) {display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:13px;position:relative}
+#craft-tools :is(.card,.stage,.mini,.pick,.flow button,.detailsources button):hover {border-color:#657d6c;background:#f5f8f2}
+#craft-tools .card .pic {display:grid;place-items:center;border-radius:9px;background:#f1f4ee;margin-bottom:4px}
+#craft-tools .pic img {width:100%;height:118px;object-fit:contain;padding:7px;transition:transform .18s ease}
+#craft-tools .card:hover img {transform:scale(1.055)}
+#craft-tools .corner {position:absolute;top:19px;left:19px;background:#e0ebf2;color:#354e63;font-size:.74rem}
+#craft-tools .card h3,#craft-tools .stage h3 {font:600 1rem/1.3 "IBM Plex Sans","Segoe UI",sans-serif}
+#craft-tools .card .sub {font-size:.83rem;font-weight:400;line-height:1.35}
+#craft-tools :is(.duo,.trio,.phases,.maplayout) {display:grid;align-items:start;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#craft-tools .trio {grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#craft-tools .phases {grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+#craft-tools :is(.panel,.detail) h3 {font-size:1.08rem}
+#craft-tools .stage p {font-weight:400;color:var(--muted);font-size:.89rem;margin:0}
+#craft-tools .flow {display:flex;align-items:center;justify-content:space-around;gap:6px}
+#craft-tools .flow button {flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;background:#f5f7f1;border-color:transparent}
+#craft-tools .flow img {width:100%;height:78px;object-fit:contain}
+#craft-tools .flow small {display:block}
+#craft-tools .tablebox {max-width:100%;overflow:auto}
+#craft-tools table {border-collapse:collapse;width:100%;text-align:left;font-size:.91rem;line-height:1.42}
+#craft-tools th {background:#dce8ef;font-weight:600;white-space:nowrap}
+#craft-tools td,#craft-tools th {padding:11px 13px;vertical-align:middle}
+#craft-tools td {border-top:1px solid #e2e6e0;min-width:126px}
+#craft-tools td:first-child {min-width:172px}
+#craft-tools td:nth-child(3) {min-width:188px}
+#craft-tools td:last-child {min-width:150px}
+#craft-tools tbody tr:nth-child(even) {background:#faf8f2}
+#craft-tools :is(.mini,.itemrow,.pick) {display:inline-flex;align-items:center;text-align:left;gap:7px;min-width:0;max-width:100%;font-size:.87rem;border-color:var(--edge);line-height:1.25;padding:5px 8px}
+#craft-tools .mini {background:#f8faf5}
+#craft-tools .mini .num {color:#476257;font-variant-numeric:tabular-nums}
+#craft-tools :is(.mini,.pick,.itemrow) img {width:35px;height:35px;object-fit:contain;flex:none}
+#craft-tools .itemrow {padding:2px;background:transparent;border-color:transparent}
+#craft-tools .itemrow:hover span {text-decoration:underline}
+#craft-tools :is(.itemrow,.pick,.task) small {display:block;margin-top:3px}
+#craft-tools .pick {width:100%;padding:8px 10px}
+#craft-tools .pick.compact {padding-block:7px}
+#craft-tools .pick img {width:44px;height:44px}
+#craft-tools .path {font-size:.85rem;gap:3px 7px}
+#craft-tools .maplayout {grid-template-columns:minmax(0,1.48fr) minmax(320px,1fr)}
+#craft-tools .map {overflow:hidden;position:relative}
+#craft-tools .map>img {display:block;width:100%;height:auto}
+#craft-tools #pins {position:absolute;inset:0 0 auto;aspect-ratio:1080/860}
+#craft-tools .dot {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:28px;height:28px;padding:0;min-height:0;line-height:1;border:1.5px solid #fffbea;border-radius:50%;font-size:.77rem;font-variant-numeric:tabular-nums;color:#fff;background:#254345;box-shadow:0 1px 4px #1935366b}
+#craft-tools .dot.base {background:#274c64;color:#fff8be}
+#craft-tools .dot.faint {opacity:.55}
+#craft-tools .dot.active,#craft-tools .dot:hover {z-index:2;background:#ffce62;color:#252f29;border-color:#234138;box-shadow:0 0 0 2px #fff9e8}
+#craft-tools .mapcaption {padding:12px 16px;color:#3f5756;font-size:.87rem}
+#craft-tools #spot {gap:11px}
+#craft-tools #spot h2 {font-size:1.46rem}
+#craft-tools #spot p {margin-top:3px}
+#craft-tools #spot .link {align-self:start}
+#craft-tools .plan {grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+#craft-tools .task {display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--edge)}
+#craft-tools .task img {flex:none;width:44px;height:44px;object-fit:contain}
+#craft-tools .task>.grown {background:none;border:none;text-align:left;min-width:0;padding:3px}
+#craft-tools .task>.grown:hover b {text-decoration:underline}
+#craft-tools .qty {gap:2px;font-size:.9rem}
+#craft-tools .qty span {min-width:25px;text-align:center;font-variant-numeric:tabular-nums}
+#craft-tools .qty button {padding:0;width:31px;min-height:33px;font-size:1.15rem}
+#craft-tools .seq {color:#50675a;font-size:.8rem;font-weight:600}
+#craft-tools input[type=checkbox] {width:17px;height:17px;accent-color:var(--pine);flex:none}
+#craft-dialog {border:1px solid var(--edge);width:min(990px,96vw);max-width:96vw;max-height:91dvh;color:var(--ink);background:#f7f5f0;padding:0;border-radius:16px;overscroll-behavior:contain}
+#craft-dialog::backdrop {background:#172a30a6}
+#craft-dialog .modalbar {position:sticky;top:0;z-index:3;background:#dbe8f3;padding:11px 19px}
+#craft-dialog .square {width:35px;min-height:35px}
+#craft-dialog .detail {padding:18px;gap:19px}
+#craft-dialog h2 {font-size:1.55rem;margin:4px 0 9px}
+#craft-dialog .viewer {position:relative;overflow:hidden;isolation:isolate;border-radius:12px;height:clamp(225px,37vh,365px);background:radial-gradient(#fffefa,#e1eae0)}
+#craft-dialog .viewer>img,#craft-dialog canvas {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+#craft-dialog .viewer>img {padding:28px}
+#craft-dialog .viewer .tag,#craft-dialog .hint {position:absolute;z-index:1;pointer-events:none;font-size:.78rem}
+#craft-dialog .viewer .tag {top:12px;left:12px;background:#ffffffdf}
+#craft-dialog .hint {left:0;right:0;bottom:0;text-align:center;color:#3a5651;padding:8px;background:#ffffffd6}
+#craft-dialog .detailsources {display:flex;flex-wrap:wrap;gap:7px}
+#craft-dialog .detailsources button {font-size:.86rem;padding:7px 10px}
+html:has(#craft-dialog[open]) {overflow:hidden}
+@media(max-width:1060px) {
+  #craft-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #craft-nav button {padding-inline:5px}
+  #craft-tools .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #craft-tools .plan {grid-template-columns:minmax(290px,1fr) minmax(0,1.24fr)}
+}
+@media(max-width:890px) {
+  #craft-tools :is(.maplayout,.plan) {grid-template-columns:minmax(0,1fr)}
+  #craft-tools .phases {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #craft-tools :is(.trio,.duo:not(.detail)) {grid-template-columns:1fr}
+  #craft-tools .recipe-filters {display:grid;grid-template-columns:1fr 1fr}
+  #craft-tools .recipe-filters .wide {grid-column:1/-1}
+  #craft-nav button .ico {display:none}
+  #craft-tools .flow button {padding-inline:5px}
+}
+@media(max-width:710px) {
+  #craft-dialog .detail {grid-template-columns:minmax(0,1fr);padding:12px;gap:13px}
+  #craft-tools .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #craft-tools :is(.station-help,.panel,.card,.stage,.empty) {padding:12px}
+  #craft-tools .pic img {height:98px}
+  #craft-tools .flow {gap:3px}
+  #craft-tools .dot {width:24px;height:24px;font-size:.71rem}
+  #craft-tools .filters :is(select,input) {font-size:.91rem}
+  #craft-tools .barhead {gap:5px 10px}
+  #craft-tools .card h3 {font-size:.94rem}
+}
+@media(max-width:575px) {
+  #craft-nav {display:flex;gap:5px}
+  #craft-nav button {font-size:.82rem;padding:7px 9px;min-height:35px}
+  #craft-tools .flow {flex-direction:column;align-items:stretch;gap:4px}
+  #craft-tools .flow .ico {transform:rotate(90deg);align-self:center}
+  #craft-tools .flow button {display:grid;grid-template-columns:50px 1fr;grid-template-rows:auto auto;text-align:left;column-gap:10px}
+  #craft-tools .flow img {height:48px;grid-row:span 2}
+  #craft-tools .card {padding:8px}
+  #craft-tools .card .sub {font-size:.78rem}
+  #craft-tools .corner {font-size:.68rem;top:12px;left:12px;padding:3px 5px}
+  #craft-tools .task {gap:5px}
+  #craft-tools .task img {width:31px;height:31px}
+  #craft-tools .qty button {width:28px}
+  #craft-tools .craft-pages button {font-size:.79rem;padding:7px}
+  #craft-tools .craft-pages {gap:5px;font-size:.78rem}
+  #craft-tools :is(.panel,.notice,.filters,.stack,.spread,.flex) {max-width:100%}
+  #craft-tools .panel p,#craft-tools .craft-intro p {font-size:.9rem}
+  #craft-tools .dot {width:22px;height:22px;font-size:.67rem}
+  #craft-tools .phases {grid-template-columns:minmax(0,1fr)}
+  #craft-tools .filters select {padding-inline:6px}
+  #craft-dialog .viewer {height:235px}
+}
+@media(max-width:375px) {
+  #craft-tools .filters {display:flex}
+  #craft-tools .filters :is(select,input) {width:100%;flex:auto}
+  #craft-tools .card h3 {font-size:.88rem}
+  #craft-tools :is(.station-help,.panel) {padding:11px 9px}
+  #craft-tools .qty button {width:26px}
+  #craft-tools .task {font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  #craft-tools .card img {transition:none}
+}
